@@ -211,8 +211,8 @@
     <tr><th>Language / Runtime</th><td><span class="tag t-blue">TypeScript</span><span class="tag t-blue">Node.js 22</span></td></tr>
     <tr><th>Framework</th><td><span class="tag t-red">NestJS 10</span><span class="tag t-gray">Express</span><span class="tag t-gray">Socket.io</span><span class="tag t-gray">Bull</span><span class="tag t-gray">class-validator</span><span class="tag t-gray">Swagger / OpenAPI (orval)</span></td></tr>
     <tr><th>Database</th><td><span class="tag t-orange">MySQL 8 (Primary / Replica)</span><span class="tag t-orange">TypeORM</span><span class="tag t-green">MongoDB Atlas (운영 전용)</span><span class="tag t-green">Mongoose</span><span class="tag t-red">Redis / ElastiCache</span></td></tr>
-    <tr><th>Search</th><td><span class="tag t-purple">OpenSearch (nori)</span><span class="tag t-purple">Qdrant (Vector · RAG 청크)</span><span class="tag t-purple">Cohere Rerank</span></td></tr>
-    <tr><th>AI / LLM</th><td><span class="tag t-green">LangGraph Platform</span><span class="tag t-green">OpenAI (GPT · Realtime · Vision)</span><span class="tag t-green">Anthropic</span><span class="tag t-green">Google Gemini</span><span class="tag t-green">MCP SDK</span><span class="tag t-green">Google STT · Vision · Translate</span></td></tr>
+    <tr><th>Search</th><td><span class="tag t-purple">OpenSearch</span><span class="tag t-purple">nori · kuromoji · ICU</span><span class="tag t-purple">alias 무중단 재색인</span></td></tr>
+    <tr><th>AI / LLM</th><td><span class="tag t-green">LangGraph Platform</span><span class="tag t-green">OpenAI (GPT · Realtime · Vision)</span><span class="tag t-green">Anthropic</span><span class="tag t-green">Google Gemini</span><span class="tag t-green">Qdrant (RAG 청크)</span><span class="tag t-green">MCP SDK</span><span class="tag t-green">Google STT · Vision · Translate</span></td></tr>
     <tr><th>External</th><td><span class="tag t-gray">TossPayments</span><span class="tag t-gray">Agora RTC</span><span class="tag t-gray">Aligo 알림톡</span><span class="tag t-gray">FCM · APNs</span><span class="tag t-gray">Twilio</span><span class="tag t-gray">AWS SES</span><span class="tag t-gray">Google Places</span><span class="tag t-gray">Firecrawl</span><span class="tag t-gray">Strapi CMS</span></td></tr>
     <tr><th>Infra</th><td><span class="tag t-orange">AWS ECS Fargate</span><span class="tag t-orange">EC2</span><span class="tag t-orange">RDS</span><span class="tag t-orange">ALB</span><span class="tag t-orange">S3 · CloudFront · Lambda@Edge</span><span class="tag t-orange">Route53</span><span class="tag t-orange">Secrets Manager</span><span class="tag t-orange">SSM Bastion</span><span class="tag t-blue">Terraform</span><span class="tag t-blue">Docker</span></td></tr>
     <tr><th>CI/CD</th><td><span class="tag t-gray">GitHub Actions</span><span class="tag t-gray">GitHub OIDC → AWS</span><span class="tag t-gray">dev EC2 Blue-Green</span><span class="tag t-gray">prod ECS CodeDeploy</span><span class="tag t-gray">main 머지 필수 체크: PMC 시뮬레이션</span></td></tr>
@@ -441,13 +441,16 @@
 
   <div class="domain" id="d-search">
     <h3>🔎 3-4. 통합 검색 엔진</h3>
-    <div class="stack"><span class="tag t-purple">OpenSearch + nori</span><span class="tag t-purple">Qdrant</span><span class="tag t-purple">Cohere Rerank</span></div>
+    <div class="stack"><span class="tag t-purple">OpenSearch</span><span class="tag t-purple">nori · kuromoji · ICU</span><span class="tag t-gray">컨셉 사전</span><span class="tag t-gray">NDCG 기준선</span></div>
+    <p class="muted">해외 환자가 자기 언어로 시술을 치면, 상품·병원·의사·전후사진·후기를 한 화면에서 찾게 만든 검색입니다. MySQL이 정본이고 OpenSearch는 다시 만들 수 있는 읽기 모델입니다.</p>
     <ul>
-      <li>병원·시술·의사·기획전을 한 번에 찾는 다국어 통합 검색을 OpenSearch로 구축하고, 한국어 형태소 분석(nori) 적용</li>
-      <li><b>워터마크 기반 동기화</b>: <code>last_modified_at</code>을 30초마다 폴링해 바뀐 섹션만 다시 색인. 벌크 색인이 한 건이라도 실패하면 워터마크를 전진시키지 않도록 설계</li>
-      <li>매핑이 바뀌면 새 버전 인덱스 생성 → 전량 재색인 → 검증 → alias 원자 전환 순서로 <b>무중단 재색인</b></li>
-      <li>시술 개념(컨셉) 사전과 alias, 쿼리 정규화, 이름 prefix 엔티티 인식, 섹션 필터 탭 구현</li>
-      <li>Qdrant 벡터 검색을 함께 사용하고, NDCG 기반 랭킹 베이스라인으로 검색 품질을 평가</li>
+      <li><b>시술 컨셉을 먼저 찾는다.</b> 매칭은 5개 언어 컨셉 번역으로 하고, 상품명 번역은 카드 표시에만 씁니다. 사전은 프로세스 메모리에 두어 해석에 검색 엔진 왕복이 없고, 맞으면 하위 시술 트리까지 펼칩니다. 정확·접두·제한된 오타를 나누고, 같은 표기의 컨셉은 함께 잡아 빠짐이 없게 했습니다. 별칭은 검색 로그의 반복 실패만 보고 사람이 연결합니다.</li>
+      <li><b>다섯 섹션을 <code>_msearch</code> 한 번으로.</b> 상품·병원·의사·전후사진·후기를 NDJSON 한 왕복으로 조회합니다. 카드에 필요한 필드를 문서에 넣어 두어, 응답은 <code>_source</code>를 그대로 내리고 MySQL을 다시 읽지 않습니다. 탭은 고른 섹션만 묻고, 상품 더보기는 첫 화면과 같은 해석·랭킹을 써서 순서가 어긋나지 않습니다.</li>
+      <li><b>언어마다 분석기를 갈랐다.</b> 한국어는 nori mixed와 조사·어미 제거, 영어는 porter stem, 일본어는 kuromoji, 중국어는 ICU 토큰 뒤 번체를 간체로 맞춥니다. nori는 AWS OpenSearch에 기본으로 없어 Terraform으로 도메인에 패키지를 붙였습니다. 언어별 인덱스를 나누지 않고 문서 안의 필드로 두어, 재색인 비용을 다섯 배로 만들지 않았습니다.</li>
+      <li><b>관련성 계단이 인기도보다 먼저다.</b> 정확 컨셉 400, 하위 트리 200, 시술을 포함한 패키지 80입니다. 텍스트 점수가 계단을 넘지 않게 <code>constant_score</code>로 고정하고, 인기도는 같은 계단 안에서만 rescore합니다. 숫자는 DB에서 다시 읽어 배포 없이 바꾸고, 하나라도 깨지면 기본값으로 통째로 되돌립니다. 순서를 바꾸기 전에는 <code>search:eval-ranking</code>으로 기준선과 비교합니다.</li>
+      <li><b>병원 이름과 지역은 시술과 따로 읽는다.</b> 시술이 없으면 병원명 앞글자를 장소 검색으로 보고 나머지 칸을 그 병원으로 좁힙니다. 시술과 병원명이 같이 있으면 좁히지 않아, 아이라인 상품과 아이디병원이 같이 나옵니다. <code>강남</code>, <code>Gangnam</code>, <code>부산 중구</code>는 지역 사전으로 거르고, 지역만 있는 질의는 인기도 순입니다.</li>
+      <li><b>30초 워터마크 동기화.</b> <code>last_modified_at</code>을 마이크로초까지 비교해 바뀐 섹션만 다시 만듭니다. JS <code>Date</code>로 읽으면 밀리초 아래에서 잘려 변경을 영원히 놓칩니다. 벌크 색인이 한 건이라도 실패하면 stale 삭제와 워터마크 전진을 하지 않고, 다음 주기에 다시 시도합니다. 스케줄러는 분산 lease로 한 대만 돕니다. 매핑이 바뀌면 새 버전 인덱스를 만들어 전량 색인하고, 샘플 검색을 확인한 뒤에만 alias를 넘깁니다.</li>
+      <li><b>검색 엔진이 죽어도 API는 남긴다.</b> 서킷 브레이커가 죽은 클러스터에 타임아웃을 쌓지 않게 합니다. 통합검색은 상품만 MySQL로 채워 <code>degraded: true</code>를 내리고, 상품 더보기는 축소 경로 없이 <code>SEARCH_ENGINE_UNAVAILABLE</code>을 반환합니다. 운영에서 데이터 노드 2대가 마스터를 겸하다 한 대가 흔들리며 클러스터가 멈춘 뒤, 전용 마스터 3대를 두었습니다. 프로세스는 살아 있는데 <code>_search</code>만 504인 장애였습니다.</li>
     </ul>
   </div>
 
