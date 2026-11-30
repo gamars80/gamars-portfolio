@@ -73,18 +73,8 @@
   .gate span.arrow { color: var(--muted); }
   .infra { margin: 14px 0 4px; }
   .infra figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-  .lane { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: start; margin: 6px 0; }
-  .lane-k { font-size: 11px; font-weight: 700; color: var(--muted); padding-top: 9px; }
-  .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
-  .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35; }
-  .box b { display: block; font-weight: 650; }
-  .box small { color: var(--muted); font-size: 11.5px; }
-  .box.edge { background: var(--blue-bg); border-color: #d3e7f6; }
-  .box.compute { background: var(--orange-bg); border-color: #f5e0c8; }
-  .box.data { background: var(--green-bg); border-color: #d5e4d3; }
-  .box.ship { background: var(--purple-bg); border-color: #e4d8ee; }
+  .infra svg { width: 100%; height: auto; display: block; }
   .infra-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
-  @media (max-width: 720px) { .lane { grid-template-columns: 1fr; } .lane-k { padding-top: 0; } }
   @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
   @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
@@ -234,55 +224,156 @@
   <h2 id="arch">🏗️ 2. 시스템 아키텍처</h2>
   <p>하나의 NestJS 모노레포에서 Nest 앱 7개와 Strapi가 공통 라이브러리를 공유합니다. 추천 대화 그래프 자체는 이 레포 밖 LangGraph Platform에서 돌고, API는 그 실행을 저장·프록시합니다.</p>
   <figure class="infra">
-    <figcaption>운영 구성. Terraform 스택 기준 (2026-11)</figcaption>
-    <div class="lane">
-      <div class="lane-k">진입</div>
-      <div class="boxes">
-        <div class="box"><b>환자 앱</b><small>React Native</small></div>
-        <div class="box"><b>병원 어드민 · Haru</b><small>Amplify · dev-frontend</small></div>
-        <div class="box"><b>웹 · OTA</b><small>S3 + CloudFront</small></div>
-      </div>
-    </div>
-    <div class="lane">
-      <div class="lane-k">엣지</div>
-      <div class="boxes">
-        <div class="box edge"><b>Route53</b><small>api · deeplink → 같은 ALB</small></div>
-        <div class="box edge"><b>ALB</b><small>HTTPS · blue / green 타깃</small></div>
-        <div class="box edge"><b>이미지 CDN</b><small>CloudFront + Lambda@Edge</small></div>
-      </div>
-    </div>
-    <div class="lane">
-      <div class="lane-k">컴퓨트</div>
-      <div class="boxes">
-        <div class="box compute"><b>API</b><small>ECS on EC2 · ASG · CodeDeploy</small></div>
-        <div class="box compute"><b>푸시 워커</b><small>별도 스택 · Fargate</small></div>
-        <div class="box compute"><b>관상 분석</b><small>전용 EC2 · ALB 호스트 룰</small></div>
-        <div class="box compute"><b>Strapi</b><small>EC2 · 미디어는 CloudFront</small></div>
-        <div class="box compute"><b>모니터링</b><small>Grafana · Prometheus · Tempo · Pyroscope</small></div>
-        <div class="box compute"><b>Bastion</b><small>SSM 포트포워딩</small></div>
-        <div class="box compute"><b>크롤 추천</b><small>Dev EC2 · VPC peering으로 운영 RDS</small></div>
-      </div>
-    </div>
-    <div class="lane">
-      <div class="lane-k">데이터</div>
-      <div class="boxes">
-        <div class="box data"><b>RDS MySQL</b><small>Primary + Replica</small></div>
-        <div class="box data"><b>ElastiCache</b><small>Redis replication group</small></div>
-        <div class="box data"><b>OpenSearch</b><small>통합검색 · nori</small></div>
-        <div class="box data"><b>MongoDB Atlas</b><small>서울 · 앱/Grafana/LangGraph 계정 분리</small></div>
-        <div class="box data"><b>Qdrant</b><small>벡터 검색 EC2</small></div>
-        <div class="box data"><b>Secrets Manager</b><small>env · GCP · Mongo</small></div>
-      </div>
-    </div>
-    <div class="lane">
-      <div class="lane-k">배포</div>
-      <div class="boxes">
-        <div class="box ship"><b>GitHub Actions</b><small>OIDC · 장기 키 없음</small></div>
-        <div class="box ship"><b>ECR</b><small>API · Strapi · face-reading</small></div>
-        <div class="box ship"><b>CodeDeploy</b><small>마이그레이션 후 blue/green</small></div>
-      </div>
-    </div>
-    <p class="infra-note">운영 VPC는 public 2 / private app 2 / private data 2, NAT 2대. 이미지 CDN과 Amplify는 dev·프론트 스택이고, 크롤 추천 운영 배치는 전용 VPC가 아니라 Dev VPC와 peering이다. 푸시 워커 state는 API와 분리한다.</p>
+    <figcaption>운영 인프라 구성도 · Terraform 기준</figcaption>
+    <svg viewBox="0 0 960 620" role="img" aria-label="MIMI 운영 인프라 구성도">
+      <defs>
+        <marker id="infra-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#6f6d68"/>
+        </marker>
+      </defs>
+      <style>
+        .nd { fill: #fff; stroke: #c8c6c0; stroke-width: 1.25; }
+        .nd.blue { fill: #e7f3f8; stroke: #c5dff0; }
+        .nd.purple { fill: #f6f3f9; stroke: #e0d4ea; }
+        .tt { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
+        .ss { font: 11.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #787774; }
+        .lb { font: 700 11px ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .04em; }
+        .wire { fill: none; stroke: #6f6d68; stroke-width: 1.35; }
+        .ln { fill: none; stroke: #6f6d68; stroke-width: 1.35; marker-end: url(#infra-arrow); }
+        .ln-d { fill: none; stroke: #8a877f; stroke-width: 1.35; stroke-dasharray: 4 3; marker-end: url(#infra-arrow); }
+      </style>
+
+      <rect class="nd" x="24" y="8" width="168" height="50" rx="8"/>
+      <text class="tt" x="108" y="28" text-anchor="middle">환자 앱</text>
+      <text class="ss" x="108" y="46" text-anchor="middle">React Native</text>
+
+      <rect class="nd" x="204" y="8" width="168" height="50" rx="8"/>
+      <text class="tt" x="288" y="28" text-anchor="middle">병원 · Haru</text>
+      <text class="ss" x="288" y="46" text-anchor="middle">Amplify</text>
+
+      <rect class="nd" x="384" y="8" width="200" height="50" rx="8"/>
+      <text class="tt" x="484" y="28" text-anchor="middle">웹 · OTA · 이미지</text>
+      <text class="ss" x="484" y="46" text-anchor="middle">S3 · CloudFront · Edge</text>
+
+      <rect class="nd purple" x="748" y="8" width="188" height="50" rx="8"/>
+      <text class="tt" x="842" y="28" text-anchor="middle">GitHub Actions</text>
+      <text class="ss" x="842" y="46" text-anchor="middle">OIDC</text>
+
+      <path class="wire" d="M108 58 V70 H288 V58"/>
+      <path class="ln" d="M198 70 V84"/>
+      <path class="ln" d="M484 58 V84"/>
+
+      <rect class="nd blue" x="108" y="84" width="180" height="46" rx="8"/>
+      <text class="tt" x="198" y="103" text-anchor="middle">Route53</text>
+      <text class="ss" x="198" y="120" text-anchor="middle">api · deeplink</text>
+
+      <rect class="nd blue" x="384" y="84" width="200" height="46" rx="8"/>
+      <text class="tt" x="484" y="103" text-anchor="middle">CloudFront</text>
+      <text class="ss" x="484" y="120" text-anchor="middle">VPC 밖 · 원본 S3</text>
+
+      <rect x="748" y="152" width="188" height="86" rx="10" fill="#f6f3f9" stroke="#e0d4ea"/>
+      <text class="tt" x="842" y="176" text-anchor="middle">MongoDB Atlas</text>
+      <text class="ss" x="842" y="196" text-anchor="middle">서울 · 3 nodes</text>
+      <text class="ss" x="842" y="214" text-anchor="middle">NAT IP allowlist</text>
+
+      <rect class="nd" x="748" y="250" width="188" height="44" rx="8"/>
+      <text class="tt" x="842" y="270" text-anchor="middle">Secrets Manager</text>
+      <text class="ss" x="842" y="286" text-anchor="middle">env · GCP</text>
+
+      <rect class="nd purple" x="748" y="306" width="188" height="44" rx="8"/>
+      <text class="tt" x="842" y="326" text-anchor="middle">ECR</text>
+      <text class="ss" x="842" y="342" text-anchor="middle">API 이미지</text>
+
+      <rect x="748" y="428" width="188" height="150" rx="10" fill="#fbf6ef" stroke="#f0dcc4"/>
+      <text class="lb" x="842" y="452" text-anchor="middle" fill="#d9730d">DEV VPC</text>
+      <text class="tt" x="842" y="476" text-anchor="middle">10.0.0.0/16</text>
+      <text class="ss" x="842" y="498" text-anchor="middle">crawl EC2</text>
+      <text class="ss" x="842" y="518" text-anchor="middle">운영 RDS로 peering</text>
+      <text class="ss" x="842" y="548" text-anchor="middle">전용 VPC 없음</text>
+
+      <rect x="16" y="152" width="708" height="448" rx="14" fill="#f7f6f3" stroke="#c8c6c0" stroke-width="1.5"/>
+      <text class="tt" x="232" y="174">Prod VPC</text>
+      <text class="ss" x="330" y="174">10.20.0.0/16 · ap-northeast-2</text>
+
+      <rect x="86" y="138" width="100" height="28" rx="7" fill="#fff" stroke="#c5dff0"/>
+      <text class="tt" x="136" y="157" text-anchor="middle" font-size="13">IGW</text>
+
+      <rect x="32" y="190" width="676" height="128" rx="10" fill="#e7f3f8"/>
+      <text class="lb" x="48" y="208" fill="#1a6aa8">PUBLIC ×2</text>
+      <text class="ss" x="560" y="208">egress</text>
+
+      <rect class="nd" x="48" y="220" width="168" height="82" rx="8"/>
+      <text class="tt" x="132" y="248" text-anchor="middle">ALB</text>
+      <text class="ss" x="132" y="268" text-anchor="middle">HTTPS</text>
+      <text class="ss" x="132" y="284" text-anchor="middle">blue / green</text>
+
+      <rect class="nd" x="232" y="220" width="150" height="38" rx="8"/>
+      <text class="tt" x="307" y="238" text-anchor="middle">NAT ×2</text>
+      <text class="ss" x="307" y="252" text-anchor="middle">private egress</text>
+
+      <rect class="nd" x="396" y="220" width="140" height="38" rx="8"/>
+      <text class="tt" x="466" y="244" text-anchor="middle">Bastion</text>
+
+      <rect class="nd" x="232" y="266" width="220" height="40" rx="8"/>
+      <text class="tt" x="342" y="284" text-anchor="middle">관상 EC2</text>
+      <text class="ss" x="342" y="298" text-anchor="middle">public · host rule</text>
+
+      <rect class="nd" x="466" y="266" width="220" height="40" rx="8"/>
+      <text class="tt" x="576" y="284" text-anchor="middle">모니터링 EC2</text>
+      <text class="ss" x="576" y="298" text-anchor="middle">Grafana · Tempo</text>
+
+      <rect x="32" y="330" width="676" height="108" rx="10" fill="#fdf6ef"/>
+      <text class="lb" x="48" y="346" fill="#d9730d">PRIVATE APP ×2</text>
+
+      <rect class="nd" x="48" y="360" width="250" height="60" rx="8"/>
+      <text class="tt" x="173" y="384" text-anchor="middle">API</text>
+      <text class="ss" x="173" y="404" text-anchor="middle">ECS on EC2 · ASG</text>
+
+      <rect class="nd" x="312" y="360" width="190" height="60" rx="8"/>
+      <text class="tt" x="407" y="384" text-anchor="middle">푸시 워커</text>
+      <text class="ss" x="407" y="404" text-anchor="middle">Fargate · 별도 state</text>
+
+      <rect class="nd" x="516" y="360" width="172" height="60" rx="8"/>
+      <text class="tt" x="602" y="384" text-anchor="middle">Qdrant</text>
+      <text class="ss" x="602" y="404" text-anchor="middle">벡터 검색</text>
+
+      <rect x="32" y="450" width="676" height="132" rx="10" fill="#edf3ec"/>
+      <text class="lb" x="48" y="468" fill="#448361">PRIVATE DATA ×2</text>
+
+      <rect class="nd" x="48" y="482" width="150" height="56" rx="8"/>
+      <text class="tt" x="123" y="506" text-anchor="middle">RDS Primary</text>
+      <text class="ss" x="123" y="524" text-anchor="middle">쓰기</text>
+
+      <rect class="nd" x="230" y="482" width="140" height="56" rx="8"/>
+      <text class="tt" x="300" y="506" text-anchor="middle">Replica</text>
+      <text class="ss" x="300" y="524" text-anchor="middle">읽기</text>
+
+      <rect class="nd" x="386" y="482" width="150" height="56" rx="8"/>
+      <text class="tt" x="461" y="506" text-anchor="middle">ElastiCache</text>
+      <text class="ss" x="461" y="524" text-anchor="middle">Redis</text>
+
+      <rect class="nd" x="552" y="482" width="136" height="56" rx="8"/>
+      <text class="tt" x="620" y="506" text-anchor="middle">OpenSearch</text>
+      <text class="ss" x="620" y="524" text-anchor="middle">nori</text>
+
+      <text class="ss" x="214" y="556" text-anchor="middle">복제</text>
+
+      <path class="ln" d="M198 130 H136 V138"/>
+      <path class="ln" d="M132 166 V220"/>
+      <path class="ln" d="M132 302 V356 H173 V360"/>
+      <path class="wire" d="M173 420 V446 H620"/>
+      <path class="ln" d="M123 446 V482"/>
+      <path class="ln" d="M300 446 V482"/>
+      <path class="ln" d="M461 446 V482"/>
+      <path class="ln" d="M620 446 V482"/>
+      <path class="ln" d="M198 510 H230"/>
+      <path class="ln-d" d="M307 220 V212 H730 V195 H748"/>
+      <path class="ln-d" d="M748 530 H732 V576 H123 V538"/>
+      <text class="ss" x="640" y="570">peering</text>
+      <path class="ln" d="M842 58 V70 H728 V328 H748"/>
+      <path class="ln" d="M842 350 H728 V428 H173 V420"/>
+    </svg>
+    <p class="infra-note">실선은 요청·배포, 점선은 VPC peering과 Atlas로 나가는 NAT egress다. 웹·이미지·OTA는 CloudFront에서 끝나고 Prod VPC로 들어오지 않는다. 크롤 추천은 Dev VPC에 있고 운영 RDS만 peering으로 닿는다.</p>
   </figure>
   <table>
     <tr><th>apps/api</th><td>환자 앱 · 병원 어드민 · 내부 운영 어드민이 함께 쓰는 핵심 API. 도메인 모듈 80개, REST + WebSocket. LangGraph 스레드·메시지 동기화와 비회원 SSE 프록시 포함</td></tr>
