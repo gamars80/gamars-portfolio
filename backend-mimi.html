@@ -71,6 +71,20 @@
   .gate span.g { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: #fff; }
   .gate span.g.ok { background: var(--green-bg); border-color: #cfe3cc; }
   .gate span.arrow { color: var(--muted); }
+  .infra { margin: 14px 0 4px; }
+  .infra figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .lane { display: grid; grid-template-columns: 64px 1fr; gap: 8px; align-items: start; margin: 6px 0; }
+  .lane-k { font-size: 11px; font-weight: 700; color: var(--muted); padding-top: 9px; }
+  .boxes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.35; }
+  .box b { display: block; font-weight: 650; }
+  .box small { color: var(--muted); font-size: 11.5px; }
+  .box.edge { background: var(--blue-bg); border-color: #d3e7f6; }
+  .box.compute { background: var(--orange-bg); border-color: #f5e0c8; }
+  .box.data { background: var(--green-bg); border-color: #d5e4d3; }
+  .box.ship { background: var(--purple-bg); border-color: #e4d8ee; }
+  .infra-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 720px) { .lane { grid-template-columns: 1fr; } .lane-k { padding-top: 0; } }
   @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
   @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
   @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
@@ -219,6 +233,57 @@
   <!-- ============ ARCH ============ -->
   <h2 id="arch">🏗️ 2. 시스템 아키텍처</h2>
   <p>하나의 NestJS 모노레포에서 Nest 앱 7개와 Strapi가 공통 라이브러리를 공유합니다. 추천 대화 그래프 자체는 이 레포 밖 LangGraph Platform에서 돌고, API는 그 실행을 저장·프록시합니다.</p>
+  <figure class="infra">
+    <figcaption>운영 구성. Terraform 스택 기준 (2026-11)</figcaption>
+    <div class="lane">
+      <div class="lane-k">진입</div>
+      <div class="boxes">
+        <div class="box"><b>환자 앱</b><small>React Native</small></div>
+        <div class="box"><b>병원 어드민 · Haru</b><small>Amplify · dev-frontend</small></div>
+        <div class="box"><b>웹 · OTA</b><small>S3 + CloudFront</small></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-k">엣지</div>
+      <div class="boxes">
+        <div class="box edge"><b>Route53</b><small>api · deeplink → 같은 ALB</small></div>
+        <div class="box edge"><b>ALB</b><small>HTTPS · blue / green 타깃</small></div>
+        <div class="box edge"><b>이미지 CDN</b><small>CloudFront + Lambda@Edge</small></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-k">컴퓨트</div>
+      <div class="boxes">
+        <div class="box compute"><b>API</b><small>ECS on EC2 · ASG · CodeDeploy</small></div>
+        <div class="box compute"><b>푸시 워커</b><small>별도 스택 · Fargate</small></div>
+        <div class="box compute"><b>관상 분석</b><small>전용 EC2 · ALB 호스트 룰</small></div>
+        <div class="box compute"><b>Strapi</b><small>EC2 · 미디어는 CloudFront</small></div>
+        <div class="box compute"><b>모니터링</b><small>Grafana · Prometheus · Tempo · Pyroscope</small></div>
+        <div class="box compute"><b>Bastion</b><small>SSM 포트포워딩</small></div>
+        <div class="box compute"><b>크롤 추천</b><small>Dev EC2 · VPC peering으로 운영 RDS</small></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-k">데이터</div>
+      <div class="boxes">
+        <div class="box data"><b>RDS MySQL</b><small>Primary + Replica</small></div>
+        <div class="box data"><b>ElastiCache</b><small>Redis replication group</small></div>
+        <div class="box data"><b>OpenSearch</b><small>통합검색 · nori</small></div>
+        <div class="box data"><b>MongoDB Atlas</b><small>서울 · 앱/Grafana/LangGraph 계정 분리</small></div>
+        <div class="box data"><b>Qdrant</b><small>벡터 검색 EC2</small></div>
+        <div class="box data"><b>Secrets Manager</b><small>env · GCP · Mongo</small></div>
+      </div>
+    </div>
+    <div class="lane">
+      <div class="lane-k">배포</div>
+      <div class="boxes">
+        <div class="box ship"><b>GitHub Actions</b><small>OIDC · 장기 키 없음</small></div>
+        <div class="box ship"><b>ECR</b><small>API · Strapi · face-reading</small></div>
+        <div class="box ship"><b>CodeDeploy</b><small>마이그레이션 후 blue/green</small></div>
+      </div>
+    </div>
+    <p class="infra-note">운영 VPC는 public 2 / private app 2 / private data 2, NAT 2대. 이미지 CDN과 Amplify는 dev·프론트 스택이고, 크롤 추천 운영 배치는 전용 VPC가 아니라 Dev VPC와 peering이다. 푸시 워커 state는 API와 분리한다.</p>
+  </figure>
   <table>
     <tr><th>apps/api</th><td>환자 앱 · 병원 어드민 · 내부 운영 어드민이 함께 쓰는 핵심 API. 도메인 모듈 80개, REST + WebSocket. LangGraph 스레드·메시지 동기화와 비회원 SSE 프록시 포함</td></tr>
     <tr><th>apps/analytics</th><td>마케팅 어트리뷰션 · 광고 동기화 · 이벤트 분석 (MongoDB)</td></tr>
@@ -377,7 +442,7 @@
 
   <div class="domain" id="d-infra">
     <h3>☁️ 3-12. 인프라 · DevOps · 관측성</h3>
-    <div class="stack"><span class="tag t-blue">Terraform</span><span class="tag t-orange">ECS Fargate</span><span class="tag t-gray">GitHub Actions</span><span class="tag t-purple">OTel · Prometheus · Grafana</span></div>
+    <div class="stack"><span class="tag t-blue">Terraform</span><span class="tag t-orange">ECS on EC2 · Fargate</span><span class="tag t-gray">GitHub Actions</span><span class="tag t-purple">OTel · Prometheus · Grafana</span></div>
     <ul>
       <li>dev와 prod의 AWS(VPC, ECS 오토스케일링, RDS Primary/Replica, ElastiCache, OpenSearch, Qdrant, ALB, CloudFront, Route53, Secrets Manager)를 <b>Terraform</b>으로 관리. 컨테이너 런타임은 Node.js 22</li>
       <li>운영 MongoDB는 dev와 분리된 Atlas 전용 클러스터(서울, M10~M20 자동 확장, 3노드, 연속 백업). API·Analytics·Face Reading·Grafana·LangGraph가 계정을 나눔. Terraform은 <code>infrastructure/mongodb-atlas/prod</code></li>
