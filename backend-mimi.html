@@ -95,7 +95,7 @@
       그 위에 결제·채팅·검색·LLM 상담·마케팅 어트리뷰션을 NestJS 모노레포와 Terraform AWS로 묶었고,
       <b>2026년 9월 일본 · 중국 · 대만 · 미국 · 싱가포르 5개국 앱·웹 정식 출시</b>까지 일정과 안정성을 책임졌습니다.<br /><br />
       소수 인원으로 이 규모를 운영한 방식은 <b>AI를 코드 생산에만 쓰지 않고, 서비스 기능으로 제품화</b>한 것입니다.
-      상담 통역·요약·RAG 에이전트·관상 분석처럼 모델 API를 실제 트래픽 경로에 올리고, 동시에 에이전트 개발(룰·스킬·MCP)과 배포 게이트로 변경 속도를 유지했습니다.
+      상담 통역·요약·RAG 에이전트·관상 분석처럼 모델 API를 실제 트래픽 경로에 올리고, Cursor와 Claude에 룰·스킬·MCP를 붙여 개발 속도를 유지했습니다. 같은 MCP를 기획전·병원 입점·CS 조회 같은 운영 도구로도 열었습니다.
     </div>
   </div>
 
@@ -200,6 +200,7 @@
     <a href="#d-crawl">3-11. 병원 데이터 수집 · 크롤링</a><br />
     <a href="#d-infra">3-12. 인프라 · DevOps · 관측성</a><br />
     <a href="#ai">4. AI-Native 개발 워크플로우</a><br />
+    <a href="#ai-mcp">4-0. Cursor · Claude · 서비스 MCP</a><br />
     <a href="#ai-deploy">4-4. AI 시대의 안정적인 배포</a><br />
     <a href="#trouble">5. 문제 해결 사례</a><br />
     <a href="#principle">6. 일하는 방식</a>
@@ -212,7 +213,7 @@
     <tr><th>Framework</th><td><span class="tag t-red">NestJS 10</span><span class="tag t-gray">Express</span><span class="tag t-gray">Socket.io</span><span class="tag t-gray">Bull</span><span class="tag t-gray">class-validator</span><span class="tag t-gray">Swagger / OpenAPI (orval)</span></td></tr>
     <tr><th>Database</th><td><span class="tag t-orange">MySQL 8 (Primary / Replica)</span><span class="tag t-orange">TypeORM</span><span class="tag t-green">MongoDB Atlas (운영 전용)</span><span class="tag t-green">Mongoose</span><span class="tag t-red">Redis / ElastiCache</span></td></tr>
     <tr><th>Search</th><td><span class="tag t-purple">OpenSearch</span><span class="tag t-purple">nori · kuromoji · ICU</span><span class="tag t-purple">alias 무중단 재색인</span></td></tr>
-    <tr><th>AI / LLM</th><td><span class="tag t-green">LangGraph Platform</span><span class="tag t-green">OpenAI (GPT · Realtime · Vision)</span><span class="tag t-green">Anthropic</span><span class="tag t-green">Google Gemini</span><span class="tag t-green">Qdrant (RAG 청크)</span><span class="tag t-green">MCP SDK</span><span class="tag t-green">Google STT · Vision · Translate</span></td></tr>
+    <tr><th>AI / LLM</th><td><span class="tag t-green">Cursor</span><span class="tag t-green">Claude</span><span class="tag t-green">MCP</span><span class="tag t-green">LangGraph Platform</span><span class="tag t-green">OpenAI (GPT · Realtime · Vision)</span><span class="tag t-green">Anthropic</span><span class="tag t-green">Google Gemini</span><span class="tag t-green">Qdrant (RAG 청크)</span><span class="tag t-green">Google STT · Vision · Translate</span></td></tr>
     <tr><th>External</th><td><span class="tag t-gray">TossPayments</span><span class="tag t-gray">Agora RTC</span><span class="tag t-gray">Aligo 알림톡</span><span class="tag t-gray">FCM · APNs</span><span class="tag t-gray">Twilio</span><span class="tag t-gray">AWS SES</span><span class="tag t-gray">Google Places</span><span class="tag t-gray">Firecrawl</span><span class="tag t-gray">Strapi CMS</span></td></tr>
     <tr><th>Infra</th><td><span class="tag t-orange">AWS ECS Fargate</span><span class="tag t-orange">EC2</span><span class="tag t-orange">RDS</span><span class="tag t-orange">ALB</span><span class="tag t-orange">S3 · CloudFront · Lambda@Edge</span><span class="tag t-orange">Route53</span><span class="tag t-orange">Secrets Manager</span><span class="tag t-orange">SSM Bastion</span><span class="tag t-blue">Terraform</span><span class="tag t-blue">Docker</span></td></tr>
     <tr><th>CI/CD</th><td><span class="tag t-gray">GitHub Actions</span><span class="tag t-gray">GitHub OIDC → AWS</span><span class="tag t-gray">dev EC2 Blue-Green</span><span class="tag t-gray">prod ECS CodeDeploy</span><span class="tag t-gray">main 머지 필수 체크: PMC 시뮬레이션</span></td></tr>
@@ -465,7 +466,8 @@
       <li><b>AI 피부·관상 분석</b>: OpenAI Vision으로 사진과 문답을 분석해 피부 축(axis) 점수를 계산하고, 결과에 맞는 시술을 추천</li>
       <li><b>인이미지 번역 PoC</b>: 세로로 긴 상세 이미지를 여백 기준으로 자른 뒤 OCR·번역·재렌더를 거쳐 다시 이어 붙이는 파이프라인을 GPU EC2에서 검증. 운영에 쓰지 않기로 해 2026-11에 앱과 GPU 인프라 코드를 제거</li>
       <li>LLM 번역 품질 평가(LLM-as-judge), 의료 용어집 품질 관리, 상담 요약</li>
-      <li>뷰티 여행 플래너는 LangGraph가 아닙니다. 기간·동선·회복 간격은 <code>planner-core</code>가 만들고, 가이드 문장만 일정 JSON 위에 붙입니다. 예약 확정이 아니라 상담으로 잇는 초안입니다. 병원 입점·운영 조회는 내부 MCP로 연결합니다.</li>
+      <li>뷰티 여행 플래너는 LangGraph가 아닙니다. 기간·동선·회복 간격은 <code>planner-core</code>가 만들고, 가이드 문장만 일정 JSON 위에 붙입니다. 예약 확정이 아니라 상담으로 잇는 초안입니다.</li>
+      <li><b>운영 MCP</b>: 기획자는 Claude에서 기획전을 만들고, 병원 입점은 공식 홈페이지를 조사해 계정·의사·상품을 draft로 등록합니다. 노출을 켜고 입점을 활성화하는 일은 사람 어드민에 남깁니다. CS 조회 툴은 계정 역할마다 열리는 도구가 다릅니다. 개발에 쓴 Cursor 절차는 <a href="#ai-mcp">4-0</a>에 있습니다.</li>
     </ul>
   </div>
 
@@ -557,6 +559,27 @@
     </div>
   </div>
 
+  <h3 id="ai-mcp">4-0. Cursor · Claude · 서비스 MCP</h3>
+  <p>개발은 Cursor에서 Claude로 돌렸습니다. 기능은 제가 범위와 완료 조건을 정하고, 에이전트가 룰·스킬을 읽은 뒤 구현과 테스트를 반복합니다. 상담 상태, 결제·환불, 개인정보처럼 틀리면 상담이 깨지는 경로는 사람이 확인하고 배포합니다. 개발자 3명이 환자 앱, 병원 CRM, 백엔드를 이 절차로 출시까지 갔습니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>개발에 붙인 MCP</h4>
+      <ul>
+        <li>MySQL MCP로 dev 스키마와 데이터를 확인하고 쿼리를 작성합니다. 테이블을 추측해서 쓰지 않습니다.</li>
+        <li>Figma MCP로 화면을 읽고 API 계약을 맞춥니다. 라이브러리 문서 MCP로 지금 버전의 API를 확인합니다.</li>
+        <li>DDL을 건드리면 엔티티와 마이그레이션을 같이 고치도록 룰로 막았습니다. 운영 DB는 bastion 스킬 없이 열지 않습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>서비스에 연 MCP</h4>
+      <ul>
+        <li><b>병원 입점.</b> Claude가 공식 홈페이지를 조사해 계정·프로필·의사·시술 상품·상세를 prod draft로 넣습니다. 활성화는 사람이 어드민에서 합니다.</li>
+        <li><b>기획전.</b> 기획자는 Claude 데스크톱에서 OAuth로 <code>/mcp</code>에 접속해 기획전을 만들고 고칩니다. 에디터와 같은 관리자 API라 결과가 바로 보이고, 노출을 켜는 일은 어드민에 남깁니다.</li>
+        <li><b>CS 조회.</b> 병원·시술·후기·FAQ·상담 정책·앱 링크를 역할별로 엽니다. 등록되지 않은 툴은 목록에도 없고, 시술 가격·전화·결제 키는 내리지 않습니다.</li>
+      </ul>
+    </div>
+  </div>
+
   <h3>4-1. 에이전트에게 주는 맥락: 3개의 층</h3>
   <div class="grid2">
     <div class="card">
@@ -578,9 +601,9 @@
     <div class="card">
       <h4>🔌 MCP — 실제 시스템에 연결</h4>
       <ul>
-        <li>MySQL MCP로 dev DB 스키마와 데이터를 직접 확인하고 코드를 작성 (추측으로 쿼리를 쓰지 않음)</li>
-        <li>Figma MCP로 디자인을 읽어 API 계약을 맞추고, 라이브러리 문서 MCP로 최신 API 확인</li>
+        <li>개발용 MySQL·Figma·문서 MCP와, 서비스용 입점·기획전·CS MCP를 나눠 운영. 상세는 <a href="#ai-mcp">4-0</a></li>
         <li>DB에 DDL을 실행하면 엔티티와 마이그레이션을 반드시 함께 수정하도록 룰로 강제</li>
+        <li>기획전 MCP는 관리자 API를 루프백으로 호출해 에디터와 결과가 같고, 토큰은 MCP 전용 키로 서명</li>
       </ul>
     </div>
     <div class="card">
@@ -647,6 +670,7 @@
         <li>문제가 있는 변경은 Jest·PMC 시뮬레이션 단계에서 멈춰 운영에 반영되기 전에 차단</li>
         <li>팀원 누구나 같은 룰·스킬 위에서 작업하므로 사람마다 코드 품질 편차가 적음</li>
         <li>신규 팀원 온보딩 = 룰·스킬·스펙을 읽는 것</li>
+        <li>기획전 작성과 병원 draft 입점을 Claude와 MCP로 옮겨, 반복 입력은 에이전트가 하고 노출·활성화는 사람이 함</li>
       </ul>
     </div>
   </div>
