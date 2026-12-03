@@ -567,7 +567,7 @@
     </div>
     <div class="card">
       <h4>도구</h4>
-      <ul><li>서드파티는 Figma·Context7·Firecrawl·MongoDB·토스페이먼츠 문서 MCP와 벤더한 MySQL MCP입니다. 직접 만든 운영 도구는 입점·기획전 23종·CS 11종·SMT입니다. 읽기는 열고, 노출·활성화·결제·개인정보는 사람이 닫습니다.</li></ul>
+      <ul><li>서드파티는 API의 Figma·Context7·Firecrawl·MongoDB·토스 문서·MySQL에 더해, 환자 앱·병원 어드민·콘텐츠 SMT에서도 Figma·Context7·Supabase·힉스필드를 씁니다. 직접 만든 운영 도구는 입점·기획전 23종·CS 11종·SMT입니다.</li></ul>
     </div>
     <div class="card">
       <h4>가드레일</h4>
@@ -591,6 +591,9 @@
         <li><b>MongoDB.</b> 미미톡 메시지와 분석 이벤트의 컬렉션·인덱스를 확인하고 쿼리를 씁니다.</li>
         <li><b>토스페이먼츠.</b> 연동 가이드 MCP로 승인·취소·웹훅을 상담료·방문 예약금 구현과 맞춥니다. NHN KCP·포트원 MCP는 결제 문서를 대조할 때 열었고, 운영 결제는 토스입니다.</li>
         <li><b>MySQL.</b> 서드파티 서버를 레포에 벤더했습니다. dev 스키마·인덱스·데이터를 보고 쿼리를 씁니다. 파괴적 DDL은 서버가 막고, DDL을 했으면 엔티티와 마이그레이션을 같이 고칩니다. 운영 DB는 이 MCP로 열지 않고 bastion 스킬만 씁니다.</li>
+        <li><b>환자 앱.</b> Figma의 MIMI 파일로 홈·상담 화면을 읽습니다. Meta·Google Ads SDK를 올리기 전에 Context7로 버전 차이를 확인합니다.</li>
+        <li><b>병원 어드민.</b> Figma MCP로 화면을 구현하되, 받은 hex는 디자인 시스템 토큰으로 바꿔 넣습니다.</li>
+        <li><b>콘텐츠 SMT.</b> Figma의 구조·스크린샷·디테일을 랜딩 블록으로 옮깁니다. 클립 존 좌표는 Supabase MCP로 고치고, 예능 자막의 타이밍은 힉스필드 MCP로 After Effects 콤포지션·키프레임을 읽습니다.</li>
       </ul>
     </div>
     <div class="card">
