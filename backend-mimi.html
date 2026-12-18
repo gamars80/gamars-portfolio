@@ -389,14 +389,13 @@
 
       <rect x="748" y="428" width="188" height="150" rx="10" fill="#fbf6ef" stroke="#f0dcc4"/>
       <text class="lb" x="842" y="452" text-anchor="middle" fill="#d9730d">DEV VPC</text>
-      <text class="tt" x="842" y="476" text-anchor="middle">10.0.0.0/16</text>
+      <text class="tt" x="842" y="476" text-anchor="middle">크롤 · 추천</text>
       <text class="ss" x="842" y="498" text-anchor="middle">crawl EC2</text>
-      <text class="ss" x="842" y="518" text-anchor="middle">운영 RDS로 peering</text>
-      <text class="ss" x="842" y="548" text-anchor="middle">전용 VPC 없음</text>
+      <text class="ss" x="842" y="518" text-anchor="middle">운영 RDS 연동</text>
 
       <rect x="16" y="152" width="708" height="448" rx="14" fill="#f7f6f3" stroke="#c8c6c0" stroke-width="1.5"/>
       <text class="tt" x="232" y="174">Prod VPC</text>
-      <text class="ss" x="330" y="174">10.20.0.0/16 · ap-northeast-2</text>
+      <text class="ss" x="330" y="174">ap-northeast-2</text>
 
       <rect x="86" y="138" width="100" height="28" rx="7" fill="#fff" stroke="#c5dff0"/>
       <text class="tt" x="136" y="157" text-anchor="middle" font-size="13">IGW</text>
@@ -472,11 +471,11 @@
       <path class="ln" d="M198 510 H230"/>
       <path class="ln-d" d="M307 220 V212 H730 V195 H748"/>
       <path class="ln-d" d="M748 530 H732 V576 H123 V538"/>
-      <text class="ss" x="640" y="570">peering</text>
+      <text class="ss" x="640" y="570">내부망 연결</text>
       <path class="ln" d="M842 58 V70 H728 V328 H748"/>
       <path class="ln" d="M842 350 H728 V428 H173 V420"/>
     </svg>
-    <p class="infra-note">실선은 요청·배포, 점선은 VPC peering과 Atlas로 나가는 NAT egress다. 웹·이미지·OTA는 CloudFront에서 끝나고 Prod VPC로 들어오지 않는다. 크롤 추천은 Dev VPC에 있고 운영 RDS만 peering으로 닿는다.</p>
+    <p class="infra-note">실선은 요청·배포, 점선은 내부망 연결과 Atlas로 나가는 NAT egress다. 웹·이미지·OTA는 CloudFront에서 끝나고 Prod VPC로 들어오지 않는다. 크롤 추천은 Dev VPC에 있고 운영 RDS에만 내부망으로 닿는다.</p>
   </figure>
   <table>
     <tr><th>apps/api</th><td>환자 앱 · 병원 어드민 · 내부 운영 어드민이 함께 쓰는 핵심 API. 도메인 모듈 80개, REST + WebSocket. LangGraph 스레드·메시지 동기화와 비회원 SSE 프록시 포함</td></tr>
