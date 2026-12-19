@@ -6,7 +6,7 @@
 <title>기형남 · Backend Engineer</title>
 <style>
   :root {
-    --text: #37352f; --muted: #787774; --line: #e9e9e7; --bg-soft: #f7f6f3;
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
     --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
     --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
     --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
@@ -17,7 +17,7 @@
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
     line-height: 1.65; font-size: 15px;
   }
-  .cover { height: 180px; background: linear-gradient(120deg, #1f3b73 0%, #2383e2 55%, #7fc4e8 100%); }
+  .cover { height: 180px; background: #5b9df5; }
   .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
   .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
   h1 { font-size: 40px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
@@ -79,36 +79,37 @@
   @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
   @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
   .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
-  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; }
-  .topnav a { padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
   .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
   .topnav .sub { border-top: 1px solid var(--line); }
   .topnav .sub a { padding: 9px 14px; font-size: 13px; }
   .flowlink { display: inline-block; margin: 4px 0 10px; padding: 7px 14px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
   @media print { .topnav, .flowlink { display: none; } }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
-<nav class="topnav"><div><a href="./index.html">← 포트폴리오</a><a class="on" href="./backend-mimi.html">백엔드 이력서</a><a href="./consult-flow.html">상담 플로우 · 실제 화면</a></div></nav>
+<nav class="topnav"><div><a href="./mimi.html">← 리스타 미미</a><a class="on" href="./backend-mimi.html">백엔드</a><a href="./admin-hospital-haru.html">어드민</a><a href="./app-patient-rn.html">환자 앱</a><a href="./consult-flow.html">상담 플로우</a><a href="./skills.html">기술 스킬</a></div></nav>
 <div class="cover"></div>
 <div class="page">
   <div class="icon">🧑‍💻</div>
   <h1>기형남</h1>
-  <div class="subtitle">Backend / Tech Lead · 실시간 영상·음성 AI를 서비스로 만든 개발 총괄 — 해외환자 플랫폼 <b>MIMI</b></div>
+  <div class="subtitle">Backend / Tech Lead · 해외 환자 상담 플랫폼 <b>MIMI</b> 개발 총괄</div>
 
   <div class="callout blue">
     <div class="ci">💡</div>
     <div>
-      해외 환자와 한국 병원을 <b>다국어 메신저 상담과 비대면 영상 상담</b>으로 잇는 플랫폼 MIMI에서 백엔드·인프라·출시 기술 결정을 총괄했습니다.
-      핵심은 연구용 데모가 아니라 실서비스 상담 파이프라인입니다. 환자가 상담을 신청하면 병원과의 <b>자동 번역 채팅(미미톡)</b>이 바로 열리고, 병원이 그 방에서 영상통화를 걸면 Agora 통화 위에 <b>STT → 의료 용어 교정 → 통역 자막</b>이 붙습니다. 품질·지연·비용은 운영 지표로 관리했습니다.
-      그 위에 결제·채팅·검색·LLM 상담·마케팅 어트리뷰션을 NestJS 모노레포와 Terraform AWS로 묶었고,
-      <b>2026년 9월 일본 · 중국 · 대만 · 미국 · 싱가포르 5개국 앱·웹 정식 출시</b>까지 일정과 안정성을 책임졌습니다.<br /><br />
-      소수 인원으로 이 규모를 운영한 방식은 <b>AI를 코드 생산에만 쓰지 않고, 서비스 기능으로 제품화</b>한 것입니다.
-      상담 통역·요약·RAG 에이전트·관상 분석처럼 모델 API를 실제 트래픽 경로에 올렸습니다. 개발과 운영은 Cursor·Claude로 돌리되, 품질은 개인 프롬프트가 아니라 저장소에 둔 <b>AX 하네스</b>(룰·스킬·스펙·MCP·배포 게이트)로 같게 유지했습니다. 기획전도 같은 하네스로 열고, 노출과 입점 활성화는 사람이 닫습니다.
+      해외 환자와 한국 병원을 <b>다국어 메신저 상담과 비대면 영상 상담</b>으로 잇는 플랫폼 MIMI의 개발을 총괄했습니다. 백엔드와 인프라를 만들고, 출시까지의 기술 결정을 맡았습니다.
+      실제 환자와 병원이 쓰는 상담 기능을 만들었습니다. 환자가 상담을 신청하면 병원과의 <b>자동 번역 채팅(미미톡)</b>이 바로 열리고, 병원이 그 방에서 영상통화를 걸면 Agora 통화 위에 <b>STT → 의료 용어 교정 → 통역 자막</b>이 붙습니다. 번역 품질과 속도, 비용은 지표를 보면서 관리했습니다.
+      결제·채팅·검색·LLM 상담·마케팅 어트리뷰션은 NestJS 모노레포 하나에서 개발하고, AWS 인프라는 Terraform으로 관리합니다.
+      <b>2026년 9월 일본 · 중국 · 대만 · 미국 · 싱가포르 5개국에 앱과 웹을 정식 출시</b>했고, 일정과 안정성을 챙겼습니다.<br /><br />
+      적은 인원이라 <b>개발할 때도 AI를 쓰고, 서비스 기능에도 AI를 넣었습니다</b>.
+      상담 통역과 요약, RAG 에이전트, 관상 분석이 지금 서비스에서 돌아갑니다. 개발과 운영에는 Cursor와 Claude를 씁니다. 누가 작업해도 결과가 비슷하도록 룰·스킬·스펙·MCP·배포 게이트를 저장소에 함께 두었고, 이 묶음을 <b>AX 하네스</b>라고 부릅니다. 기획전도 같은 방식으로 만들고, 노출과 입점은 사람이 마지막에 확인하고 켭니다.
     </div>
   </div>
 
-  <h2 id="lead">🧭 기술 총괄 · 로드맵 · 출시 책임</h2>
+  <h2 id="lead">맡은 일</h2>
   <div class="grid2">
     <div class="card">
       <h4>역할</h4>
@@ -121,18 +122,18 @@
       </ul>
     </div>
     <div class="card">
-      <h4>실서비스 AI 제품화</h4>
+      <h4>서비스에 넣은 AI</h4>
       <ul>
-        <li>논문·학습 파이프라인보다 <b>외부 모델 API를 제품 경로에 올리는 일</b>에 집중</li>
+        <li>모델을 직접 학습시키지 않고 <b>외부 모델 API를 서비스에 붙이는 일</b>을 맡음</li>
         <li>통역·요약·RAG·Vision 추천을 latency 예산·fallback·비용·QA 도구와 함께 운영</li>
-        <li>연구 데모가 아니라 결제·예약·푸시가 붙은 상담 플로우 안에서 AI가 동작하도록 설계</li>
+        <li>결제·예약·푸시가 이어지는 상담 과정 안에서 AI가 동작하도록 설계</li>
         <li>품질 회귀는 STT/번역 샘플·p95 천장·자동 요약 QA로 막음</li>
       </ul>
     </div>
   </div>
 
-  <h2 id="highlight-video">🎥 핵심 경험 — 메신저 상담 → 번역 채팅 → 영상통화 · 실시간 통역</h2>
-  <p>해외 환자와 한국 의료진이 각자 언어로 쓰고, 듣고, 읽게 만드는 것이 제품의 중심이었습니다. 환자 앱(React Native) · API(NestJS) · 병원 어드민(React)이 한 흐름을 나눠 맡는 구조를 설계하고, 백엔드 계약과 상태 규칙을 정했습니다.</p>
+  <h2 id="highlight-video">메신저 상담에서 영상통화 통역까지</h2>
+  <p>해외 환자와 한국 의료진이 각자 자기 언어로 대화할 수 있게 만드는 일이 가장 중요했습니다. 환자 앱(React Native) · API(NestJS) · 병원 어드민(React)이 한 흐름을 나눠 맡는 구조를 설계하고, 백엔드 계약과 상태 규칙을 정했습니다.</p>
   <a class="flowlink" href="./consult-flow.html">실제 구현 화면으로 흐름 보기 →</a>
   <div class="stack" style="margin:8px 0 12px">
     <span class="tag t-orange">MySQL (케이스)</span><span class="tag t-green">MongoDB (대화)</span><span class="tag t-gray">Agora RTC</span><span class="tag t-gray">Socket.io + Redis Adapter</span><span class="tag t-green">OpenAI STT · Realtime</span><span class="tag t-green">Google Chirp · Gemini fallback</span><span class="tag t-gray">APNs VoIP · FCM · 알림톡</span>
@@ -149,7 +150,7 @@
         .fh { fill: #37352f; }
         .fht { font: 700 13.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #fff; }
         .fl { font: 700 13px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
-        .fls { font: 11px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #787774; }
+        .fls { font: 11px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #5f5e5a; }
         .fc { font: 12px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
         .fa { fill: none; stroke: #6f6d68; stroke-width: 1.5; marker-end: url(#flow-arrow); }
       </style>
@@ -236,7 +237,7 @@
     <li><b>품질 · 지연 · 비용</b>: STT post-edit timeout, 번역 glossary top-k, style rewrite 조건부 호출, p95 회귀 천장으로 hot path 예산을 관리하고, STT 품질 QA·배치 회귀 도구로 통역 품질을 제품 지표처럼 추적했습니다.</li>
   </ul>
 
-  <h2 id="launch">🚀 글로벌 출시</h2>
+  <h2 id="launch">글로벌 출시</h2>
   <p>한국 사용자가 아닌 <b>해외 환자 전용 서비스</b>로 기획해, 첫 출시부터 5개국에 앱과 웹을 동시에 열었습니다. 국가별 언어·시간대·결제·알림 채널을 백엔드에서 모두 다르게 처리해야 했습니다.</p>
   <table>
     <tr><th style="width:auto">국가</th><th style="width:auto">언어</th><th style="width:auto">백엔드에서 대응한 것</th></tr>
@@ -248,15 +249,15 @@
   </table>
   <div class="grid2">
     <div class="card">
-      <h4>🌐 서비스</h4>
+      <h4>서비스</h4>
       <ul>
-        <li>모바일 앱 — 일본 · 중국 · 대만 · 미국 · 싱가포르 스토어 출시 (국내 스토어 미출시)</li>
-        <li>웹 버전 출시 <a href="https://mi-mi.co.kr/en">mi-mi.co.kr</a> — 앱 설치 없이 탐색 · 상담 신청 가능, 한국 IP는 차단한 해외 전용 서비스</li>
+        <li>모바일 앱: 일본 · 중국 · 대만 · 미국 · 싱가포르 스토어 출시 (국내 스토어 미출시)</li>
+        <li>웹 버전 출시 <a href="https://mi-mi.co.kr/en">mi-mi.co.kr</a>: 앱 설치 없이 탐색 · 상담 신청 가능, 한국 IP는 차단한 해외 전용 서비스</li>
         <li>병원 · 파트너 소개 <a href="https://biz.mi-mi.co.kr/">biz.mi-mi.co.kr</a></li>
       </ul>
     </div>
     <div class="card">
-      <h4>🧭 출시 준비에서 맡은 것</h4>
+      <h4>출시 준비에서 맡은 것</h4>
       <ul>
         <li>국가별 유입을 추적하는 단축 링크 · 딥링크 · 유입 경로 추적으로 현지 마케팅 성과 측정</li>
         <li>모든 시간을 UTC로 저장하고 환자 시간대로 표시해, 한국 병원과 해외 환자의 상담 시간을 맞춤</li>
@@ -282,11 +283,11 @@
     <div class="stat"><b>4단계</b><span>배포 자동 검증 게이트</span></div>
   </div>
 
-  <h2>📑 목차</h2>
+  <h2>목차</h2>
   <div class="toc">
-    <a href="#lead">🧭 기술 총괄 · 로드맵 · 출시</a><br />
-    <a href="#highlight-video">🎥 핵심 — 메신저 상담 → 영상 통역</a><br />
-    <a href="#launch">🚀 글로벌 출시</a><br />
+    <a href="#lead">맡은 일</a><br />
+    <a href="#highlight-video">메신저 상담에서 영상통화 통역까지</a><br />
+    <a href="#launch">글로벌 출시</a><br />
     <a href="#stack">1. 기술 스택</a><br />
     <a href="#arch">2. 시스템 아키텍처</a><br />
     <a href="#d-video">3-1. 영상통화 · 실시간 통역 (상세)</a><br />
@@ -309,7 +310,7 @@
   </div>
 
   <!-- ============ STACK ============ -->
-  <h2 id="stack">🧰 1. 기술 스택</h2>
+  <h2 id="stack">1. 기술 스택</h2>
   <table>
     <tr><th>Language / Runtime</th><td><span class="tag t-blue">TypeScript</span><span class="tag t-blue">Node.js 22</span></td></tr>
     <tr><th>Framework</th><td><span class="tag t-red">NestJS 10</span><span class="tag t-gray">Express</span><span class="tag t-gray">Socket.io</span><span class="tag t-gray">Bull</span><span class="tag t-gray">class-validator</span><span class="tag t-gray">Swagger / OpenAPI (orval)</span></td></tr>
@@ -324,7 +325,7 @@
   </table>
 
   <!-- ============ ARCH ============ -->
-  <h2 id="arch">🏗️ 2. 시스템 아키텍처</h2>
+  <h2 id="arch">2. 시스템 아키텍처</h2>
   <p>하나의 NestJS 모노레포에서 Nest 앱 7개와 Strapi가 공통 라이브러리를 공유합니다. 추천 대화 그래프 자체는 이 레포 밖 LangGraph Platform에서 돌고, API는 그 실행을 저장·프록시합니다.</p>
   <figure class="infra">
     <figcaption>운영 인프라 구성도 · Terraform 기준</figcaption>
@@ -339,7 +340,7 @@
         .nd.blue { fill: #e7f3f8; stroke: #c5dff0; }
         .nd.purple { fill: #f6f3f9; stroke: #e0d4ea; }
         .tt { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
-        .ss { font: 11.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #787774; }
+        .ss { font: 11.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #5f5e5a; }
         .lb { font: 700 11px ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .04em; }
         .wire { fill: none; stroke: #6f6d68; stroke-width: 1.35; }
         .ln { fill: none; stroke: #6f6d68; stroke-width: 1.35; marker-end: url(#infra-arrow); }
@@ -393,7 +394,7 @@
       <text class="ss" x="842" y="498" text-anchor="middle">crawl EC2</text>
       <text class="ss" x="842" y="518" text-anchor="middle">운영 RDS 연동</text>
 
-      <rect x="16" y="152" width="708" height="448" rx="14" fill="#f7f6f3" stroke="#c8c6c0" stroke-width="1.5"/>
+      <rect x="16" y="152" width="708" height="448" rx="14" fill="#f7f8fa" stroke="#c8c6c0" stroke-width="1.5"/>
       <text class="tt" x="232" y="174">Prod VPC</text>
       <text class="ss" x="330" y="174">ap-northeast-2</text>
 
@@ -502,12 +503,12 @@
   </div>
 
   <!-- ============ DOMAINS ============ -->
-  <h2>🧩 3. 기술 도메인별 경험</h2>
+  <h2>3. 기술 도메인별 경험</h2>
 
   <div class="domain" id="d-video">
-    <h3>🎥 3-1. 영상통화 · 실시간 통역 (상세)</h3>
+    <h3>3-1. 영상통화 · 실시간 통역 (상세)</h3>
     <div class="stack"><span class="tag t-gray">Agora RTC</span><span class="tag t-gray">Socket.io + Redis Adapter</span><span class="tag t-green">OpenAI STT · Realtime</span><span class="tag t-green">Google Chirp</span><span class="tag t-green">Gemini fallback</span><span class="tag t-gray">APNs VoIP · FCM</span><span class="tag t-orange">ECS Task Protection</span></div>
-    <p class="muted">상단 핵심 요약의 상세 버전입니다. 통화 세션, 통역 파이프라인, 상담 후 처리를 나눠 썼습니다.</p>
+    <p class="muted">위에서 짧게 소개한 영상통화를 자세히 적었습니다. 통화 세션, 통역 파이프라인, 상담 후 처리를 나눠 썼습니다.</p>
     <figure class="infra">
       <figcaption>통화 중 통역 자막 · 원문은 바로 보내고, 번역과 저장은 뒤에서</figcaption>
       <svg viewBox="0 0 960 250" role="img" aria-label="통화 중 STT 번역 자막 파이프라인">
@@ -561,7 +562,7 @@
   </div>
 
   <div class="domain" id="d-chat">
-    <h3>💬 3-2. 메신저 상담 · 미미톡 번역 채팅</h3>
+    <h3>3-2. 메신저 상담 · 미미톡 번역 채팅</h3>
     <div class="stack"><span class="tag t-orange">MySQL (케이스 정본)</span><span class="tag t-green">MongoDB (방 · 메시지)</span><span class="tag t-gray">부분 유니크 인덱스</span><span class="tag t-gray">BullMQ</span><span class="tag t-green">OpenAI 번역 · Moderation</span><span class="tag t-gray">알림톡 · FCM · WhatsApp</span></div>
     <p class="muted">지금 MIMI 상담의 입구입니다. 환자 앱의 모든 상담 버튼이 여기로 모이고, 영상통화도 이 방에서 시작합니다.</p>
     <figure class="infra">
@@ -598,7 +599,7 @@
         <text class="ss" x="390" y="206">📹 영상통화 예약 · 통화 기록 카드</text>
         <text class="ss" x="378" y="238">시스템 카드는 dedupeKey 부분 유니크로 멱등</text>
 
-        <rect x="682" y="10" width="268" height="250" rx="10" fill="#f7f6f3" stroke="#e9e9e7"/>
+        <rect x="682" y="10" width="268" height="250" rx="10" fill="#f7f8fa" stroke="#e9e9e7"/>
         <text class="lb" x="698" y="32" fill="#5f5e5b">상태 전이</text>
         <rect class="nd blue" x="698" y="46" width="236" height="32" rx="8"/>
         <text class="tt" x="816" y="67" text-anchor="middle">REQUESTED</text>
@@ -628,7 +629,7 @@
   </div>
 
   <div class="domain" id="d-pay">
-    <h3>💳 3-3. 결제 · 예약금 · 정산 대사</h3>
+    <h3>3-3. 결제 · 예약금 · 정산 대사</h3>
     <div class="stack"><span class="tag t-gray">TossPayments</span><span class="tag t-orange">MySQL 트랜잭션</span><span class="tag t-gray">멱등성</span></div>
     <ul>
       <li>토스페이먼츠 결제 승인·취소·환불과 주문 원장(ledger) 설계</li>
@@ -640,7 +641,7 @@
   </div>
 
   <div class="domain" id="d-search">
-    <h3>🔎 3-4. 통합 검색 엔진</h3>
+    <h3>3-4. 통합 검색 엔진</h3>
     <div class="stack"><span class="tag t-purple">OpenSearch</span><span class="tag t-purple">nori · kuromoji · ICU</span><span class="tag t-gray">컨셉 사전</span><span class="tag t-gray">NDCG 기준선</span></div>
     <p class="muted">해외 환자가 자기 언어로 시술을 치면, 상품·병원·의사·전후사진·후기를 한 화면에서 찾게 만든 검색입니다. MySQL이 정본이고 OpenSearch는 다시 만들 수 있는 읽기 모델입니다.</p>
     <ul>
@@ -655,23 +656,23 @@
   </div>
 
   <div class="domain" id="d-ai">
-    <h3>🤖 3-5. AI · LLM 서비스 (실서비스 제품화)</h3>
+    <h3>3-5. AI · LLM 서비스</h3>
     <div class="stack"><span class="tag t-green">LangGraph Platform</span><span class="tag t-green">OpenAI</span><span class="tag t-green">Anthropic</span><span class="tag t-green">Gemini</span><span class="tag t-green">MCP</span><span class="tag t-gray">sharp</span></div>
-    <p class="muted">모델 학습/연구보다, 외부 LLM·STT·Vision API를 인증·결제·다국어 UX가 붙은 서비스 경로에 올리는 쪽입니다.</p>
+    <p class="muted">외부 LLM·STT·Vision API를 로그인, 결제, 다국어 화면이 있는 실제 서비스에 연결했습니다.</p>
     <ul>
       <li><b>AI 상담 에이전트</b>: 병원·시술 RAG 그래프는 LangGraph Platform(<code>resta-agent</code>)에서 실행합니다. 이 레포의 API는 스레드 생성, Mongo 메시지 동기화, 비회원 SSE 프록시, 병원·시술·리뷰 메타데이터 보강을 맡습니다. 브라우저는 LangGraph 키를 받지 않습니다. 회원 채팅, 비회원, 병원 페이지 전용 모드가 있습니다.</li>
-      <li>대화 원문은 MongoDB, 스레드 식별자는 MySQL(<code>langgraph_thread_id</code>)입니다. 그래프 체크포인트는 운영 Atlas의 전용 계정 <code>resta_langgraph</code>가 <code>langgraph_checkpoints</code>와 <code>langgraph_checkpoint_writes</code>만 씁니다. Qdrant는 통합검색 엔진이 아니라 이 RAG용 텍스트 청크 저장소입니다.</li>
+      <li>대화 원문은 MongoDB, 스레드 식별자는 MySQL(<code>langgraph_thread_id</code>)입니다. 그래프 체크포인트는 운영 Atlas의 전용 계정 <code>resta_langgraph</code>가 <code>langgraph_checkpoints</code>와 <code>langgraph_checkpoint_writes</code>만 씁니다. Qdrant에는 이 RAG가 쓰는 텍스트 청크만 저장하고, 통합검색은 OpenSearch가 맡습니다.</li>
       <li><b>커뮤니티 AI 멤버</b>: Anthropic 호출과 크론은 <code>persona-worker</code>만 수행합니다. prod Redis 스위치가 꺼져 있으면 세션을 만들지 않고, 워커는 API ECS와 state를 나눈 별도 Fargate입니다.</li>
       <li><b>AI 피부·관상 분석</b>: OpenAI Vision으로 사진과 문답을 분석해 피부 축(axis) 점수를 계산하고, 결과에 맞는 시술을 추천</li>
       <li><b>인이미지 번역 PoC</b>: 세로로 긴 상세 이미지를 여백 기준으로 자른 뒤 OCR·번역·재렌더를 거쳐 다시 이어 붙이는 파이프라인을 GPU EC2에서 검증. 운영에 쓰지 않기로 해 2026-11에 앱과 GPU 인프라 코드를 제거</li>
       <li>LLM 번역 품질 평가(LLM-as-judge), 의료 용어집 품질 관리(룰·LLM 판정 → 운영 인력 승인 → 번역 반영), 상담 요약</li>
-      <li>뷰티 여행 플래너는 LangGraph가 아닙니다. 기간·동선·회복 간격은 <code>planner-core</code>가 만들고, 가이드 문장만 일정 JSON 위에 붙입니다. 예약 확정이 아니라 상담으로 잇는 초안입니다.</li>
+      <li>뷰티 여행 플래너는 LangGraph가 아닙니다. 기간·동선·회복 간격은 <code>planner-core</code>가 만들고, 가이드 문장만 일정 JSON 위에 붙입니다. 결과는 초안이고, 예약은 상담에서 확정합니다.</li>
       <li><b>운영 MCP</b>: 병원 입점 로컬 MCP, 기획전 원격 MCP 23종, CS 조회 11종, 이미지용 SMT MCP를 나눠 씁니다. 노출을 켜고 입점을 활성화하는 일은 사람 어드민에 남깁니다. 도구 목록은 <a href="#ai-mcp">4-0</a>에 있습니다.</li>
     </ul>
   </div>
 
   <div class="domain" id="d-i18n">
-    <h3>🌏 3-6. 다국어 · 비동기 번역 파이프라인</h3>
+    <h3>3-6. 다국어 · 비동기 번역 파이프라인</h3>
     <div class="stack"><span class="tag t-gray">Bull Queue</span><span class="tag t-red">Redis Cache</span><span class="tag t-green">Google Translate / LLM</span><span class="tag t-gray">OpenCC</span></div>
     <ul>
       <li>병원·시술·리뷰·기획전·상담 신청서를 ko / en / ja / zh-TW / zh-CN 5개 언어로 제공</li>
@@ -682,7 +683,7 @@
   </div>
 
   <div class="domain" id="d-noti">
-    <h3>🔔 3-7. 알림 (알림톡 · 푸시 · SMS · 메일)</h3>
+    <h3>3-7. 알림 (알림톡 · 푸시 · SMS · 메일)</h3>
     <div class="stack"><span class="tag t-gray">Aligo</span><span class="tag t-gray">FCM · APNs</span><span class="tag t-gray">Twilio</span><span class="tag t-orange">AWS SES</span></div>
     <ul>
       <li>카카오 알림톡 템플릿을 DB로 관리하고, 발송 실패 시 SMS로 대체 발송(failover). 초당 발송량을 제한해 대량 발송(fan-out) 처리</li>
@@ -693,7 +694,7 @@
   </div>
 
   <div class="domain" id="d-attr">
-    <h3>📈 3-8. 마케팅 어트리뷰션 · 딥링크</h3>
+    <h3>3-8. 마케팅 어트리뷰션 · 딥링크</h3>
     <div class="stack"><span class="tag t-green">MongoDB</span><span class="tag t-gray">Universal Links / App Links</span><span class="tag t-gray">Install Referrer</span></div>
     <ul>
       <li>자체 단축 링크 도메인(link.mi-mi.co.kr)과 <b>Deferred Deep Link</b> 구현: 앱이 없으면 스토어로 보내고, 설치 후 첫 실행 때 원래 보려던 화면으로 연결</li>
@@ -703,7 +704,7 @@
   </div>
 
   <div class="domain" id="d-sched">
-    <h3>⏱️ 3-9. 분산 스케줄러</h3>
+    <h3>3-9. 분산 스케줄러</h3>
     <div class="stack"><span class="tag t-orange">MySQL 실행 테이블</span><span class="tag t-gray">Lease · Claim</span></div>
     <ul>
       <li>ECS 태스크가 여러 개 떠 있어도 스케줄러가 딱 한 번만 실행되도록 공통 <code>DistributedSchedulerService</code> 설계</li>
@@ -713,7 +714,7 @@
   </div>
 
   <div class="domain" id="d-auth">
-    <h3>🔐 3-10. 인증 · 권한 (병원 SaaS)</h3>
+    <h3>3-10. 인증 · 권한 (병원 SaaS)</h3>
     <div class="stack"><span class="tag t-gray">JWT · Passport</span><span class="tag t-gray">RBAC + ABAC</span><span class="tag t-gray">Helmet · Throttler</span></div>
     <ul>
       <li>환자 · 병원 어드민 · 슈퍼 어드민 권한을 분리하고, 병원 계정별 리소스 소유권 가드로 멀티테넌시 구현</li>
@@ -723,7 +724,7 @@
   </div>
 
   <div class="domain" id="d-crawl">
-    <h3>🕸️ 3-11. 병원 데이터 수집 · 크롤링</h3>
+    <h3>3-11. 병원 데이터 수집 · 크롤링</h3>
     <div class="stack"><span class="tag t-gray">Google Places</span><span class="tag t-gray">Firecrawl</span><span class="tag t-gray">Playwright · Puppeteer</span></div>
     <ul>
       <li>Google Places로 병원을 발굴하고 내부 병원 데이터와 연결</li>
@@ -736,7 +737,7 @@
   </div>
 
   <div class="domain" id="d-infra">
-    <h3>☁️ 3-12. 인프라 · DevOps · 관측성</h3>
+    <h3>3-12. 인프라 · DevOps · 관측성</h3>
     <div class="stack"><span class="tag t-blue">Terraform</span><span class="tag t-orange">ECS on EC2 · Fargate</span><span class="tag t-gray">GitHub Actions</span><span class="tag t-purple">OTel · Prometheus · Grafana</span></div>
     <ul>
       <li>dev와 prod의 AWS(VPC, ECS 오토스케일링, RDS Primary/Replica, ElastiCache, OpenSearch, Qdrant, ALB, CloudFront, Route53, Secrets Manager)를 <b>Terraform</b>으로 관리. 컨테이너 런타임은 Node.js 22</li>
@@ -749,11 +750,11 @@
   </div>
 
   <!-- ============ AI ============ -->
-  <h2 id="ai">🤖 4. AX 하네스</h2>
+  <h2 id="ai">4. AX 하네스</h2>
   <div class="callout yellow">
     <div class="ci">🧠</div>
     <div>
-      <b>핵심 관점</b> — 모델이 코드를 빨리 쓰는 것은 기본입니다. AX에서 표준으로 둔 것은 모델이 아니라 <b>하네스</b>입니다.
+      모델은 계속 바뀝니다. 그래서 어떤 모델을 쓰든 같은 기준으로 일하도록 <b>하네스</b>를 팀 표준으로 정했습니다.
       하네스는 도구, 컨텍스트, 가드레일, 검증 루프를 저장소에 코드로 쌓아, 누가 에이전트를 돌려도 같은 품질이 나오게 하는 층입니다.
       사람은 범위와 완료 조건을 조향하고, 에이전트가 실행합니다.
     </div>
@@ -785,7 +786,7 @@
       <ul>
         <li><b>Figma.</b> 환자 앱·병원 어드민 프레임을 읽어 컴포넌트와 API 필드를 맞춥니다. 화면을 다시 그리지 않습니다.</li>
         <li><b>Context7.</b> Nest·TypeORM과 라이브러리의 현재 시그니처를 문서로 확인한 뒤 구현합니다. 기억 속 API로 쓰지 않습니다.</li>
-        <li><b>Firecrawl.</b> 병원·매장 공식 페이지를 읽어 입점과 상품 조사에 씁니다. 구글 리뷰·전후 수집이 서버에서 도는 호출은 이 MCP가 아니라 Firecrawl API입니다.</li>
+        <li><b>Firecrawl.</b> 병원·매장 공식 페이지를 읽어 입점과 상품 조사에 씁니다. 서버에서 구글 리뷰와 전후사진을 수집할 때는 Firecrawl API를 따로 호출합니다.</li>
         <li><b>MongoDB.</b> 미미톡 메시지와 분석 이벤트의 컬렉션·인덱스를 확인하고 쿼리를 씁니다.</li>
         <li><b>토스페이먼츠.</b> 연동 가이드 MCP로 승인·취소·웹훅을 상담료·방문 예약금 구현과 맞춥니다. NHN KCP·포트원 MCP는 결제 문서를 대조할 때 열었고, 운영 결제는 토스입니다.</li>
         <li><b>MySQL.</b> 서드파티 서버를 레포에 벤더했습니다. dev 스키마·인덱스·데이터를 보고 쿼리를 씁니다. 파괴적 DDL은 서버가 막고, DDL을 했으면 엔티티와 마이그레이션을 같이 고칩니다. 운영 DB는 이 MCP로 열지 않고 bastion 스킬만 씁니다.</li>
@@ -826,7 +827,7 @@
   <h3>4-1. 컨텍스트와 도구를 저장소에 둔 방식</h3>
   <div class="grid2">
     <div class="card">
-      <h4>📏 Rules — 항상 지켜야 할 규칙 (17개)</h4>
+      <h4>Rules: 항상 지켜야 할 규칙 (17개)</h4>
       <ul>
         <li>에러 코드 필수, Swagger 응답 타입, 엔티티 위치, UTC 저장 같은 <b>프로젝트 헌법</b></li>
         <li>Replica 지연, 분산 스케줄러, 검색 워터마크, TypeORM 성능, Mongo 스캔량, 영상 상담 컨텍스트처럼 <b>실제 사고에서 나온 규칙</b></li>
@@ -834,7 +835,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>🧰 Skills — 도메인 운영 지식 (11개)</h4>
+      <h4>Skills: 도메인 운영 지식 (11개)</h4>
       <ul>
         <li>알림톡, 푸시 알림센터, 딥링크·유입 추적, 통합 검색 재색인, 병원 채팅, 전후사진 크롤, 헤어샵, Grafana, Swagger orval 제외</li>
         <li>“새 알림톡 시나리오 추가”처럼 <b>여러 레포와 외부 콘솔에 걸친 절차</b>를 에이전트가 순서대로 수행</li>
@@ -842,7 +843,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>🔌 MCP — 실제 시스템에 연결</h4>
+      <h4>MCP: 실제 시스템에 연결</h4>
       <ul>
         <li>개발용은 Figma·Context7·Firecrawl·MongoDB·토스 문서·MySQL, 운영용은 입점·기획전 23종·CS 11종·SMT. 예는 <a href="#ai-mcp">4-0</a></li>
         <li>MySQL MCP의 DDL은 엔티티·마이그레이션과 같이 가게 막고, 기획전 쓰기는 관리자 API 루프백과 MCP 전용 서명 키로 한정</li>
@@ -850,7 +851,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>📝 Specs — 구현 전 합의 (123개)</h4>
+      <h4>Specs: 구현 전 합의 (123개)</h4>
       <ul>
         <li>에이전트가 먼저 기획 의도, 예외 상황, 트레이드오프를 <b>인터뷰</b>하고, 합의된 내용을 스펙 파일로 작성</li>
         <li>스펙이 에이전트의 작업 지시서이자 리뷰 기준, 이후 유지보수 문서가 됨</li>
@@ -870,14 +871,14 @@
   </div>
 
   <h3>4-3. 사고가 규칙이 되는 피드백 루프</h3>
-  <p>하네스는 한 번에 설계한 문서가 아닙니다. 운영에서 생긴 사고를 다음 실행부터 막도록, 프롬프트가 아니라 룰과 스킬로 고친 결과입니다.</p>
+  <p>하네스는 운영하면서 조금씩 늘었습니다. 사고가 날 때마다 같은 일이 반복되지 않도록 룰이나 스킬로 남겼습니다.</p>
   <table>
     <tr><th>사고 / 문제</th><th style="width:auto">에이전트 룰로 만든 것</th></tr>
-    <tr><td>상담 취소 커밋 직후 Replica에서 읽어 환불이 누락됨</td><td><code>typeorm-replica-read-after-write</code> — 커밋 후 판단에 쓰는 조회는 master로 읽고, Replica로 되돌리면 실패하는 테스트를 남김</td></tr>
-    <tr><td>다중 태스크에서 알림이 중복 발송됨</td><td><code>scheduler-distributed-execution</code> — 스캔 lease와 아이템 claim 없이는 외부 발송 금지</td></tr>
-    <tr><td>상세 API가 조인 폭증과 직렬 await로 느려짐</td><td><code>typeorm-relations-performance</code> — 1:N 관계 동시 로딩 금지, 독립 조회는 <code>Promise.all</code></td></tr>
-    <tr><td>로컬 서버가 Docker DB를 바라봐 잘못된 데이터로 개발</td><td><code>local-api-uses-rds</code> — 잘못된 DB 설정을 발견하면 즉시 고치고, 시작 스크립트에서 차단</td></tr>
-    <tr><td>AI가 불필요한 추상화와 코드를 과하게 생성</td><td><code>lazy-senior-dev</code> — 표준 라이브러리 → 기존 의존성 → 최소 코드 순서로 판단. 단순화한 부분은 한계와 개선 방향을 주석으로 남김</td></tr>
+    <tr><td>상담 취소 커밋 직후 Replica에서 읽어 환불이 누락됨</td><td><code>typeorm-replica-read-after-write</code>: 커밋 후 판단에 쓰는 조회는 master로 읽고, Replica로 되돌리면 실패하는 테스트를 남김</td></tr>
+    <tr><td>다중 태스크에서 알림이 중복 발송됨</td><td><code>scheduler-distributed-execution</code>: 스캔 lease와 아이템 claim 없이는 외부 발송 금지</td></tr>
+    <tr><td>상세 API가 조인 폭증과 직렬 await로 느려짐</td><td><code>typeorm-relations-performance</code>: 1:N 관계 동시 로딩 금지, 독립 조회는 <code>Promise.all</code></td></tr>
+    <tr><td>로컬 서버가 Docker DB를 바라봐 잘못된 데이터로 개발</td><td><code>local-api-uses-rds</code>: 잘못된 DB 설정을 발견하면 즉시 고치고, 시작 스크립트에서 차단</td></tr>
+    <tr><td>AI가 불필요한 추상화와 코드를 과하게 생성</td><td><code>lazy-senior-dev</code>: 표준 라이브러리 → 기존 의존성 → 최소 코드 순서로 판단. 단순화한 부분은 한계와 개선 방향을 주석으로 남김</td></tr>
   </table>
 
   <h3 id="ai-deploy">4-4. AI 시대의 안정적인 배포: “AI가 만든 코드를 AI도 사람도 믿지 않는 구조”</h3>
@@ -897,7 +898,7 @@
 
   <div class="grid2">
     <div class="card">
-      <h4>🚧 에이전트가 절대 못 하게 막은 것</h4>
+      <h4>에이전트가 절대 못 하게 막은 것</h4>
       <ul>
         <li>로컬에서 운영/dev DB에 마이그레이션 실행</li>
         <li>지정되지 않은 AWS 프로파일로 Terraform 실행</li>
@@ -907,7 +908,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>📊 결과</h4>
+      <h4>결과</h4>
       <ul>
         <li>출시 직전 9월에는 하루에 여러 번 운영 배포를 하면서도 5개국 앱 · 웹 출시 일정을 지킴</li>
         <li>문제가 있는 변경은 Jest·PMC 시뮬레이션 단계에서 멈춰 운영에 반영되기 전에 차단</li>
@@ -919,7 +920,7 @@
   </div>
 
   <!-- ============ TROUBLE ============ -->
-  <h2 id="trouble">🛠️ 5. 문제 해결 사례</h2>
+  <h2 id="trouble">5. 문제 해결 사례</h2>
 
   <details open>
     <summary>① Replica 지연 때문에 환불이 조용히 누락된 사고</summary>
@@ -964,7 +965,7 @@
   </details>
 
   <!-- ============ PRINCIPLE ============ -->
-  <h2 id="principle">🧭 6. 일하는 방식</h2>
+  <h2 id="principle">6. 일하는 방식</h2>
   <div class="quote">“가장 좋은 코드는 쓰지 않은 코드다.” 필요한 만큼만 만들고, 대신 데이터 정합성·보안·장애 대응에는 타협하지 않습니다.</div>
   <ul>
     <li><b>문서 기반 개발</b>: 기능마다 스펙 문서를 먼저 쓰고 구현합니다. 아키텍처 문서 35편 이상을 작성했고, 사고가 나면 원인과 재발 방지 규칙을 팀 룰로 남깁니다.</li>

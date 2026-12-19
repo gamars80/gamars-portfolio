@@ -6,14 +6,14 @@
 <title>기형남 · 병원 어드민 & Haru Agent 프로젝트</title>
 <style>
   :root {
-    --text: #37352f; --muted: #787774; --line: #e9e9e7; --bg-soft: #f7f6f3;
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
     --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361; --orange-bg: #fbecdd; --orange: #d9730d;
     --purple-bg: #f6f3f9; --purple: #9065b0; --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
   }
   * { box-sizing: border-box; }
   body { margin: 0; color: var(--text); background: #fff; line-height: 1.65; font-size: 15px;
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
-  .cover { height: 180px; background: linear-gradient(120deg, #3b1f73 0%, #7a4fd6 50%, #f0a3c8 100%); }
+  .cover { height: 180px; background: #a48bf2; }
   .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
   .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
   h1 { font-size: 38px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
@@ -52,14 +52,21 @@
   .toc { font-size: 14px; } .toc a { text-decoration: none; color: var(--muted); }
   @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
   @media print { .cover { height: 80px; } .project, .card { break-inside: avoid; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  @media print { .topnav { display: none; } }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
+<nav class="topnav"><div><a href="./mimi.html">← 리스타 미미</a><a href="./backend-mimi.html">백엔드</a><a class="on" href="./admin-hospital-haru.html">어드민</a><a href="./app-patient-rn.html">환자 앱</a><a href="./consult-flow.html">상담 플로우</a><a href="./skills.html">기술 스킬</a></div></nav>
 <div class="cover"></div>
 <div class="page">
   <div class="icon">🏥</div>
   <h1>병원 어드민 &amp; Haru Agent</h1>
-  <div class="subtitle">MIMI 플랫폼의 두 운영 웹 — 기형남 · Backend Lead / API Owner (일부 프론트엔드 직접 구현)</div>
+  <div class="subtitle">MIMI를 운영하는 웹 두 개 · 기형남 · Backend Lead / API Owner (일부 프론트엔드 직접 구현)</div>
 
   <div class="props">
     <div class="k">🏢 소속</div><div>주식회사 리스타 · 개발 총괄</div>
@@ -87,11 +94,11 @@
     <a href="#p-hospital">1. resta-hospital · 병원 어드민</a> &nbsp;·&nbsp;
     <a href="#p-haru">2. haru-agent · 내부 운영 어드민</a> &nbsp;·&nbsp;
     <a href="#common">3. 두 프로젝트 공통 설계</a> &nbsp;·&nbsp;
-    <a href="#ai">4. AI 기반 개발 방식</a>
+    <a href="#ai">4. AI로 개발한 방식</a>
   </div>
 
   <!-- ================= HOSPITAL ================= -->
-  <h2 id="p-hospital">🏥 1. resta-hospital · 병원 어드민</h2>
+  <h2 id="p-hospital">1. resta-hospital · 병원 어드민</h2>
   <div class="project">
     <h3>병원이 해외 환자와 상담하고 예약까지 관리하는 SaaS 어드민</h3>
     <div class="meta">2025.12 ~ 현재 · 병원 원장·상담실장·코디네이터 사용 · PC 웹 + 모바일 웹</div>
@@ -132,7 +139,7 @@
   </div>
 
   <!-- ================= HARU ================= -->
-  <h2 id="p-haru">🛠️ 2. haru-agent · 내부 운영 어드민</h2>
+  <h2 id="p-haru">2. haru-agent · 내부 운영 어드민</h2>
   <div class="project">
     <h3>Team mimi 운영팀이 플랫폼 전체를 운영하는 백오피스</h3>
     <div class="meta">2025.12 ~ 현재 · SUPER_ADMIN · 내부 운영자 · 번역 검수자 사용 · AWS Amplify(Terraform) 배포</div>
@@ -171,10 +178,10 @@
   </div>
 
   <!-- ================= COMMON ================= -->
-  <h2 id="common">🧩 3. 두 프로젝트 공통 설계</h2>
+  <h2 id="common">3. 두 프로젝트 공통 설계</h2>
   <div class="grid2">
     <div class="card">
-      <h4>📜 API 계약 자동화</h4>
+      <h4>API 계약 자동화</h4>
       <ul>
         <li>NestJS Swagger 스펙에서 orval로 React Query 훅과 타입을 자동 생성</li>
         <li>모든 응답에 타입을 지정하도록 강제해 프론트엔드가 추측으로 타입을 쓰지 않게 함</li>
@@ -182,7 +189,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>🔐 권한 분리</h4>
+      <h4>권한 분리</h4>
       <ul>
         <li>병원 계정은 자기 병원 리소스만 접근 (리소스 소유권 가드)</li>
         <li>Haru Agent는 <code>SUPER_ADMIN</code>과 내부 직원(<code>ADMIN</code>) 계정만 로그인. CS 메뉴는 내부 운영 병원 소속 운영자만 접근</li>
@@ -190,7 +197,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>🌏 다국어 운영</h4>
+      <h4>다국어 운영</h4>
       <ul>
         <li>병원은 한국어로 입력하고, 환자에게는 5개 언어로 노출</li>
         <li>원문이 바뀌면 자동 번역하고, 수동 번역은 출처와 최신 여부를 표시</li>
@@ -198,7 +205,7 @@
       </ul>
     </div>
     <div class="card">
-      <h4>🛡️ 운영 사고 방지</h4>
+      <h4>운영 사고 방지</h4>
       <ul>
         <li>대량 발송 · 노출 전환처럼 되돌리기 어려운 작업은 저장 · 검증 후에만 실행</li>
         <li>삭제는 모두 소프트 삭제</li>
@@ -208,7 +215,7 @@
   </div>
 
   <!-- ================= AI ================= -->
-  <h2 id="ai">🤖 4. AI 기반 개발 방식</h2>
+  <h2 id="ai">4. AI로 개발한 방식</h2>
   <div class="callout purple">
     <div class="ci">⚡</div>
     <div>
