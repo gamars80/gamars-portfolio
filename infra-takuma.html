@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · 타쿠마 인프라</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
+    --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
+    --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fff;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .cover { height: 180px; background: #f08a7e; }
+  .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
+  .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
+  h1 { font-size: 40px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
+  h2 { font-size: 24px; margin: 48px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 18px; margin: 28px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 10px; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); }
+  code { background: #f1f1ef; padding: 0 5px; border-radius: 4px; font-size: 13px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+  .callout .ci { font-size: 20px; line-height: 1.4; }
+  .callout.blue { background: var(--blue-bg); } .callout.yellow { background: var(--yellow-bg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.5px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; color: var(--muted); width: 150px; }
+  details { border-radius: 6px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 4px; list-style: none; }
+  summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > div { padding: 2px 0 8px 22px; }
+  ul { margin: 6px 0; padding-left: 22px; } li { margin: 3px 0; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .quote { border-left: 3px solid var(--text); padding: 2px 14px; margin: 12px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; font-size: 14px; }
+  .gate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin: 10px 0; }
+  .gate span.g { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: #fff; }
+  .gate span.g.ok { background: var(--green-bg); border-color: #cfe3cc; }
+  .gate span.arrow { color: var(--muted); }
+  .infra { margin: 14px 0 4px; }
+  .infra figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .infra svg { width: 100%; height: auto; display: block; }
+  .infra-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media print { .cover { height: 80px; } details > div { display: block !important; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  @media print { .topnav { display: none; } }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./takuma.html">← 타쿠마 리얼 모드</a><a href="./backend-takuma.html">백엔드</a><a href="./frontend-takuma.html">프론트엔드</a><a class="on" href="./infra-takuma.html">인프라</a><a href="./takuma-saju.html">청아 플로우</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">☁️</div>
+  <h1>기형남</h1>
+  <div class="subtitle">Infra · 타쿠마 리얼 모드 (개인 프로젝트)</div>
+  <p><span class="badge">개인 프로젝트 · 회사 업무 아님</span></p>
+
+  <div class="callout blue">
+    <div class="ci">💡</div>
+    <div>
+      타쿠마는 <b>AI 팀원들과 함께 만든 서비스</b>이고, 일하는 방식은 <a href="./index.html#harness">하네스 소개</a>에 적었습니다. 이 페이지는 그 서비스를 올려 두고 운영하는 인프라, 즉 AWS Terraform 구성과 배포 파이프라인, 운영 감시, 변경을 막는 검증 장치를 코드 기준으로 정리한 것입니다. 모든 내용은 각 레포 <code>origin/main</code>의 파일과 커밋에서 확인한 것만 적었습니다.<br /><br />
+      구성은 단순합니다. 서울 리전의 VPC 하나에 EC2 한 대(Caddy, API, Qdrant 컨테이너)와 RDS 한 대를 두고, 웹은 S3와 CloudFront로 서빙합니다. 배포는 GitHub Actions가 OIDC로 역할을 받아 실행하고, main에는 보호 규칙 대신 AI 쪽 훅이 머지 조건을 강제합니다. 비용이 커지는 자원(NAT, ALB, 다중 AZ)은 아직 두지 않았고, 그 한계도 아래에 함께 적었습니다.
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>72</b><span>선언된 resource 블록 (plan 기준 생성 수 아님)</span></div>
+    <div class="stat"><b>16</b><span>Terraform .tf 파일 (prod 13 · bootstrap 2 · 모듈 1)</span></div>
+    <div class="stat"><b>8</b><span>GitHub 워크플로 (api 2 · kuji 3 · admin 2 · infra 1)</span></div>
+    <div class="stat"><b>3</b><span>Route 53 헬스체크 (api · 소비자 웹 · 어드민 웹)</span></div>
+  </div>
+  <p class="muted">resource 72개는 bootstrap 6, envs/prod 57, modules/static-site 9의 합입니다. <code>for_each</code>로 늘어나는 실제 인스턴스 수는 확인하지 못했습니다. 인프라 레포 커밋은 33개(2026-11-02 ~ 2026-12-18)입니다.</p>
+
+  <h2 id="overview">1. 구성 한눈에</h2>
+  <figure class="infra">
+    <figcaption>프로덕션 구성도 · Terraform 기준 (계정·주소 값은 적지 않음)</figcaption>
+    <svg viewBox="0 0 960 470" role="img" aria-label="타쿠마 프로덕션 인프라 구성도">
+      <defs>
+        <marker id="infra-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#6f6d68"/>
+        </marker>
+      </defs>
+      <style>
+        .nd { fill: #fff; stroke: #c8c6c0; stroke-width: 1.25; }
+        .nd.blue { fill: #e7f3f8; stroke: #c5dff0; }
+        .nd.purple { fill: #f6f3f9; stroke: #e0d4ea; }
+        .nd.green { fill: #edf3ec; stroke: #cfe3cc; }
+        .nd.orange { fill: #fbecdd; stroke: #f0dcc4; }
+        .tt { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
+        .ss { font: 11.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #5f5e5a; }
+        .ln { fill: none; stroke: #6f6d68; stroke-width: 1.35; marker-end: url(#infra-arrow); }
+        .ln-d { fill: none; stroke: #8a877f; stroke-width: 1.35; stroke-dasharray: 4 3; marker-end: url(#infra-arrow); }
+      </style>
+
+      <rect class="nd" x="24" y="14" width="200" height="50" rx="8"/>
+      <text class="tt" x="124" y="34" text-anchor="middle">사용자 브라우저</text>
+      <text class="ss" x="124" y="52" text-anchor="middle">운영 사이트 · 리얼 모드</text>
+
+      <rect class="nd blue" x="300" y="14" width="190" height="50" rx="8"/>
+      <text class="tt" x="395" y="34" text-anchor="middle">Route 53</text>
+      <text class="ss" x="395" y="52" text-anchor="middle">호스팅 영역 · 헬스체크 3개</text>
+
+      <rect class="nd purple" x="740" y="14" width="196" height="50" rx="8"/>
+      <text class="tt" x="838" y="34" text-anchor="middle">GitHub Actions</text>
+      <text class="ss" x="838" y="52" text-anchor="middle">OIDC · 레포별 역할 4개</text>
+
+      <path class="ln" d="M224 39 H300"/>
+
+      <rect x="16" y="110" width="400" height="190" rx="12" fill="#f7f8fa" stroke="#c8c6c0"/>
+      <text class="ss" x="30" y="130">정적 사이트 (modules/static-site 4회 호출)</text>
+      <rect class="nd blue" x="30" y="144" width="180" height="50" rx="8"/>
+      <text class="tt" x="120" y="164" text-anchor="middle">CloudFront</text>
+      <text class="ss" x="120" y="182" text-anchor="middle">OAC · 보안 헤더 · TLS 1.2+</text>
+      <rect class="nd" x="230" y="144" width="170" height="50" rx="8"/>
+      <text class="tt" x="315" y="164" text-anchor="middle">S3 (비공개)</text>
+      <text class="ss" x="315" y="182" text-anchor="middle">app · admin · img · real</text>
+      <path class="ln" d="M210 169 H230"/>
+      <rect class="nd orange" x="30" y="214" width="370" height="64" rx="8"/>
+      <text class="tt" x="215" y="236" text-anchor="middle">리얼 모드 사이트</text>
+      <text class="ss" x="215" y="254" text-anchor="middle">별도 S3 · CloudFront · ACM, Basic 인증(CloudFront Function + KVS)</text>
+      <text class="ss" x="215" y="270" text-anchor="middle">API·DB는 운영 것을 그대로 사용</text>
+
+      <rect x="440" y="110" width="496" height="330" rx="12" fill="#f7f8fa" stroke="#c8c6c0" stroke-width="1.5"/>
+      <text class="ss" x="454" y="130">VPC (서울, AZ 2개) · NAT · ALB 없음</text>
+      <rect class="nd" x="460" y="144" width="456" height="150" rx="10"/>
+      <text class="ss" x="474" y="164">public 서브넷 · EC2 t4g.small (arm64, IMDSv2, SSH 닫힘, 접속은 SSM)</text>
+      <rect class="nd blue" x="474" y="178" width="130" height="50" rx="8"/>
+      <text class="tt" x="539" y="198" text-anchor="middle">Caddy</text>
+      <text class="ss" x="539" y="216" text-anchor="middle">80/443 · HTTPS</text>
+      <rect class="nd green" x="624" y="178" width="130" height="50" rx="8"/>
+      <text class="tt" x="689" y="198" text-anchor="middle">API 컨테이너</text>
+      <text class="ss" x="689" y="216" text-anchor="middle">NestJS · /health</text>
+      <rect class="nd purple" x="774" y="178" width="130" height="50" rx="8"/>
+      <text class="tt" x="839" y="198" text-anchor="middle">Qdrant</text>
+      <text class="ss" x="839" y="216" text-anchor="middle">포트 비공개</text>
+      <path class="ln" d="M604 203 H624"/>
+      <path class="ln" d="M754 203 H774"/>
+      <text class="ss" x="474" y="256">고정 IP(EIP) · 로그는 CloudWatch Logs(30일)로 전송</text>
+      <text class="ss" x="474" y="276">단일 인스턴스라 배포 중 수 초 다운타임이 있음</text>
+
+      <rect class="nd" x="460" y="320" width="456" height="100" rx="10"/>
+      <text class="ss" x="474" y="340">private 서브넷</text>
+      <rect class="nd blue" x="474" y="352" width="200" height="50" rx="8"/>
+      <text class="tt" x="574" y="372" text-anchor="middle">RDS MySQL 8.4</text>
+      <text class="ss" x="574" y="390" text-anchor="middle">db.t4g.micro · 단일 AZ · 백업 7일</text>
+      <text class="ss" x="700" y="372">3306은 API 보안 그룹에서만 허용</text>
+      <text class="ss" x="700" y="390">삭제 보호 · 암호화 · 비공개</text>
+      <path class="ln" d="M689 294 V320"/>
+
+      <path class="ln" d="M395 64 V110"/>
+      <path class="ln" d="M440 70 L530 144"/>
+
+      <rect class="nd purple" x="740" y="76" width="196" height="26" rx="6"/>
+      <text class="ss" x="838" y="93" text-anchor="middle">ECR · SSM 문서 · Secrets Manager</text>
+      <path class="ln-d" d="M838 64 V76"/>
+      <path class="ln-d" d="M838 102 V144"/>
+
+      <rect class="nd" x="16" y="330" width="400" height="110" rx="10"/>
+      <text class="tt" x="216" y="354" text-anchor="middle">운영 감시</text>
+      <text class="ss" x="216" y="376" text-anchor="middle">Route 53 헬스체크 30초 간격 → CloudWatch 알람(us-east-1)</text>
+      <text class="ss" x="216" y="396" text-anchor="middle">→ SNS → 메일 (알람·복구 모두)</text>
+      <text class="ss" x="216" y="420" text-anchor="middle">Terraform 상태: S3(버전 관리) + DynamoDB 잠금</text>
+    </svg>
+  </figure>
+  <p class="infra-note">그림의 점선은 배포 때만 쓰는 경로입니다. 도메인 이름과 계정 정보는 의도적으로 적지 않았습니다.</p>
+
+  <table>
+    <tr><th>구성 요소</th><th style="width:auto">사용 방식 (코드 근거)</th></tr>
+    <tr><td>Terraform 상태</td><td><code>bootstrap/</code>이 S3 버킷(버전 관리·암호화·공개 차단, <code>prevent_destroy</code>)과 DynamoDB 잠금 테이블을 최초 1회 만듭니다. provider는 프로필과 <code>allowed_account_ids</code>로 고정해, 다른 계정 자격증명이면 plan에서 막힙니다. Terraform 1.5.7이라 S3 네이티브 잠금(1.10+)을 못 써서 DynamoDB를 둔다고 주석에 적었습니다.</td></tr>
+    <tr><td>VPC</td><td>public 2 + private 2 서브넷(AZ 2개), 인터넷 게이트웨이. NAT와 ALB는 두지 않았고, 확장 시 이 VPC에 추가한다고 주석에 적었습니다. 보안 그룹은 api(80·443)와 db(3306, api 그룹에서만) 두 개입니다.</td></tr>
+    <tr><td>RDS</td><td>MySQL 8.4, <code>db.t4g.micro</code>, gp3 20GB에서 최대 50GB 자동 확장, 암호화, 비공개, 단일 AZ. 백업 7일, 삭제 보호, 최종 스냅샷 생성. 파라미터 그룹은 utf8mb4와 UTC입니다.</td></tr>
+    <tr><td>EC2 · ECR · SSM</td><td>Amazon Linux 2023 arm64 <code>t4g.small</code>, 고정 IP. 최초 부팅 스크립트가 docker·스왑 1GB·Caddy를 세팅합니다. ECR은 태그 불변·푸시 시 스캔·최근 10개만 보관. 배포는 SSM 문서 하나로만 실행합니다.</td></tr>
+    <tr><td>Qdrant</td><td>배포 스크립트가 컨테이너가 없을 때만 띄웁니다(메모리 768MB 제한, 포트 비공개, 데이터는 호스트 디렉터리). 앱에는 SSM 값으로 주소를 넘깁니다.</td></tr>
+    <tr><td>Secrets Manager · SSM 파라미터</td><td>비밀이 아닌 설정은 SSM 파라미터, 비밀값은 Secrets Manager 시크릿 하나(JSON)에 둡니다. DB 비밀번호·JWT·초기 어드민 비밀번호는 <code>random_password</code>로 만들고, 외부 연동 키는 자리표시자로 두고 사람이 채웁니다. <code>ignore_changes</code>로 Terraform은 최초 1회만 채웁니다. 배포 때 EC2가 둘을 합쳐 환경 파일을 다시 만듭니다.</td></tr>
+    <tr><td>S3 + CloudFront</td><td><code>modules/static-site</code> 하나로 소비자 웹, 어드민, 이미지, 리얼 모드를 모두 만듭니다. 비공개 버킷 + OAC, 압축, 관리형 보안 헤더 정책, TLS 1.2 이상. SPA는 403/404를 <code>index.html</code>로 돌려줍니다.</td></tr>
+    <tr><td>Route 53 · ACM</td><td>호스팅 영역과 A/AAAA 별칭을 <code>for_each</code>로 만듭니다. CloudFront용 인증서는 us-east-1 DNS 검증이고 <code>create_before_destroy</code>입니다. API의 HTTPS 인증서는 ACM이 아니라 Caddy가 자동 발급합니다.</td></tr>
+    <tr><td>GitHub OIDC</td><td>장기 AWS 키 없이 레포별 역할 4개(API 배포 1, 웹 배포 3)를 씁니다. 역할은 main 브랜치 워크플로만 신뢰합니다.</td></tr>
+    <tr><td>CloudWatch</td><td>API 컨테이너 로그를 awslogs 드라이버로 보냅니다(non-blocking, 30일 보관). 헬스체크 알람은 4절에서 설명합니다.</td></tr>
+  </table>
+
+  <h2 id="sites">2. 두 사이트</h2>
+  <p>같은 kuji 레포의 main 코드를 빌드 변수로 갈라 <b>운영 사이트</b>와 <b>리얼 모드 사이트</b> 두 곳에 올립니다. 리얼 모드 사이트는 <code>real.takuma.co.kr</code>이고, 빌드 때 <code>VITE_REAL_MODE=true</code>를 줍니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>운영 사이트</h4>
+      <ul>
+        <li>kuji <code>web-deploy.yml</code>이 올립니다.</li>
+        <li>빌드 뒤 번들 검사 스크립트가 리얼 모드 전용 코드(캡슐·세트·보관함·AI)가 섞였는지 검사하고, 섞였으면 올리지 않습니다(AC-REAL-4).</li>
+        <li>PG 심사 동안 두 사이트를 섞지 않는다는 정책을 코드로 막는 장치입니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>리얼 모드 사이트 (<code>real.takuma.co.kr</code>)</h4>
+      <ul>
+        <li>별도 S3 버킷, CloudFront, 전용 ACM 인증서, 전용 배포 역할(자기 버킷·배포판만).</li>
+        <li>사이트 전체를 기본 인증(Basic)으로 잠급니다. CloudFront Function이 viewer-request에서 Authorization 헤더를 KVS 값과 비교하고, 틀리면 401을 돌려줍니다. 값이 비어 있으면 아무도 통과하지 못합니다.</li>
+        <li>인증 정보는 코드에 없고 사람이 CLI로 KVS에 넣습니다.</li>
+        <li>운영 API와 운영 DB를 그대로 씁니다. 여기서 한 로그인·주문·채팅은 운영에 남습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <p>앞서 있던 비공개 미리보기 사이트 2개는 리얼 모드 사이트로 대체해 철거했습니다(7절).</p>
+
+  <h2 id="deploy">3. 배포 파이프라인</h2>
+  <h3>3-1. API</h3>
+  <div class="gate">
+    <span class="g ok">main 푸시</span><span class="arrow">→</span>
+    <span class="g ok">테스트</span><span class="arrow">→</span>
+    <span class="g ok">arm64 이미지 빌드 → ECR(태그 = 커밋 SHA)</span><span class="arrow">→</span>
+    <span class="g ok">SSM 문서로 EC2 배포</span><span class="arrow">→</span>
+    <span class="g ok">바깥에서 smoke</span>
+  </div>
+  <ul>
+    <li><b>이미지 빌드.</b> 같은 SHA 이미지가 ECR에 이미 있으면 빌드를 건너뜁니다. 태그가 불변이라 재실행과 롤백이 같은 코드 경로를 탑니다.</li>
+    <li><b>배포.</b> GitHub Actions가 OIDC로 역할을 받아 SSM 문서 <code>send-command</code>를 실행하고 결과를 최대 90회 × 10초 폴링합니다. 역할의 <code>ssm:SendCommand</code>는 이 문서와 이 인스턴스로만 제한돼 있어, 임의 셸 명령은 실행할 수 없습니다. <code>image</code> 파라미터도 <code>&lt;ECR 주소&gt;:&lt;7~40자리 16진 SHA&gt;</code> 형식만 받습니다.</li>
+    <li><b>서버 안 순서.</b> 환경 파일 생성 → ECR 로그인·pull → <code>scripts/migrate.cjs</code> 실행 → Qdrant 없으면 기동 → API 컨테이너 교체 → <code>/health</code> 최대 30회(2초 간격) 확인. 실패하면 직전 이미지로 자동 롤백하고 실패로 끝냅니다. 168시간 지난 이미지는 정리합니다.</li>
+    <li><b>마이그레이션.</b> <code>src/migrations/NNN-name.sql</code>을 파일명 순서로 한 번씩만 적용하고 <code>schema_migration</code> 테이블에 기록합니다. 배포마다 새 파일만 실행됩니다. MySQL DDL은 암묵 커밋이라 파일 단위 트랜잭션은 아니며, 이미 적용된 파일은 고치지 않고 새 번호로 냅니다.</li>
+    <li><b>smoke.</b> 서버 안 헬스체크는 배포 스크립트가 이미 했으므로, 워크플로 smoke는 사용자가 들어오는 길(도메인 → Caddy → 앱)을 바깥에서 봅니다. 실패하면 5초 뒤 2번 재시도(총 3회)하고, 에러 문구에 되돌리기 명령을 찍습니다.</li>
+    <li><b>동시성.</b> <code>deploy-prod</code> 그룹에서 겹치는 배포는 취소하지 않고 대기합니다.</li>
+  </ul>
+  <h3>3-2. 롤백</h3>
+  <p>수동 롤백은 <code>gh workflow run deploy -f sha=&lt;40자리 커밋&gt;</code>으로 deploy를 이전 sha로 다시 실행하는 것입니다. 테스트와 빌드를 건너뛰고 ECR에 남은 이미지(최근 10개)만 씁니다. 이미지가 없으면 실패하고 되돌릴 수 없다고 알립니다. 실행은 사용자 확인 뒤에 하며, 절차는 api의 <code>ops</code> 스킬에 문서로 있습니다. <b>한계:</b> 롤백은 DB 마이그레이션을 되돌리지 않습니다.</p>
+  <h3>3-3. 웹</h3>
+  <div class="gate">
+    <span class="g ok">빌드 · 테스트</span><span class="arrow">→</span>
+    <span class="g ok">S3 sync (3단계 캐시)</span><span class="arrow">→</span>
+    <span class="g ok">CloudFront 전체 무효화</span><span class="arrow">→</span>
+    <span class="g ok">새 번들이 바깥에서 보이는지 smoke</span>
+  </div>
+  <ul>
+    <li><b>소비자 웹(kuji <code>web-deploy.yml</code>).</b> <code>web/**</code> 변경 main 푸시, 수동 실행, 매일 04:00 KST 스케줄(장소 정적 페이지·사이트맵 재생성)로 돌아갑니다. <code>npm ci</code> → <code>npm test</code> → 빌드 → 번들 검사 → 업로드 → 무효화 → smoke 순서입니다.</li>
+    <li><b>캐시.</b> <code>assets/</code>(해시 파일)는 <code>max-age=31536000,immutable</code>, 나머지 정적 파일은 <code>max-age=3600</code>, <code>index.html</code>은 <code>no-cache</code>입니다. 옛 해시 파일은 지우지 않아 열려 있던 탭을 보호합니다.</li>
+    <li><b>smoke.</b> 빌드한 <code>index.html</code>의 JS 번들 경로가 바깥에서 보이고 200으로 받아질 때까지 10초 간격 최대 18회(약 3분) 확인합니다. 실패하면 배포를 실패로 남겨 GitHub 메일이 갑니다.</li>
+    <li><b>어드민(admin <code>deploy.yml</code>).</b> 같은 업로드·무효화·smoke 구조이고 푸시마다 배포합니다(경로 필터 없음). <code>tsc</code>와 테스트는 deploy가 아니라 pr-check에 있습니다.</li>
+    <li><b>리얼 모드(kuji <code>web-real.yml</code>).</b> 빌드 → S3 sync(<code>--delete</code>, 전부 <code>no-cache</code>) → <code>index.html</code> 업로드 → CloudFront 무효화입니다. 배포판 ID 저장소 변수가 없으면 모든 step을 건너뜁니다. <b>한계:</b> 이 워크플로에는 smoke 단계가 없습니다.</li>
+  </ul>
+
+  <h2 id="ops">4. 운영 감시</h2>
+  <ul>
+    <li><b>헬스체크 3개.</b> API(<code>/health</code> 응답에 <code>"status":"ok"</code> 문자열이 있는지 검사), 소비자 웹, 어드민 웹. 간격 30초, 실패 임계 3회입니다.</li>
+    <li><b>알람.</b> CloudWatch가 <code>HealthCheckStatus</code>를 60초 × 2회 평가해 1 미만이면 알람입니다. 데이터가 없어도 장애로 취급(<code>treat_missing_data = breaching</code>)하고, 알람과 복구(OK) 모두 SNS로 통지합니다. 알림 메일 주소는 레포에 넣지 않고 gitignore된 tfvars에 두며, apply 뒤 AWS 구독 확인 메일을 눌러야 알림이 옵니다.</li>
+    <li><b>리전.</b> 헬스체크 지표가 us-east-1에만 있어 알람과 SNS도 그곳에 둡니다.</li>
+    <li><b>로그.</b> API 컨테이너 로그는 CloudWatch Logs에 30일 보관합니다.</li>
+    <li><b>진단 절차.</b> 알람 설명에 api의 <code>ops</code> 스킬을 달아 대응 절차로 연결했습니다. 진단 5단계는 살아 있나 → 언제부터·무엇이 바뀌었나 → 로그 → 원인별 조치 → 재발 방지입니다. 진단은 읽기만 하고 되돌리기는 사용자 확인 뒤에 합니다.</li>
+    <li><b>smoke 스크립트.</b> api의 <code>scripts/smoke.mjs</code>는 읽기 전용으로 api·소비자 웹·어드민 웹을 바깥 경로로 확인하며, 배포 직후와 진단 때 씁니다.</li>
+  </ul>
+  <p class="muted">헬스체크·알람은 2026-12-03에 한 번의 커밋으로 도입했습니다. 이 감시가 실제 장애를 잡은 사례는 없습니다(기록 없음).</p>
+
+  <h2 id="verify">5. 검증 장치</h2>
+  <p>GitHub 무료 요금제라 main 보호 규칙을 걸 수 없습니다. 그래서 PR check 워크플로가 일부를 맡고, 나머지는 AI 쪽 훅 3종이 맡습니다.</p>
+  <h3>5-1. PR check 워크플로 (4개 레포, <code>pull_request</code> → main)</h3>
+  <table>
+    <tr><th>레포</th><th style="width:auto">검사</th></tr>
+    <tr><td>infra</td><td><code>terraform fmt -check -recursive</code>, <code>envs/prod</code>와 <code>bootstrap</code> 각각 <code>init -backend=false</code> + <code>validate</code>(AWS 접속 없음). Terraform 1.5.7 고정</td></tr>
+    <tr><td>api</td><td><code>pnpm test</code>, <code>pnpm contract:check</code>(컨트롤러 반환 타입과 계약 파일 일치), <code>pnpm spec:check</code>(스펙 완료 조건과 테스트 대응)</td></tr>
+    <tr><td>kuji</td><td><code>npm ci</code>, <code>npm test</code>, <code>npx tsc -b</code>, <code>npm run lint</code></td></tr>
+    <tr><td>admin</td><td><code>pnpm install --frozen-lockfile</code>, <code>pnpm exec tsc -b</code>, <code>pnpm lint</code></td></tr>
+  </table>
+  <p>동시성 그룹은 PR 번호별이고 새 푸시가 오면 이전 실행을 취소합니다. 도입은 2026-12-03입니다. <b>한계:</b> kuji의 Flutter(lib·android·ios) 검증은 아직 CI에 없습니다. CI에서 못 하는 검증(옆 레포 계약 파일 대조, kuji 테스트 일부)은 로컬 훅이 맡는 분담이라고 api 워크플로 주석에 적혀 있습니다.</p>
+  <h3>5-2. 훅 3종 (네 레포와 워크스페이스에 같은 3개 파일)</h3>
+  <div class="grid2">
+    <div class="card">
+      <h4>머지 게이트 <code>merge-gate.py</code></h4>
+      <ul>
+        <li><code>gh pr merge</code>는 그 PR의 <code>check</code>가 통과했고 실패·진행 중 검사가 없을 때만 허용합니다.</li>
+        <li><code>--admin</code>은 항상 차단합니다.</li>
+        <li>PR을 변수로 지정하면 통과를 확인할 수 없어 차단합니다. 여러 레포를 반복문으로 한꺼번에 머지하지 못하게 하는 의도입니다.</li>
+        <li><code>git push</code>는 main으로 직접 푸시를 차단합니다. main은 PR 머지로만 바뀝니다.</li>
+        <li><b>한계:</b> 사람이 GitHub 화면에서 직접 누르는 머지는 막지 못합니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>Stop 훅 <code>verify-on-stop.py</code></h4>
+      <ul>
+        <li>끝내기 전에, 커밋 안 된 변경이 있는 레포의 check를 직접 돌리고 실패하면 끝내지 못하게 막습니다(exit 2, 타임아웃 1200초).</li>
+        <li>같은 변경으로 이미 통과했으면 다시 돌리지 않고, 연속 3번 막으면 그다음은 통과시키고 실패를 알립니다(무한 반복 방지).</li>
+        <li>레포별 단계는 api: 테스트 + 계약 + 스펙, kuji: 계약 + 테스트 + 스펙 + <code>tsc -b</code> + lint, admin: 계약 + <code>tsc -b</code> + lint, infra: <code>fmt -check</code> + <code>envs/prod</code> validate입니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>위험 명령 차단 <code>block-dangerous.py</code></h4>
+      <ul>
+        <li>infra 기준으로 인프라를 바꾸는 Terraform 명령(적용·삭제·import·상태 조작·강제 잠금 해제), <code>-migrate-state</code>, 틀린 AWS 프로필, 강제 푸시를 차단합니다.</li>
+        <li>적용은 plan을 보여 준 뒤 사용자가 직접 합니다.</li>
+        <li><code>settings.json</code>은 <code>terraform plan</code>과 <code>git push</code>를 확인 후 실행으로 두고, <code>.env</code>·<code>secrets/</code>·<code>*.tfvars</code>·<code>*.tfstate</code>의 읽기·수정을 막습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>스킬 <code>check</code> · <code>pass</code></h4>
+      <ul>
+        <li><code>check</code>: fmt 확인과 validate. 사용자가 고치던 파일을 덮어쓰지 않도록 확인만 합니다.</li>
+        <li><code>pass</code>: diff를 보고 프로필 고정, 비밀값 유입, NAT·ALB 같은 비용 자원 신규, 교체 위험, user-data 변경 시 <code>-replace</code> 안내, RDS 삭제 보호를 점검합니다(읽기만).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">훅 스크립트는 다섯 곳에 같은 내용으로 두고 고치면 다섯 곳을 같이 고친다고 파일 주석에 적혀 있습니다. 세 레포 사본이 infra와 완전히 같은지는 대조하지 않았습니다.</p>
+
+  <h2 id="decisions">6. 설계 판단과 이유</h2>
+  <table>
+    <tr><th>판단</th><th style="width:auto">이유 (코드 주석·커밋 근거)</th></tr>
+    <tr><td>NAT·ALB 없이 단일 EC2 + Caddy</td><td>비용을 낮게 두는 구성입니다. 대가로 배포 중 수 초 다운타임이 있고, 무중단이 필요해지면 ALB + 2대(또는 ECS)로 옮긴다고 주석에 적었습니다.</td></tr>
+    <tr><td>RDS 단일 AZ</td><td>장애 시 자동 백업(7일)에서 복구합니다. 트래픽이 붙으면 multi_az·상위 클래스로 올린다고 적었습니다.</td></tr>
+    <tr><td>SSH 닫고 SSM 접속</td><td>열린 관리 포트를 없앱니다. 접속은 <code>aws ssm start-session</code>입니다.</td></tr>
+    <tr><td>배포를 SSM 문서 하나로 한정</td><td>GitHub Actions는 이 문서만 실행할 수 있고 임의 셸 명령은 못 씁니다. 이미지 파라미터도 SHA 형식만 받습니다.</td></tr>
+    <tr><td>OIDC 신뢰 대상에 계정·레포 ID 포함</td><td>"레포 이름을 바꿔도, 같은 이름을 남이 만들어도 안전하다"는 주석입니다. 웹 역할은 자기 버킷 sync와 자기 배포판 무효화만 허용합니다.</td></tr>
+    <tr><td>시크릿은 최초 1회만 Terraform이 채움</td><td>외부 키를 콘솔·CLI로 갱신해도 Terraform이 덮지 않게 했습니다. 대가로 DB 비밀번호를 Terraform에서 바꾸면 시크릿도 직접 같이 갱신해야 합니다.</td></tr>
+    <tr><td>Qdrant 기동을 user-data가 아니라 배포 스크립트에</td><td>user-data를 바꾸면 EC2가 다시 뜨기 때문입니다(<code>catalog.tf</code> 주석, 커밋 <code>4748581</code>). <code>ignore_changes = [ami, user_data]</code>로 AMI·부트스크립트 변경에도 서버가 교체되지 않게 했고, 바꾸려면 <code>-replace</code> 뒤 재배포합니다.</td></tr>
+    <tr><td>ECR 태그 불변 + 있으면 빌드 건너뜀</td><td>재실행과 롤백을 같은 코드 경로로 처리합니다.</td></tr>
+    <tr><td>웹 캐시 3단계, 옛 해시 파일 유지</td><td>해시 파일은 영구 캐시하고 <code>index.html</code>은 매번 검증하며, 열려 있던 탭을 보호합니다.</td></tr>
+    <tr><td>같은 main 코드를 빌드 변수로 갈라 두 사이트 운영</td><td>한 코드베이스로 유지하되, 일반 번들에 리얼 모드 코드가 섞이는 것은 번들 검사 스크립트로 막습니다.</td></tr>
+    <tr><td>main 보호 규칙 대신 훅</td><td>커밋 <code>fc38a40</code> 메시지: GitHub 무료 요금제라 main 보호 규칙을 걸 수 없어 AI 쪽 PreToolUse 훅으로 막는다고 적었습니다.</td></tr>
+    <tr><td>정적 사이트를 모듈 하나로</td><td>네 사이트가 같은 구조라 <code>modules/static-site</code>를 4번 호출합니다. 호스트 정규화와 Basic 인증은 viewer-request 함수를 하나만 붙일 수 있어 같이 쓰지 못하게 precondition으로 강제했습니다.</td></tr>
+  </table>
+
+  <h2 id="trouble">7. 겪은 문제와 해결</h2>
+  <details open>
+    <summary>① 같은 SHA 이미지를 다시 올리지 못해 재실행이 실패</summary>
+    <div><p><b>문제</b> ECR 태그가 불변이라, 같은 커밋으로 deploy를 다시 돌리면 이미지 푸시가 실패했습니다.</p><p><b>해결</b> 커밋 <code>8868e19</code>(2026-11-02)로 커밋 이미지가 이미 ECR에 있으면 빌드를 건너뛰게 했습니다. 이 구조가 나중에 sha 입력 롤백의 바탕이 됐습니다.</p></div>
+  </details>
+  <details>
+    <summary>② 배포 뒤 확인과 되돌리기 수단이 없었음</summary>
+    <div><p><b>문제</b> 배포가 끝났다는 것과 사용자에게 보인다는 것은 다릅니다. 새 번들이 바깥에서 실제로 보이는지 알 길이 없었고, 되돌리는 절차도 없었습니다.</p><p><b>해결</b> 2026-12-03에 api는 smoke·<code>sha</code> 입력 롤백·ops 스킬(<code>262e299</code>), kuji와 admin은 배포 뒤 smoke(<code>08ddbe3</code>, <code>22c1f1e</code>)를 넣었습니다. 실패하면 배포를 실패로 남겨 메일이 가게 했습니다.</p></div>
+  </details>
+  <details>
+    <summary>③ OIDC 신뢰 조건 수정</summary>
+    <div><p>최초 역할을 추가한 직후(2026-11-02) 커밋 <code>da814c7</code>로 GitHub immutable OIDC subject를 신뢰하도록 고치고 ECR <code>DescribeImages</code> 권한을 추가했습니다. 커밋 본문에 원인 서술이 없어 <b>수정했다</b>까지만 확인했습니다.</p></div>
+  </details>
+  <details>
+    <summary>④ 비공개 미리보기 사이트 2개를 리얼 모드 사이트로 일원화</summary>
+    <div><p><b>문제</b> 숨긴 메뉴를 빌드 변수로 켜서 별도 사이트에 올리던 미리보기(<code>3dafd51</code>)가 있었는데, 리얼 모드가 같은 역할을 하게 됐습니다.</p><p><b>해결</b> 리얼 모드 사이트를 추가(<code>ce4f285</code>, 2026-12-18)하고 미리보기를 철거했습니다(<code>41fb7c3</code>, AC-REAL-7). kuji에서는 미리보기 워크플로(<code>c577191</code>)와 단독 앱 설정(<code>c38b4c9</code>)을 지웠습니다.</p></div>
+  </details>
+  <details>
+    <summary>⑤ 훅 사본 동기화와 check 스킬의 덮어쓰기</summary>
+    <div><p>훅이 다섯 곳에 사본으로 있어, 검사 단계를 더할 때 같이 맞춰야 했습니다. 스펙 검사(<code>50e63cb</code>)와 계약 검사(<code>2c9a34f</code>) 단계를 추가하면서 동기화했습니다. 또 check 스킬이 <code>fmt -recursive</code>로 사용자가 고치던 파일을 덮어쓸 수 있어, <code>-check</code>로 확인만 하게 바꿨습니다(<code>aecde07</code>).</p></div>
+  </details>
+  <details>
+    <summary>⑥ 도메인 이전</summary>
+    <div><p>커밋 <code>1d31e9e</code>(2026-11-11)로 새 도메인의 호스팅 영역·인증서·CloudFront 별칭을 만들고, 옛 호스트 요청을 새 호스트로 301 처리하게 했습니다. infra README에는 옛 표기가 아직 남아 있고 CLAUDE.md가 이를 정정합니다. 문서가 코드보다 늦은 상태입니다.</p></div>
+  </details>
+
+  <h3>아직 부족한 점</h3>
+  <ul>
+    <li>단일 EC2·단일 AZ RDS라 배포 중 다운타임이 있고, 인스턴스 장애는 자동 백업 복구에 의존합니다.</li>
+    <li>롤백이나 헬스체크가 실제 장애를 처리한 기록은 없습니다. 장치는 있지만 쓰인 사례는 증명하지 못합니다.</li>
+    <li>롤백은 DB 마이그레이션을 되돌리지 않습니다.</li>
+    <li>리얼 모드 배포(<code>web-real.yml</code>)에는 smoke가 없고, kuji의 Flutter 검증은 CI에 아직 없습니다.</li>
+    <li>머지 게이트 훅은 사람이 GitHub 화면에서 직접 누르는 머지를 막지 못합니다.</li>
+    <li>실제 월 비용은 청구서로 확인하지 못했습니다.</li>
+  </ul>
+
+  <h2 id="principle">8. 일하는 방식</h2>
+  <div class="quote">“막아야 할 것은 사람의 기억이 아니라 구조로 막는다.”</div>
+  <ul>
+    <li><b>위험한 명령은 훅이 먼저</b>: 인프라 적용·강제 푸시·main 직접 푸시는 훅이 막고, 적용은 plan을 본 뒤 사람이 합니다.</li>
+    <li><b>끝났다고 말하기 전에 check</b>: 바뀐 레포마다 check 절차를 돌리고, Stop 훅이 빠뜨린 것을 잡습니다.</li>
+    <li><b>비용은 늘리기 전에 점검</b>: <code>pass</code> 스킬로 NAT·ALB 같은 자원이 새로 생기지 않았는지 diff에서 봅니다.</li>
+    <li><b>문서와 스펙 먼저</b>: 완료 조건(AC)을 테스트 이름에 달고 <code>spec:check</code>로 대조합니다. 일하는 방식 전체는 <a href="./index.html#harness">하네스 소개</a>에 있습니다.</li>
+  </ul>
+
+  <p class="muted" style="margin-top:40px">※ 기준은 gacha-infra·gacha-api·gacha-kuji·gacha-admin의 <code>origin/main</code>(2026-12-19)이고, 읽기만 했습니다(plan·apply 미실행). 수치는 파일을 직접 센 값입니다.</p>
+  <p class="muted">© gamars80 · gamars-portfolio</p>
+</div>
+</body>
+</html>
