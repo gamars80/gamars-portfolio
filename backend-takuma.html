@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>기형남 · Backend · 타쿠마 리얼 모드</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
+    --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
+    --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fff;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .cover { height: 180px; background: #f08a7e; }
+  .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
+  .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
+  h1 { font-size: 40px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
+  h2 { font-size: 24px; margin: 48px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 18px; margin: 28px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 12px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--red-bg); color: var(--red); font-size: 13.5px; font-weight: 700; border: 1px solid #f3c9cb; margin-bottom: 10px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+  .callout .ci { font-size: 20px; line-height: 1.4; }
+  .callout.blue { background: var(--blue-bg); } .callout.yellow { background: var(--yellow-bg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.5px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .tag { display: inline-block; padding: 1px 8px; margin: 2px 3px 2px 0; border-radius: 4px; font-size: 13px; white-space: nowrap; }
+  .t-blue { background: var(--blue-bg); color: #1a6aa8; } .t-green { background: var(--green-bg); color: var(--green); }
+  .t-orange { background: var(--orange-bg); color: var(--orange); } .t-purple { background: var(--purple-bg); color: var(--purple); }
+  .t-red { background: var(--red-bg); color: var(--red); } .t-gray { background: #f1f1ef; color: #5f5e5b; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; color: var(--muted); width: 150px; }
+  details { border-radius: 6px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 4px; list-style: none; }
+  summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > div { padding: 2px 0 8px 22px; }
+  ul { margin: 6px 0; padding-left: 22px; } li { margin: 3px 0; }
+  .domain { border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 16px 0; }
+  .domain h3 { margin-top: 0; }
+  .domain h4 { margin: 14px 0 2px; font-size: 14.5px; color: var(--muted); }
+  .domain .stack { margin: 4px 0 10px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .quote { border-left: 3px solid var(--text); padding: 2px 14px; margin: 12px 0; }
+  .toc { columns: 2; font-size: 14px; }
+  .toc a { text-decoration: none; color: var(--muted); }
+  .toc a:hover { color: var(--text); }
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 12px; position: relative; padding-bottom: 14px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+  .step .n { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .step .b { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .step .b b { display: block; margin-bottom: 2px; }
+  .step .who { float: right; font-size: 12px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; font-size: 14px; }
+  .gate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin: 10px 0; }
+  .gate span.g { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: #fff; }
+  .gate span.g.ok { background: var(--green-bg); border-color: #cfe3cc; }
+  .gate span.g.warn { background: var(--orange-bg); border-color: #f0dcc4; }
+  .gate span.arrow { color: var(--muted); }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
+  @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .flowlink { display: inline-block; margin: 4px 0 10px; padding: 7px 14px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
+  @media print { .topnav, .flowlink { display: none; } }
+  p, li, .subtitle { word-break: keep-all; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./takuma.html">← 타쿠마 리얼 모드</a><a class="on" href="./backend-takuma.html">백엔드</a><a href="./frontend-takuma.html">프론트엔드</a><a href="./infra-takuma.html">인프라</a><a href="./takuma-saju.html">청아 플로우</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">🧑‍💻</div>
+  <h1>기형남</h1>
+  <div class="subtitle">Backend · 타쿠마 리얼 모드 (개인 프로젝트)</div>
+  <span class="badge">개인 프로젝트 · 회사 업무 아님</span>
+
+  <div class="callout blue">
+    <div class="ci">💡</div>
+    <div>
+      타쿠마 리얼 모드의 백엔드(<code>gacha-api</code>, NestJS)를 맡아 만들었습니다. 사용자는 공식 AI 캐릭터와 <b>1:1로 대화</b>하고, 사주 캐릭터 <b>청아</b>에게 풀이를 듣고, 운영자가 연재하는 <b>스토리</b>를 주인공으로 플레이한 뒤 결말을 후보로 올려 <b>투표</b>합니다. 대화 한 턴마다 <b>무료 횟수 또는 지갑 잔액</b>이 과금되고, 모든 입출력은 <b>수위 필터</b>를 지납니다. 포트원 V2 + 나이스 <b>결제 모듈</b>도 구현했습니다.<br /><br />
+      코드는 <code>origin/main</code> 기준 2026-10-17부터 2026-12-18까지 커밋 261개, PR 머지 71개로 쌓였습니다. 이 서비스는 <b>AI 팀원들과 함께 만든 서비스</b>입니다. 커밋에도 Claude 공동 작성 기록이 남아 있고, 기능은 스펙 → 완료 조건(AC) → 테스트 순서로 진행했습니다. 일하는 방식은 <a href="./index.html#harness">AX 하네스 소개</a>에 따로 정리했습니다.<br /><br />
+      이 페이지의 숫자와 설명은 모두 코드와 스펙 문서에서 확인한 값입니다. 운영 DB 수치와 실제 Gemini 비용은 확인하지 않아 적지 않았습니다.
+    </div>
+  </div>
+
+  <h2 id="lead">맡은 일</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4>역할</h4>
+      <ul>
+        <li>AI 대화·스토리·투표·단골 수첩·사주 도메인의 API 설계와 구현</li>
+        <li>한 턴 과금·지갑 원장과 동시성 잠금 설계</li>
+        <li>입출력 수위 필터와 안전 설정 설계</li>
+        <li>포트원 V2 + 나이스 결제·환불 모듈 구현</li>
+        <li>스펙·AC·응답 계약·마이그레이션 체계와 AI 작업용 훅·규칙·스킬 운영</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>서비스에 넣은 AI</h4>
+      <ul>
+        <li>모델을 직접 학습시키지 않고 <b>Gemini API를 서비스에 붙이는 일</b>을 맡음</li>
+        <li>숫자·카드·링크·가격은 서버가 DB와 순수 함수로 만들고, 모델은 말만 하게 함</li>
+        <li>모델이 지어내거나 규칙을 어기면 응답 검사로 걸러 재생성</li>
+        <li>검사 규칙은 목 LLM 테스트로 시험하고, 실제 Gemini 평가는 수동 명령으로만 분리</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>253</b><span>HTTP 엔드포인트 (컨트롤러 29개)</span></div>
+    <div class="stat"><b>77</b><span>엔티티 (@Entity)</span></div>
+    <div class="stat"><b>93</b><span>마이그레이션 SQL (001~093)</span></div>
+    <div class="stat"><b>412 / 436</b><span>완료 AC / 전체 AC (스펙 22개)</span></div>
+    <div class="stat"><b>654+</b><span>테스트 케이스 (하한, 아래 주석)</span></div>
+    <div class="stat"><b>72</b><span>테스트 파일</span></div>
+    <div class="stat"><b>333</b><span>테스트 이름에 [AC-…]가 달린 서로 다른 AC</span></div>
+    <div class="stat"><b>32,202줄</b><span>src TypeScript 257개 파일</span></div>
+  </div>
+  <p class="muted">※ 테스트 케이스는 <code>test(</code>·<code>it(</code>로 센 값입니다. <code>ai-try-on.test.cjs</code>가 <code>T(</code> 별칭을 써서 세지 못했으므로 실제 개수는 654개 이상입니다. 다른 숫자는 <code>origin/main</code> <code>119e480</code>(2026-12-18)에서 센 값입니다. <code>pnpm test</code>를 이 문서를 쓰는 과정에서 다시 실행하지는 않았습니다.</p>
+
+  <h2>목차</h2>
+  <div class="toc">
+    <a href="#lead">맡은 일</a><br />
+    <a href="#stack">1. 기술 스택</a><br />
+    <a href="#arch">2. 시스템 아키텍처</a><br />
+    <a href="#d-chat">3-1. AI 캐릭터 1:1 대화</a><br />
+    <a href="#d-bill">3-2. 한 턴 과금 · 지갑</a><br />
+    <a href="#d-mod">3-3. 입출력 수위 · 모더레이션</a><br />
+    <a href="#d-saju">3-4. 사주 캐릭터 청아</a><br />
+    <a href="#d-story">3-5. 스토리챗 · 투표</a><br />
+    <a href="#d-regular">3-6. 단골 · 수첩</a><br />
+    <a href="#d-rec">3-7. 추천 · 입어보기</a><br />
+    <a href="#d-pay">3-8. 결제</a><br />
+    <a href="#d-spec">3-9. 스펙 · AC · 계약 체계</a><br />
+    <a href="#ai">4. AX 하네스</a><br />
+    <a href="#trouble">5. 문제 해결 사례</a><br />
+    <a href="#principle">6. 일하는 방식</a>
+  </div>
+
+  <!-- ============ STACK ============ -->
+  <h2 id="stack">1. 기술 스택</h2>
+  <table>
+    <tr><th>Language / Runtime</th><td><span class="tag t-blue">TypeScript 5.9</span><span class="tag t-blue">Node.js 22</span><span class="tag t-gray">pnpm 10</span></td></tr>
+    <tr><th>Framework</th><td><span class="tag t-red">NestJS 12</span><span class="tag t-gray">@nestjs/swagger</span><span class="tag t-gray">class-validator</span><span class="tag t-gray">class-transformer</span><span class="tag t-gray">rxjs</span></td></tr>
+    <tr><th>Database</th><td><span class="tag t-orange">MySQL 8.4</span><span class="tag t-orange">TypeORM 0.3</span><span class="tag t-gray">SQL 마이그레이션 (synchronize 꺼짐)</span><span class="tag t-purple">Qdrant (후기 벡터)</span></td></tr>
+    <tr><th>AI / LLM</th><td><span class="tag t-green">Google Gemini (generateContent)</span><span class="tag t-green">Gemini 임베딩</span><span class="tag t-green">Gemini 이미지 (입어보기)</span><span class="tag t-green">Gemini 안전 설정</span></td></tr>
+    <tr><th>사주 계산</th><td><span class="tag t-gray">@fullstackfamily/manseryeok</span><span class="tag t-gray">lunar-javascript (교차검증, dev)</span></td></tr>
+    <tr><th>결제 · 외부</th><td><span class="tag t-gray">포트원 V2</span><span class="tag t-gray">나이스정보통신 채널</span><span class="tag t-gray">AWS S3</span><span class="tag t-gray">FCM</span><span class="tag t-gray">카카오·애플 로그인 · KCP 본인인증</span><span class="tag t-gray">한국수출입은행 환율</span></td></tr>
+    <tr><th>Test</th><td><span class="tag t-gray">node --test (내장 러너)</span><span class="tag t-gray">dist의 실제 함수를 require</span><span class="tag t-gray">목 LLM · 목 결제</span></td></tr>
+    <tr><th>CI/CD</th><td><span class="tag t-gray">GitHub Actions</span><span class="tag t-gray">GitHub OIDC → AWS</span><span class="tag t-gray">Docker (arm64, 2단계 빌드)</span><span class="tag t-gray">ECR</span><span class="tag t-gray">SSM 배포</span></td></tr>
+  </table>
+  <p class="muted">NestJS 12.1.2, TypeORM 0.3.31, mysql2 3.24.5 (<code>package.json</code> 기준). 인프라 구성 자체는 별도 레포(gacha-infra) 소관이어서 이 페이지에서는 다루지 않습니다. <a href="./infra-takuma.html">인프라 페이지</a>를 참고해 주세요.</p>
+
+  <!-- ============ ARCH ============ -->
+  <h2 id="arch">2. 시스템 아키텍처</h2>
+  <p>하나의 NestJS 앱이 도메인 모듈을 나눠 갖습니다. 모듈 파일은 18개(앱 1, 헬스 1, 도메인 16)이고, <code>AppModule</code>이 기능 모듈 17개를 등록합니다. AI 모듈은 <code>AI_CHAT_ENABLED=true</code>일 때만 올라옵니다. 이 페이지는 아래 표의 앞 두 줄(ai, gacha-payment)과 추천 근거로 쓰는 catalog만 다룹니다.</p>
+  <table>
+    <tr><th>모듈</th><th style="width:auto">역할</th></tr>
+    <tr><td>ai</td><td>AI 캐릭터 1:1 챗, 스토리챗·투표, 모더레이션, 지갑·과금, 입어보기, 단골 수첩. TS 47개 파일 / 12,020줄, 컨트롤러 5개, 엔드포인트 72개, 엔티티 23개</td></tr>
+    <tr><td>gacha-payment</td><td>포트원 V2(+나이스) 결제 준비·승인·웹훅, 주문 환불. TS 12개 파일 / 1,461줄, 엔드포인트 5개</td></tr>
+    <tr><td>catalog</td><td>쇼핑몰 상품·후기 수집과 벡터 색인 (미오 추천의 데이터)</td></tr>
+    <tr><td>auth · user · admin · push · file · health</td><td>카카오·애플 로그인과 KCP 본인인증, 관리자, FCM 푸시, S3 업로드 presign, 헬스</td></tr>
+  </table>
+
+  <h3>한 턴이 처리되는 흐름</h3>
+  <p class="muted"><code>AiChatService.turn()</code>과 <code>commitTurn()</code> 기준입니다.</p>
+  <div class="flow">
+    <div class="step"><div class="n t-blue">1</div><div class="b"><span class="who">입력</span><b>요청 수신</b><code>POST /ai-chat/rooms/:id/messages | regenerate | continue</code>가 <code>turn(kind)</code>으로 들어옵니다. 응답은 <code>text/event-stream</code>입니다.</div></div>
+    <div class="step"><div class="n t-red">2</div><div class="b"><span class="who">입력 수위</span><b>쿨다운 · 위기 표현 · 입력 필터</b><code>assertNotCoolingDown</code> → <code>isCrisisText</code> → <code>moderation.assert(text, INPUT)</code>. 노골적 입력이면 BASIC · 무과금으로 화제를 돌립니다.</div></div>
+    <div class="step"><div class="n t-orange">3</div><div class="b"><span class="who">과금 예약</span><b><code>reserve()</code></b>LLM 호출 전에 무료 횟수나 잔액이 되는지만 확인합니다. 차감하지 않습니다.</div></div>
+    <div class="step"><div class="n t-green">4</div><div class="b"><span class="who">LLM</span><b>Gemini 호출 · 함수 호출(카드)</b>모든 요청에 <code>safetySettings</code>가 붙습니다. 모델이 함수를 부르면 서버가 DB·계산으로 카드를 만듭니다.</div></div>
+    <div class="step"><div class="n t-purple">5</div><div class="b"><span class="who">출력 검사</span><b>응답 검사 → 출력 수위</b>투자 권유·효능 단정·사주 단정 등을 걸러 재생성하고 <code>moderation.assert(text, OUTPUT)</code>을 지납니다. 차단이면 여기서 던지므로 아직 아무것도 차감되지 않았습니다.</div></div>
+    <div class="step"><div class="n t-blue">6</div><div class="b"><span class="who">커밋</span><b><code>commitTurn()</code> 트랜잭션</b><code>charge()</code>(무료 횟수 증가 또는 지갑 차감 + 원장 기록)와 메시지 저장을 한 번에 합니다. 이후 롤링 요약을 비동기로 만듭니다.</div></div>
+  </div>
+  <div class="gate">
+    <span class="g">요청</span><span class="arrow">→</span>
+    <span class="g">입력 수위</span><span class="arrow">→</span>
+    <span class="g">reserve</span><span class="arrow">→</span>
+    <span class="g">LLM</span><span class="arrow">→</span>
+    <span class="g">출력 검사</span><span class="arrow">→</span>
+    <span class="g ok">트랜잭션 커밋 (charge + 저장)</span>
+  </div>
+  <p class="muted">정직한 한계: SSE 전송은 쓰지만 <b>토큰 단위 실시간 스트리밍은 아닙니다</b>. 완성된 텍스트를 <code>onToken(result.text)</code>로 한 번에 보냅니다. 코드 주석에 &quot;real stream later&quot;라고 적혀 있습니다.</p>
+
+  <!-- ============ DOMAINS ============ -->
+  <h2>3. 도메인별 상세</h2>
+
+  <div class="domain" id="d-chat">
+    <h3>3-1. AI 캐릭터 1:1 대화</h3>
+    <div class="stack"><span class="tag t-green">Gemini</span><span class="tag t-red">NestJS</span><span class="tag t-orange">TypeORM</span><span class="tag t-gray">SSE</span></div>
+    <p>공식 캐릭터와 롤플을 이어 가는 1:1 챗입니다. 하루 무료 3회 뒤에는 원화 턴 과금이고, BASIC/PREMIUM 두 모드, 다시 만들기(regenerate)·이어서(continue)·유저 노트·롤링 요약을 지원합니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li>입력 단계에서 사주 템플릿 잠금 확인, 쿨다운, 위기 표현, 수위 필터를 차례로 지납니다.</li>
+      <li>출력 단계에서 함수 호출 카드와 재생성 검사를 거친 뒤 출력 수위 검사를 합니다. 출력이 차단되면 <code>commitTurn</code> 전에 던지므로 무료 횟수와 잔액이 줄지 않습니다.</li>
+      <li>커밋 뒤 <code>maybeSummarize</code>가 방 롤링 요약을 만듭니다. 20턴마다 요약하고(<code>AI_CHAT_SUMMARY_EVERY=20</code>), 프롬프트에는 최근 메시지 20개와 유저 노트(500자까지)를 넣습니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>1:1 컨트롤러 엔드포인트 25개 + 어드민 8개. AI 모듈 전체는 컨트롤러 5개, 엔드포인트 72개, 엔티티 23개입니다.</li>
+      <li>AI 테스트: <code>src/modules/ai/*.test.cjs</code> 15개 파일 385케이스(하한) + <code>test/ai-*.cjs</code> 16케이스.</li>
+      <li>가장 큰 파일은 <code>ai-chat.service.ts</code> 1,408줄입니다.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li><b>LLM 호출 전 <code>reserve</code>, 커밋 안에서 <code>charge</code>로 분리</b>했습니다. &quot;LLM 실패·필터 차단·빈 응답은 미차감&quot;이라는 스펙의 비즈니스 규칙을 구조로 지키기 위해서입니다.</li>
+      <li>무료 3회는 <code>ai_usage_daily</code> 하나로 세어 1:1과 스토리챗이 합산됩니다.</li>
+      <li>내부 오류는 노출하지 않습니다. SSE의 catch도 <code>CustomException</code>이 아니면 일반 문구만 내보내고 원문은 로그에만 남깁니다(AC-AFIX-1·2).</li>
+      <li>상품 링크·가격·이미지는 AI가 쓰지 않고 서버가 DB의 값만 붙입니다(<code>AI_CHAT_SHOP_SPEC.md</code> 결정).</li>
+      <li>구독·UGC는 1차에서 제외했습니다. 턴당 지불 의사와 모드별 전환율을 먼저 숫자로 보기 위해서라고 스펙에 적었습니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>코드 점검 1차(PR #47): 오류 메시지 노출, 지갑·무료횟수 동시성, KST 날짜 경계를 고쳤습니다. 자세한 내용은 <a href="#trouble">5절</a>에 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-bill">
+    <h3>3-2. 한 턴 과금 · 지갑</h3>
+    <div class="stack"><span class="tag t-orange">MySQL 트랜잭션</span><span class="tag t-orange">pessimistic_write</span><span class="tag t-gray">원장 테이블</span></div>
+    <p>원화(KRW) 단일 지갑과 하루 무료 3회입니다. BASIC은 기본 20원, PREMIUM은 기본 50원(env로 조정)이고, 입어보기는 500원입니다. 모든 증감은 <code>ai_wallet_ledger</code> 원장에 남습니다.</p>
+    <div class="callout yellow">
+      <div class="ci">⚠️</div>
+      <div><b>충전 흐름의 현재 상태</b>: 이용자가 결제로 지갑을 채우는 기능은 main에 없습니다. 지갑 잔액을 늘리는 경로는 슈퍼 어드민의 지급(<code>POST /admin/ai-chat/wallets/:userId/credit</code>)뿐입니다. 결제 모듈(3-8)은 구현돼 있지만 지갑 충전에는 연결돼 있지 않습니다. 커밋 <code>95bfd0d</code>(2026-12-16)가 &quot;충전 화면이 없어 충전을 권하지 않는다&quot;며 잔액 부족 문구에서 충전 안내를 뺐습니다(AC-AIPOL-7).</div>
+    </div>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li>무료 횟수는 <code>ai_usage_daily(user_id, kst_date)</code> 유니크 인덱스로 셉니다. 날짜는 KST 달력일입니다.</li>
+      <li><code>reserve(userId, mode)</code>: BASIC이고 무료가 남으면 FREE, 아니면 잔액이 단가 이상인지 보고 PAID. 모자라면 403 <code>AI_WALLET_INSUFFICIENT</code>.</li>
+      <li><code>charge(manager, …)</code>: FREE는 일일 행을 잠그고 <code>freeUsed += 1</code>, PAID는 지갑 행을 잠그고 차감하며 원장 행(<code>reason: TURN</code>)을 씁니다. 모두 커밋 트랜잭션 안입니다.</li>
+      <li>입어보기도 같은 지갑을 같은 잠금 패턴으로 쓰고, 실패나 차단이면 <code>TRY_ON_REFUND</code> 원장으로 환불합니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li><code>AI_CHAT_FREE_DAILY=3</code>, <code>TRY_ON_PRICE_KRW=500</code>, <code>TRY_ON_USER_DAILY_MAX=20</code>, <code>TRY_ON_MAX_ATTEMPTS=2</code>.</li>
+      <li>코드에서 쓰이는 원장 <code>reason</code>은 <code>TURN</code>, <code>ADMIN</code>, <code>TRY_ON</code>, <code>TRY_ON_REFUND</code> 네 가지입니다.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>가상 재화 이름 없이 원 단위를 씁니다(POC 스펙).</li>
+      <li>무료는 BASIC만, PREMIUM은 항상 유료입니다.</li>
+      <li>새 화폐·요금 조정은 결제 도메인 BACKLOG로 미뤘습니다. PG 심사 기간에는 약관·운영을 바꾸지 않는다는 결정이 스토리 스펙에 있습니다.</li>
+      <li>사주 원국 템플릿·입장·생일 저장은 무료 횟수·지갑 차감이 없습니다(AC-SAJU-31).</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>PR #47(AC-AFIX-3): 과금과 지급이 같은 지갑 행을 읽고 쓰는 경합을 <code>pessimistic_write</code>로 막았습니다. 잠근 뒤에도 <code>freeUsed &gt;= 3</code>이면 <code>AI_FREE_EXHAUSTED</code>를 던져 레이스를 방어합니다.</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-mod">
+    <h3>3-3. 입출력 수위 · 모더레이션</h3>
+    <div class="stack"><span class="tag t-red">정규식 + DB 금칙어</span><span class="tag t-green">Gemini safetySettings</span><span class="tag t-orange">이벤트 기록</span></div>
+    <p>코드 속 정규식만 있던 필터를 &quot;금칙어(어드민 관리) → Gemini 안전 설정 → 판정 정책 → 기록·제한&quot; 층으로 바꿨습니다. 노골적 입력은 오류 대신 이야기 안에서 넘기고, 미성년·불법은 400으로 막습니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li><code>ModerationService.assert(text, {userId, surface, side})</code> 한 곳에서 판정합니다. surface는 <code>STORY|CHAT|NAME|ENTRY</code>, side는 <code>INPUT|OUTPUT</code>입니다.</li>
+      <li>순서: 정규화(NFKC·소문자·제로폭 제거, 글자 사이 기호 제거) → 코드 기본 금칙어 → DB 금칙어(<code>ai_moderation_term</code>, 1분 캐시) → 분류별 정책.</li>
+      <li>정책: <code>EXPLICIT_SEX</code> 입력은 <code>DEFLECT</code>(화제 돌리기, 과금·턴 수 그대로), <code>MINOR</code>·<code>ILLEGAL</code>·이름·후보 글은 400입니다.</li>
+      <li>모든 Gemini 요청에 <code>HARM_CATEGORY_SEXUALLY_EXPLICIT</code> <code>BLOCK_MEDIUM_AND_ABOVE</code>가 붙습니다. <code>finishReason</code>이 안전 차단이면 출력 차단 처리를 합니다.</li>
+      <li>차단·넘기기마다 <code>ai_moderation_event</code>에 기록하고, KST 하루 5회 초과 시 1시간 429 쿨다운(읽기는 허용)을 겁니다.</li>
+      <li>모든 시스템 프롬프트에 안전 부록(성적 노골 묘사·미성년·불법 금지, 자해·자살 신호 시 롤플 중단)을 붙입니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>AC 7개(AC-MOD-1~7) 전부 완료. 테스트 이름에 <code>[AC-MOD-…]</code>가 붙은 줄 28개.</li>
+      <li>어드민 엔드포인트 4개(슈퍼 어드민만, 점주 403), 엔티티 2개, 마이그레이션 <code>041-ai-moderation.sql</code>.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>별도 분류 모델·외부 모더레이션 API는 쓰지 않습니다. 턴마다 비용과 지연이 늘기 때문입니다(스펙 &quot;하지 않는 것&quot;).</li>
+      <li>오류 대신 이야기 안에서 넘깁니다. 빨간 오류가 뜨면 몰입이 깨지고 유저가 말을 바꿔 가며 재시도하기 때문입니다(스펙 &quot;지금 구조와 문제&quot;).</li>
+      <li>기본 목록은 코드에, 추가 금칙어는 DB에 둡니다. 새 단어를 막으려고 PR과 배포를 하던 문제를 풀었고, 서버가 1분마다 다시 읽습니다(AC-MOD-2).</li>
+      <li><code>STRICT</code>/<code>BOUNDED</code> 분리: 평범한 말과 겹치는 단어는 띄어쓰기를 지우지 않고 낱말 경계로만 잡습니다. &quot;사정&quot;은 오탐 때문에 규칙에서 뺐다고 주석에 적혀 있습니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>PR #81(2026-12-07): 영문 띄어쓰기·숫자 치환·글자 늘이기 우회를 처리하고 <code>it's ex</code> 오탐을 제거했습니다. 상세는 <a href="#trouble">5절</a>.</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-saju">
+    <h3>3-4. 사주 캐릭터 청아</h3>
+    <div class="stack"><span class="tag t-gray">manseryeok 1.3</span><span class="tag t-gray">lunar-javascript 교차검증</span><span class="tag t-green">Gemini 함수 호출</span><span class="tag t-red">순수 함수 계산</span></div>
+    <p>대화 속 시트로 받은 생일을 <b>서버가 직접 계산</b>한 원국·오행·오늘·신년·궁합 카드로 붙이고, 청아(AI)는 <b>풀이 말만</b> 합니다. 위기 신호(자해·자살)가 오면 어느 캐릭터든 운세·롤플을 멈추고 상담 번호를 안내합니다. 화면 흐름은 <a class="flowlink" href="./takuma-saju.html">청아 플로우 보기 →</a>에 있습니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li><b>입장</b>: <code>POST /ai-chat/rooms/:id/saju/enter</code> 한 번으로 생일 유무와 오늘 한 줄(KST 하루 1번 템플릿, LLM·과금 없음)을 줍니다.</li>
+      <li><b>생일 저장</b>: <code>PUT .../saju-birth</code>가 양/음력·윤달·1900~2050·실제 날짜·만 19세 이상·지역을 검증하고, 같은 트랜잭션에서 방의 생일과 오늘 알림 설정을 씁니다. 삭제는 <code>DELETE</code> 하나입니다. 생일은 <b>시트(폼)로만</b> 받고, 자유 문장에서 날짜를 읽지 않습니다.</li>
+      <li><b>계산</b>: 만세력 라이브러리에서는 연주·월주·보정량·절 경계·음력 변환만 받습니다. 일주·시주·십성·대운은 <b>우리 순수 함수</b>로 셉니다. 시각은 벽시계 → 서울 법정 시계 이력(UTC+8:30·서머타임) → 태어난 곳 경도 지방평균시로 보정합니다.</li>
+      <li><b>대화</b>: 모델은 <code>saju_chart / today_fortune / year_fortune / compatibility</code> 함수를 불러 카드를 붙입니다. 숫자와 한자는 서버가 만든 허용 목록(그 턴 카드, 방 원국, 최근 카드, 오늘·올해)으로 검사합니다(AC-SAJU-25).</li>
+      <li><b>가드</b>(<code>sajuGuarded</code>): 허용 밖 간지, 단정·예언·부적·굿 권유, 카드 허위 언급, 허용 밖 한자, 함수 이름 누출, 틀린 오행 관계를 한 번에 검사합니다. 재생성은 턴당 1회(과금 한 번)이고 또 걸리면 그 문장을 지웁니다.</li>
+      <li><b>궁합 상대 생일은 저장하지 않습니다.</b> 요청 안에서만 계산하며 메시지·로그·카드·함수 인자·Gemini 요청 어디에도 남기지 않습니다(AC-SAJU-18). 상대가 만 19세 미만이면 LLM 호출 전에 400입니다.</li>
+      <li><b>위기 신호 안내</b>: 사주 방에만 두지 않고 모든 1:1 캐릭터에 적용합니다. 안내 번호는 서버에 고정돼 있고 안내는 따로 과금하지 않습니다(AC-SAJU-29·30).</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>AC 58개 전부 완료(그중 AC-SAJU-33~45는 웹 쪽 AC). 테스트 47케이스, 이름에 <code>[AC-SAJU-…]</code>가 붙은 줄 47개.</li>
+      <li>코드량: <code>ai-chat-saju.rules.ts</code> 832줄, <code>calc.ts</code> 205줄, <code>copy.ts</code> 174줄, <code>service.ts</code> 123줄.</li>
+      <li>정확도 테스트(AC-SAJU-22~24): 입춘·12절 전후 1분, 야자시, 없는 시각·두 번 지난 시각, 1900~2050 <b>무작위 5,000건을 <code>lunar-javascript</code>와 대조</b>(연·월주, 날짜 일주, 대운 순서).</li>
+      <li>마이그레이션 <code>088-ai-saju.sql</code>, <code>089-ai-character-cheonga.sql</code>, <code>090-ai-cheonga-tone.sql</code>.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>계산을 서버의 순수 함수로 두어 모델이 날짜를 읽고 셈하다 생기는 오류를 구조적으로 막았습니다.</li>
+      <li>만세력 라이브러리는 보정 시각이 자정을 넘어도 일주를 옮기지 않는 한계가 있어, 그 부분만 우리 함수가 맡습니다.</li>
+      <li>밤 11시대는 야자시 규칙(일주는 태어난 날, 시주는 다음 날 일간 기준)으로 고정하고 시트에 안내합니다.</li>
+      <li>원국·오늘 한 줄은 템플릿이라 LLM 호출과 과금이 없습니다. 실제 Gemini 시뮬레이션은 하지 않고 목 LLM 테스트로 거절·카드 선택을 시험합니다.</li>
+      <li>사주 시험에 쓴 입력은 모두 시험용 값입니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>운영 QA 반영(AC-SAJU-47~58)이 2026-12-17 하루에 PR #141~#144로 이어졌습니다. 새던 함수명과 틀린 오행 관계 보정 내용은 <a href="#trouble">5절</a>에 있습니다.</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-story">
+    <h3>3-5. 스토리챗 · 투표</h3>
+    <div class="stack"><span class="tag t-green">Gemini JSON 스키마</span><span class="tag t-orange">조건부 UPDATE</span><span class="tag t-gray">setInterval 스케줄러</span></div>
+    <p>운영자가 만든 연재 스토리의 챕터(고정 축·열린 슬롯·등장인물)를 만 19 인증 유저가 주인공으로 플레이합니다. 엔딩에 도달한 플레이는 시나리오 후보로 올릴 수 있고, 챕터 마감 뒤 7일 투표의 1위 후보가 다음 챕터 초안이 됩니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li>스토리·챕터 관리는 슈퍼 어드민 API이고, 챕터 상태는 예정 → 진행 → 마감 → 종료로만 전이합니다(AC-STORY-4).</li>
+      <li>플레이는 한 응답에 내레이션과 여러 인물 대사를 화자 표시와 함께 섞는 JSON 스키마(<code>STORY_REPLY_SCHEMA</code>)로 받습니다. 턴 규칙은 <code>ai-story.rules.ts</code>(턴 상한 60, 최소 결말 턴 30, 마무리 유도 50, 호감 변화 최대 10)입니다.</li>
+      <li>후보 제출은 엔딩 플레이만 가능하고, 이용 허락·공개 동의가 필수이며 제목 20자·한마디 100자를 모더레이션에 통과시킵니다. 한 유저·한 챕터에 후보 1개(유니크 키)입니다.</li>
+      <li>투표는 챕터가 마감된 뒤 7일 동안만 합니다. 후보마다 1번, 자기 후보는 불가, 신고가 서로 다른 유저 3건째면 자동 숨김입니다.</li>
+      <li><code>AiStoryScheduler</code>가 10분마다 마감 처리와 당선 확정을 돕니다. 하나가 실패해도 다른 것은 돌고, 전이는 조건부 UPDATE라 여러 대가 떠 있어도 한 번만 처리됩니다.</li>
+      <li>숨기지 않은 후보가 5개 미만이면 자동 당선하지 않고 운영자 픽으로 넘깁니다. 당선 후보가 나중에 숨겨지면 조건부 UPDATE로 당선·출처·슬롯 값을 비웁니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>AC: 챕터 41, 투표 38, 아트 28, 플레이 다듬기 6, 합 113개이고 그중 102개 완료.</li>
+      <li>엔드포인트 35개(플레이 17 + 어드민 18), 엔티티 8개, 스토리 관련 마이그레이션 약 25개.</li>
+      <li>테스트 이름에 <code>[AC-STORY-…]</code> 줄 73개, <code>[AC-VOTE-…]</code> 줄 67개. <code>ai-story.flow.test.cjs</code>가 124케이스로 가장 많습니다.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>유저가 직접 쓰는 글은 제목과 한마디뿐이고 슬롯 값·줄거리는 모델이 엔딩 응답에서 만듭니다. 자유 글을 줄여 모더레이션 부담을 낮추기 위해서입니다.</li>
+      <li>댓글은 두지 않고 신고만 둡니다. 다계정 어뷰징의 자동 탐지는 하지 않고 운영자가 좋아요 기록을 봅니다.</li>
+      <li>30턴 전의 엔딩 표시는 무시합니다. 유료 플레이가 몇 턴 만에 끝나지 않게 하기 위해서입니다(2026-12-05).</li>
+      <li>후보가 5개 미만이면 운영자 픽으로 합니다. 소수 투표의 신뢰도 문제 때문입니다.</li>
+      <li>스케줄러는 별도 큐 없이 프로세스 안 <code>setInterval</code>을 쓰고, 중복 실행은 조건부 UPDATE로 막습니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>수위 필터 연동: 이름·후보 글은 모든 분류를 400으로 막고(AC-MOD-4), 마스킹된 유저 말은 <code>masked</code> 표시를 내려 프런트가 가립니다(AC-STPOL-1).</li>
+      <li>당선 후보를 숨기면 당선을 해제하는 규칙(AC-VOTE-34~38)을 2026-12-17에 확정했습니다.</li>
+      <li>테스트 계정 시드 후보 숨김(마이그레이션 <code>086</code>), 당선 출처 컬럼 추가(<code>087</code>).</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-regular">
+    <h3>3-6. 단골 · 수첩</h3>
+    <div class="stack"><span class="tag t-orange">조건부 UPDATE</span><span class="tag t-gray">템플릿 (LLM 없음)</span></div>
+    <p>특기 캐릭터(서준 STOCK · 미오 BEAUTY · 유나 OTAKU · 청아 SAJU) 방에 재방문하면 서버가 LLM 없이 만든 머리 카드가 맞습니다. 오늘의 한 마디, 쪽지, 이어서 칩, 방문일 수로 오르는 단골 단계(첫 손님 → 단골 7일 → VIP 30일), 호칭 고르기, 표정·요일 컷·포토카드가 있습니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li><code>POST /ai-chat/rooms/:id/enter</code> 하나로 방문 기록·오늘의 한 마디·머리 카드·단계를 줍니다.</li>
+      <li>하루 기준은 KST 날짜이고 <code>visit_on</code>/<code>visit_days</code>/<code>daily_on</code>을 <b>조건부 UPDATE(영향 0행이면 다시 세지 않음)</b>로 갱신해 같은 날 동시 입장도 한 번만 셉니다.</li>
+      <li>단계와 포토카드 해금은 방문일 수에서 파생하며 저장하지 않습니다. 잠긴 카드는 이미지 주소를 내리지 않습니다.</li>
+      <li>표정은 LLM 답 끝의 <code>[[표정:키]]</code> 태그를 서버가 떼어 저장합니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>AC 32개 중 30개 완료. 테스트 27케이스, <code>[AC-REG-…]</code> 줄 27개. 마이그레이션 <code>091-ai-regular.sql</code>.</li>
+      <li><code>ai-chat-regular.rules.ts</code> 423줄, <code>service.ts</code> 236줄.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>머리 카드·쪽지·오늘의 한 마디·단계가 모두 템플릿이어서 추가 비용이 표정 태그와 호칭 프롬프트의 몇 토큰뿐입니다(스펙의 &quot;Gemini 비용&quot; 계산).</li>
+      <li>단계는 표시와 호칭만 바꾸고 혜택이 없습니다. 하트·게이지·연애 기호도 두지 않아 연애 시뮬레이션처럼 읽히는 것을 피했습니다.</li>
+      <li>닉네임은 공개 닉네임만 쓰고, 이전 방문은 소급하지 않습니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>이 영역에서 확인된 <code>fix</code> 커밋은 없습니다. 같은 날 동시 입장 경합을 설계 단계에서 조건부 UPDATE로 넣었습니다(PR #145).</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-rec">
+    <h3>3-7. 추천 · 입어보기</h3>
+    <div class="stack"><span class="tag t-green">Gemini 임베딩</span><span class="tag t-purple">Qdrant</span><span class="tag t-green">Gemini 이미지</span><span class="tag t-gray">catalog 어댑터</span></div>
+    <p>쇼핑몰 상품·후기를 미리 수집해 공통 분류로 DB에 쌓고, 뷰티·패션 캐릭터 미오가 &quot;○○ 추천해 줘&quot;에 그 DB에서 최대 3개를 골라 소개합니다. AI는 링크·가격·이미지를 쓰지 않고 서버가 DB 값만 붙입니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li><b>수집·색인</b>: 몰마다 어댑터로 사전 수집하고, 연속 실패 5회면 그 몰을 <code>BLOCKED</code>로 바꾸며 우회하지 않습니다. 후기 한 건을 벡터 점 한 개로 Gemini 임베딩 후 Qdrant 컬렉션에 넣습니다.</li>
+      <li><b>대화</b>: 미오에게만 <code>search_products</code>, <code>get_product_reviews</code>가 붙고, 함수 호출은 최대 2번입니다. 답의 <code>[[pN]]</code> 표시로 고른 상품 키만 카드로 붙입니다(몰마다 최대 2개, 전체 최대 3개).</li>
+      <li><b>안전장치</b>: 모델이 지어낸 상품 키, &quot;카드를 띄웠다&quot;고만 하고 카드를 안 붙인 답은 감지해 한 번 다시 만듭니다. 효능 단정도 재생성 대상입니다.</li>
+      <li><b>입어보기</b>: 유저가 확인 시트에서 눌러야만 500원을 차감하고 Gemini 이미지 모델로 생성합니다. 같은 캐릭터·상품·이미지면 한 장을 공유하고, 이미 산 사진은 다시 봐도 무료입니다. 두 번 실패하거나 안전 차단이면 환불합니다.</li>
+      <li><b>평가</b>: <code>pnpm eval:mio</code>가 실제 Gemini로 대표 대화를 채점합니다. 기본은 예상 금액만 출력하고 멈추며 <code>--yes</code>를 줘야 호출합니다. CI에서는 돌지 않습니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>AC: 쇼핑 61(전부 완료), 입어보기 20(전부 완료), 카탈로그 31(30 완료), 스킬 8(전부 완료).</li>
+      <li>테스트: <code>ai-chat-shop</code> 49, <code>ai-chat-review</code> 10, catalog 8개 파일 합 77케이스. <code>[AC-SHOP-…]</code> 줄 108개.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>네이버 쇼핑 검색 API가 2026-07-31에 종료돼 몰 어댑터 방식을 택했습니다. 일부 몰은 이용 허락 여부를 배포 전에 사용자가 판단하도록 스펙에 적었고, 403·429가 오면 바로 멈추고 우회하지 않습니다.</li>
+      <li>후기는 상품당 최신 10개만 받습니다(2026-12-11 비용·수집량 축소 결정). 닉네임·회원 식별자는 저장하지 않습니다.</li>
+      <li>입어보기 모델은 Nano Banana 2(<code>gemini-3.1-flash-image</code>)입니다. Pro와 5벌 비교에서 품질 차이가 없고 더 빨랐다고 스펙에 적었습니다. 하루 새 사진 원가 상한과 유저당 하루 20회 제한, 기능 꺼짐 기본값이 있습니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>미오가 지어내지 않도록 &quot;찾고도 카드 표시 없이 답하면 다시 만들기&quot;, 후기 없는 상품은 솔직하게 말하기 등을 연속 커밋으로 보강했습니다(AC-SHOP-44~60).</li>
+      <li>입어보기 운영 QA에서 같은 사진에 두 번 차감되는 문제가 나와 &quot;이미 산 사진은 다시 볼 때 무료&quot;로 정했습니다.</li>
+    </ul>
+    <p class="muted">주식·경제 카드(서준)와 유나 오타쿠 카드, 캐릭터끼리 소개하기도 같은 방식으로 &quot;서버가 값을 만들고 AI는 말만 한다&quot;는 원칙을 따릅니다. 국내외 시세 카드는 데이터 약관 때문에 넣지 않았습니다.</p>
+  </div>
+
+  <div class="domain" id="d-pay">
+    <h3>3-8. 결제</h3>
+    <div class="stack"><span class="tag t-gray">포트원 V2</span><span class="tag t-gray">나이스정보통신</span><span class="tag t-orange">QueryRunner + pessimistic_write</span><span class="tag t-gray">웹훅 재조회</span></div>
+    <div class="callout yellow">
+      <div class="ci">⚠️</div>
+      <div><b>현재 상태</b>: 결제 모듈은 구현돼 있고 테스트 모드로 유지합니다. 다만 <b>AI 지갑 충전에는 연결돼 있지 않습니다.</b> 실채널 소액 결제·환불 검증(AC-LIVE-20·21)은 사용자가 직접 해야 하는 단계라 AC가 미완료로 남아 있습니다.</div>
+    </div>
+    <p>포트원 V2 결제창과 서버 단건 조회로 결제를 확정하고, 판매 상품은 나이스정보통신 채널 하나로 카드·카카오페이·PAYCO·SSGPAY를 엽니다. 환불은 슈퍼 어드민이 주문 줄 단위로 포트원 취소 API를 불러 합니다.</p>
+    <h4>동작 흐름</h4>
+    <ul>
+      <li><b>준비</b>: <code>POST /payments/portone/prepare</code>가 <code>gacha_payment</code> 행을 <code>READY</code>로 만들고 결제창에 필요한 값을 줍니다.</li>
+      <li><b>승인</b>: <code>confirm()</code>이 트랜잭션과 <code>pessimistic_write</code> 잠금으로 결제 행을 잠그고, 주인·금액(<code>PORTONE_AMOUNT_MISMATCH</code>)을 확인한 뒤 용도별 승인으로 보냅니다. 브라우저 응답을 믿지 않고 <code>verifyPaid</code>로 포트원 단건 조회(PAID + 금액)를 합니다.</li>
+      <li><b>웹훅</b>: body를 신뢰하지 않고 <code>paymentId</code>만 읽어 다시 조회합니다. 브라우저 confirm과 경합해도 이미 완료면 정상 처리합니다.</li>
+      <li><b>보상</b>: 결제는 끝났는데 재고 부족으로 주문을 확정하지 못하면 포트원에서 전액 취소하고 결제·주문을 닫습니다(AC-LIVE-5).</li>
+      <li><b>환불</b>: 슈퍼 어드민만, 주문 줄과 결제 행을 잠근 채 포트원 취소를 부릅니다. 실패하면 예외로 트랜잭션이 되돌려져 줄·재고·결제가 그대로 남습니다(AC-LIVE-10). 포트원 콘솔에서 직접 전액 취소하면 웹훅을 받아 다시 조회해 CANCELLED일 때만 반영합니다.</li>
+    </ul>
+    <h4>숫자</h4>
+    <ul>
+      <li>엔드포인트 5개, TS 12개 파일 / 1,461줄. 포트원 호출 클라이언트 256줄(mock/live 분기).</li>
+      <li>AC 21개 중 16개 완료, 5개 미완료(어드민 화면 2, 운영 데이터 정리 확인 1, 실채널 실결제·실환불 2).</li>
+      <li>테스트 6개 파일 24케이스 + <code>test/dto-payment.test.cjs</code> 7케이스. 마이그레이션 <code>007</code>, <code>008</code>, <code>092</code>.</li>
+    </ul>
+    <h4>설계 판단과 이유</h4>
+    <ul>
+      <li>PG는 포트원 V2 + 나이스정보통신입니다. 별도로 신청한 카카오페이·토스페이 채널 설정은 읽지 않는 것을 테스트로 고정했습니다(AC-LIVE-2).</li>
+      <li>환불 권한은 슈퍼 어드민만, 단위는 주문 줄입니다. 구매자 직접 취소는 1차에 두지 않았습니다.</li>
+      <li>주문명은 UTF-8 40바이트와 금지 문자 규칙(나이스)에 맞춰 바꾸고 글자 단위로 자릅니다.</li>
+    </ul>
+    <h4>겪고 고친 사례</h4>
+    <ul>
+      <li>웹훅 응답을 200으로 고정(PR #32), 웹훅으로 리다이렉트 유실 결제도 확정(PR #31).</li>
+      <li>택배비 결제 준비 응답에 <code>methods</code> 목록이 빠졌던 것을 <code>portoneCheckout()</code> 하나로 합쳐 고쳤습니다(PR #47, AC-AFIX-6).</li>
+      <li><code>confirm</code>을 본문 읽기·잠금·용도별 승인으로 나눠 정리했습니다(PR #53).</li>
+    </ul>
+  </div>
+
+  <div class="domain" id="d-spec">
+    <h3>3-9. 스펙 · AC · 계약 체계</h3>
+    <div class="stack"><span class="tag t-gray">scripts/spec-check.cjs</span><span class="tag t-gray">pnpm contract</span><span class="tag t-orange">SQL 마이그레이션</span><span class="tag t-gray">GitHub Actions</span></div>
+    <h4>스펙과 AC</h4>
+    <ul>
+      <li>완료 조건은 <code>- [ ] AC-&lt;키&gt;-&lt;번호&gt; 관찰할 수 있는 결과 한 문장</code> 형식으로 쓰고, 테스트 이름에 <code>[AC-…]</code>를 달아 연결합니다.</li>
+      <li><code>pnpm spec:check</code>는 <code>[x]</code>인데 그 AC를 단 테스트가 도는 테스트에 없거나, 없는 AC ID를 달았거나, 같은 AC ID가 두 번 나오면 실패합니다. 현재 출력은 <code>spec ok (AC 436개, 완료 412개)</code>입니다.</li>
+      <li>테스트로 못 닫는 AC(실결제·실기기)는 <code>[ ]</code>로 두고 사용자에게 직접 확인을 요청합니다. 번호는 지운 것도 다시 쓰지 않습니다.</li>
+    </ul>
+    <h4>응답 계약</h4>
+    <ul>
+      <li><code>pnpm contract</code>가 컨트롤러 반환 타입을 TypeScript 컴파일러로 끝까지 펼쳐 다른 파일을 import하지 않는 타입 파일로 만들고, 옆 레포인 소비자 웹과 어드민에 복사합니다. 웹이 응답 모양을 짐작하지 않고 컴파일 오류로 어긋난 곳을 알게 하려는 장치입니다.</li>
+      <li>계약 소스 16개 도메인. <code>pnpm contract:check</code>는 다시 만든 결과와 비교만 합니다.</li>
+    </ul>
+    <h4>마이그레이션</h4>
+    <ul>
+      <li><code>synchronize: false</code>이고, 엔티티와 <code>src/migrations/NNN-*.sql</code>을 같은 작업에 둡니다. 적용은 <code>scripts/migrate.cjs</code>가 파일명 순으로 한 번씩 실행하고 <code>schema_migration</code>에 기록합니다.</li>
+      <li>파일 단위 트랜잭션은 아닙니다(MySQL DDL 암묵 커밋). 실패하면 새 번호로 다시 냅니다. 배포 되돌리기는 마이그레이션을 되돌리지 않습니다.</li>
+    </ul>
+    <h4>CI와 배포</h4>
+    <ul>
+      <li>PR마다 <code>pnpm test</code> → <code>contract:check</code> → <code>spec:check</code>를 돌립니다.</li>
+      <li><code>main</code> 푸시는 테스트 통과 후 이미지를 빌드해 GitHub OIDC로 AWS에 접근하고 SSM으로 배포합니다. 배포 뒤 <code>scripts/smoke.mjs</code>가 읽기만 하는 5개 검사(api 3, 웹 2)를 실행합니다. 실패하면 되돌리기 명령을 안내합니다.</li>
+      <li>배포 서버 쪽 스크립트와 알람 정의는 다른 레포 소관이라 이 페이지에서는 다루지 않습니다.</li>
+    </ul>
+  </div>
+
+  <!-- ============ AI HARNESS ============ -->
+  <h2 id="ai">4. AX 하네스</h2>
+  <div class="callout yellow">
+    <div class="ci">🧠</div>
+    <div>
+      AI 팀원이 어느 세션에서 일해도 같은 기준을 지키도록, 규칙과 절차를 저장소의 <code>.claude/</code> 아래에 코드로 두었습니다. 사람은 범위와 완료 조건을 정하고, AI 팀원이 구현·테스트하고, 훅과 CI가 약속을 확인합니다. 전체 소개는 <a href="./index.html#harness">AX 하네스</a>에 있습니다.
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h4>스킬 5개 (<code>.claude/skills</code>)</h4>
+      <ul>
+        <li><code>check</code>: 구현 후 <code>pnpm test</code>, 엔티티 변경 시 마이그레이션 SQL 동봉 확인</li>
+        <li><code>endpoint</code>: 엔드포인트 추가 절차 (DTO → 예외 → 테스트 → 마이그레이션 → <code>pnpm contract</code> → 가드)</li>
+        <li><code>pass</code>: 넘기기 전 diff만 읽어 통과/실패 대조</li>
+        <li><code>spec</code>: AC를 먼저 쓰고 테스트로 <code>[x]</code> 닫기</li>
+        <li><code>ops</code>: 운영 장애 진단. 모든 단계가 읽기 전용이고, 되돌리기는 대상 SHA와 이유를 말하고 사용자 확인을 받은 뒤에만 합니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>규칙 3개 (<code>.claude/rules</code>)</h4>
+      <ul>
+        <li><code>nest.md</code>: 컨트롤러에 비즈니스 로직 금지, <code>CustomException</code>과 <code>errorCode</code>, 빈 <code>catch</code> 금지, <code>@Body()</code>는 클래스 DTO, 시간은 UTC, SSE catch도 내부 오류 문구 비노출</li>
+        <li><code>typeorm.md</code>: 1:N 컬렉션 동시 로딩 금지, <code>eager</code> 금지, 루프 안 <code>await</code> 금지, 잔액·재고는 <code>pessimistic_write</code></li>
+        <li><code>small.md</code>: 안 만들기 → 표준 라이브러리 → 기존 의존성 순으로 판단, 요청하지 않은 추상화 금지</li>
+      </ul>
+    </div>
+  </div>
+  <h3>훅 3개 (<code>.claude/hooks</code>)</h3>
+  <table>
+    <tr><th>block-dangerous.py</th><td><code>migration:run|revert</code>, <code>schema:sync|drop</code>, 강제 푸시를 거절합니다.</td></tr>
+    <tr><th>merge-gate.py</th><td><code>gh pr merge</code>는 그 PR의 <code>check</code>가 통과하고 실패·진행 중 검사가 없을 때만 허용하고, <code>--admin</code>은 항상 거절합니다. PR을 알아낼 수 없으면(변수·반복문) 거절하고, main으로 바로 푸시도 거절합니다. GitHub 무료 요금제라 보호 규칙을 못 거는 약점을 이 훅으로 메웁니다. 한계로, 사용자가 GitHub 화면에서 직접 누르는 머지는 막지 못한다고 주석에 적혀 있습니다.</td></tr>
+    <tr><th>verify-on-stop.py</th><td>턴 종료 직전에 바뀐 레포의 check(<code>pnpm test</code>, 계약 확인, 스펙 확인)를 직접 돌려 실패하면 종료를 막습니다. 같은 세션에서 연속 3번 막으면 다음에는 통과시키고 실패를 알립니다. 같은 변경으로 이미 통과했으면 다시 돌리지 않습니다.</td></tr>
+  </table>
+  <p class="muted">훅이나 스킬이 실제로 사고를 막은 사례는 레포 기록에서 확인하지 못해 적지 않았습니다.</p>
+
+  <!-- ============ TROUBLE ============ -->
+  <h2 id="trouble">5. 문제 해결 사례</h2>
+
+  <details open>
+    <summary>① 청아 QA: 새던 함수명 필터와 틀린 오행 관계 보정 (PR #141~#144)</summary>
+    <div>
+      <p><b>문제</b> 2026-12-17 운영 QA에서 청아 답에 중국어가 섞이고, 맺음말이 반복되고, 지시문이 새는 문제가 이어졌습니다. PR #142 배포 뒤의 Chrome QA 기록(커밋 <code>7255516</code>)에는 답에 <code>year_fortune을 부르면</code> 같은 <b>함수 이름</b>, 갑목 일간에 금 기운을 &quot;받쳐 준다&quot;고 말하는 <b>틀린 오행 관계</b>, <code>굳이 띠를 되물을 필요 없이</code> 같은 <b>지시문 노출</b>이 나왔습니다.</p>
+      <p><b>해결</b> PR마다 하나씩 규칙으로 닫았습니다. PR #141은 허용 목록 밖 한자를 걸러 재생성(AC-SAJU-47), PR #142는 맺음말 꼴 문장 제거와 원국 요약의 서버 주입(AC-SAJU-50~53). PR #143에서는 두 가지를 넣었습니다. 첫째 함수 이름 정규식(<code>FUNC_NAME_RE</code>)이 답에 새면 한 번 다시 만들고 또 나오면 그 문장을 지웁니다(AC-SAJU-54). 둘째 일간을 돕지 않는 오행(식상·재성·관성)에 &quot;받쳐·도와·돕·밀어 주…&quot;가 20자 안에 붙으면 틀린 관계로 보고 재생성합니다(AC-SAJU-55). 오탐을 줄이려고 오행 글자 앞은 문장 처음·공백·문장부호, 뒤는 조사·기운·오행으로 한정했습니다. PR #144는 띠운·신년운 질문에 첫 함수 호출을 강제하고 서버가 기본 해 카드를 붙이게 했습니다(AC-SAJU-57·58).</p>
+      <p><b>재발 방지</b> 모든 수정에 <code>[AC-SAJU-…]</code> 테스트를 달았습니다. PR #147에서는 테스트가 &quot;오늘 일진&quot;에 기대어 날짜에 따라 깨지던 것을 고쳤습니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>② AI 지갑·무료 횟수 동시성 잠금 (PR #47)</summary>
+    <div>
+      <p><b>문제</b> 코드 점검 1차에서 과금과 지급이 같은 지갑 행을 읽고 쓰는 구조라 동시 요청 때 경합이 생길 수 있다는 점이 나왔습니다. 같은 점검에서 AI 오류 메시지가 그대로 노출되는 곳과 KST 날짜 경계 계산도 걸렸습니다.</p>
+      <p><b>해결</b> 지갑·일일 사용 행을 트랜잭션 안에서 <code>pessimistic_write</code>로 잠그고, 잠근 뒤에도 무료 횟수가 찼으면 <code>AI_FREE_EXHAUSTED</code>를 던지게 했습니다(AC-AFIX-3). <code>kstDateString</code>은 <code>Asia/Seoul</code> Intl로 계산하게 바꿨고, 경계 <code>2026-11-16T14:59:59Z</code>는 <code>2026-11-16</code>, <code>15:00:00Z</code>는 <code>2026-11-17</code>이 되는 테스트를 달았습니다(AC-AFIX-4).</p>
+      <p><b>재발 방지</b> &quot;잔액·재고처럼 읽고 고쳐 쓰는 행은 트랜잭션 안에서 <code>pessimistic_write</code>&quot;를 <code>typeorm.md</code> 규칙으로 올렸습니다. AC-AFIX-1~8이 모두 완료로 닫혔습니다.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>③ 수위 필터 우회와 오탐 (PR #81)</summary>
+    <div>
+      <p><b>문제</b> 초기 필터(PR #22)는 정규식 배열이어서 영문 띄어쓰기, 숫자 치환, 글자 늘이기로 우회됐고, 반대로 평범한 문장의 일부가 걸리는 오탐도 있었습니다.</p>
+      <p><b>해결</b> 영어는 토큰 단위로 검사하게 했습니다. <code>s e x</code>, <code>s.e.x</code>, <code>s3x</code>, <code>p0rn</code>, <code>seeex</code>, <code>boooobs</code>는 되돌려 잡고, <code>Sussex</code>, <code>essex</code>, <code>sexy</code>, <code>it's ex</code>는 통과시킵니다(AC-MOD-1). 한국어에서 평범한 말과 겹치는 단어는 낱말 경계로만 잡는 <code>BOUNDED</code> 목록으로 나눴습니다.</p>
+      <p><b>재발 방지</b> 위 사례를 <code>ai-moderation.rules.test.cjs</code>에 그대로 두었고, 새 금칙어는 배포 없이 DB로 추가하게 바꿨습니다(AC-MOD-2).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>④ 미오가 지어낸 상품·카드 문제</summary>
+    <div>
+      <p><b>문제</b> 상품 추천에서 모델이 지어낸 상품 키를 쓰거나, 카드를 띄웠다고 말하고 카드를 안 붙이는 답이 나왔습니다.</p>
+      <p><b>해결</b> 지어낸 키와 빈 약속을 감지해 한 번 다시 만들고, 못 찾으면 지어내지 않고 솔직하게 말하게 했습니다(커밋 <code>0e0b030</code>, <code>dd96392</code>, <code>8986d46</code>, <code>f4fadb2</code>, AC-SHOP-50~60). 카드 링크·가격·이미지는 서버가 DB 값으로만 붙입니다.</p>
+    </div>
+  </details>
+
+  <!-- ============ PRINCIPLE ============ -->
+  <h2 id="principle">6. 일하는 방식</h2>
+  <div class="quote">서버가 만들 수 있는 값은 서버가 만들고, 모델에게는 말만 맡깁니다.</div>
+  <ul>
+    <li><b>AI 팀원과 스펙 → AC → 테스트</b>: 새 기능이나 동작 규칙을 바꿀 때는 먼저 <code>docs/</code>에 스펙과 AC를 쓰고, 사용자에게 AC를 확인받은 뒤 구현합니다. AC마다 <code>[AC-…]</code> 이름의 테스트를 달아 <code>[x]</code>로 닫고, <code>spec:check</code>가 그 연결을 CI에서 확인합니다.</li>
+    <li><b>검증은 도구가 합니다</b>: 끝났다고 말하기 전에 check를 돌리고, Stop 훅이 바뀐 레포의 check를 다시 돌립니다. 머지는 <code>merge-gate.py</code>가 check 통과 PR만 허용합니다.</li>
+    <li><b>정직하게 쓰기</b>: 토큰 스트리밍이 아닌 것, 결제 모듈이 지갑 충전에 연결되지 않은 것, 실결제 검증이 남은 것을 스펙에도 이 페이지에도 그대로 적었습니다.</li>
+    <li>일하는 방식 전체는 <a href="./index.html#harness">AX 하네스 소개</a>를 참고해 주세요.</li>
+  </ul>
+
+  <p class="muted" style="margin-top:40px">※ 수치는 gacha-api <code>origin/main</code> <code>119e480</code>(2026-12-18) 기준이며 코드와 스펙 문서에서 센 값입니다. 운영 DB 수치와 실제 Gemini 비용은 확인하지 않았습니다. 개인 프로젝트이며 회사 업무가 아닙니다.</p>
+  <p class="muted">© gamars80 · gamars-portfolio</p>
+</div>
+</body>
+</html>
