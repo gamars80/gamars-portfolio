@@ -7,7 +7,7 @@
 <title>기형남 · 기술 스킬</title>
 <style>
   :root {
-    --text: #37352f; --muted: #787774; --line: #e9e9e7; --bg: #f7f6f3; --bg-soft: #f7f6f3;
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg: #f7f8fa; --bg-soft: #f7f8fa;
     --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
     --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
     --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
@@ -18,7 +18,7 @@
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
     line-height: 1.6; font-size: 15px;
   }
-  .cover { height: 140px; background: linear-gradient(120deg, #2c2a26 0%, #5c574f 45%, #a39e94 100%); }
+  .cover { height: 140px; background: #f6cf57; }
   .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
   .icon { font-size: 64px; margin-top: -40px; line-height: 1; }
   h1 { font-size: 36px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
@@ -56,28 +56,29 @@
     .page { padding: 0 20px 64px; }
     .domain .head { flex-direction: column; align-items: flex-start; }
   }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  @media print { .topnav { display: none; } }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
+<nav class="topnav"><div><a href="./mimi.html">← 리스타 미미</a><a href="./backend-mimi.html">백엔드</a><a href="./admin-hospital-haru.html">어드민</a><a href="./app-patient-rn.html">환자 앱</a><a href="./consult-flow.html">상담 플로우</a><a class="on" href="./skills.html">기술 스킬</a></div></nav>
 <div class="cover"></div>
 <div class="page">
   <div class="icon">🧰</div>
   <h1>기술 스킬</h1>
-  <div class="subtitle">MIMI / Resta 기준으로 도메인별만 모아 둔 맵 · 상세 서사는 각 이력서 문서</div>
-  <div class="nav">
-    <a href="./">← 홈</a> ·
-    <a href="./backend-mimi.html">백엔드</a> ·
-    <a href="./admin-hospital-haru.html">어드민</a> ·
-    <a href="./app-patient-rn.html">환자 앱</a>
-  </div>
+  <div class="subtitle">미미 서비스를 만들며 써 본 기술을 분야별로 모았습니다</div>
 
   <div class="callout">
     <div class="ci">📌</div>
     <div>
-      별점·연차 대신 <b>역할 깊이</b>만 표기합니다.
-      <b>설계·운영</b> = 직접 설계하고 운영 사고까지 대응 /
-      <b>API 소유</b> = 계약·구현 주도 /
-      <b>연동</b> = 클라·인프라 경계에서 연결.
+      기술마다 어디까지 맡았는지 적었습니다.
+      <b>설계·운영</b>: 직접 설계하고 운영 중 사고까지 대응 /
+      <b>API 소유</b>: API 설계와 구현을 주도 /
+      <b>연동</b>: 앱이나 인프라와 이어지는 부분을 담당
     </div>
   </div>
 
