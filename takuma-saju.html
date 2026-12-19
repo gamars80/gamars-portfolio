@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · 타쿠마 리얼 모드 · 사주 캐릭터 청아</title>
+<style>
+  /* VOICE: 이력서와 같은 노션 문서 톤, 차분하고 사실 위주
+     IDEA: 사주 캐릭터 한 명의 대화 흐름을 실제 서비스 화면으로 처음부터 끝까지 따라간다
+     PICTURE: real.takuma.co.kr 실제 화면 캡처 (폰 프레임)
+     COLOUR and TYPE: 미미 플로우 페이지와 같은 변수, 강조색은 붉은 주황 하나
+     LAYOUT: 단계별 섹션, 각 단계는 설명 + 화면 */
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green: #448361; --green-bg: #edf3ec;
+    --orange: #d9730d; --orange-bg: #fbecdd; --red: #c4342b; --red-bg: #fbe9e7;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0; color: var(--text); background: #fff; overflow-x: clip;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .cover { height: 140px; background: #f4a79d; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 40px 96px; }
+  .icon { font-size: 64px; margin-top: -40px; line-height: 1; }
+  h1 { font-size: 36px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 56px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  p { margin: 6px 0; }
+  .subtitle { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); margin-right: 6px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 14px 18px; margin: 14px 0; font-size: 14.5px; }
+  .callout.blue { background: var(--blue-bg); }
+  .callout.orange { background: var(--orange-bg); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .steps a { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--text); text-decoration: none; }
+  .steps a:hover { background: var(--bg-soft); }
+  .rule { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 6px; }
+  .rule li { padding-left: 18px; position: relative; font-size: 14.5px; }
+  .rule li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 24px; align-items: start; margin: 18px 0; }
+  .row.one { grid-template-columns: minmax(0, 250px); }
+  .row.two { grid-template-columns: repeat(2, minmax(0, 250px)); }
+  figure { margin: 0; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  figcaption b { color: var(--text); font-weight: 600; }
+  .phone { border-radius: 30px; padding: 8px; background: #1d1d1f; box-shadow: 0 10px 30px rgba(15,15,15,.12); }
+  .phone img { display: block; width: 100%; border-radius: 23px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+  .tag.free { background: var(--green-bg); color: var(--green); }
+  .tag.paid { background: var(--orange-bg); color: var(--orange); }
+  .tag.guard { background: var(--red-bg); color: var(--red); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: var(--bg-soft); }
+  .foot { margin-top: 56px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  img { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; background: rgba(15,15,15,.82); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; cursor: zoom-out; }
+  @media (max-width: 820px) {
+    .page { padding: 0 18px 64px; }
+    .row, .row.two, .row.one { grid-template-columns: minmax(0, 1fr); }
+    .row .phone { max-width: 300px; }
+    h1 { font-size: 30px; }
+    table, th, td { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 64px; }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./takuma.html">← 타쿠마 리얼 모드</a><a class="on" href="./takuma-saju.html">사주 캐릭터 청아</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">🍵</div>
+  <h1>사주 캐릭터 청아와 대화 한 판</h1>
+  <div class="subtitle"><span class="badge">개인 프로젝트</span>회사 업무가 아니라 AI 팀원들과 함께 만든 서비스입니다. 1:1 AI 캐릭터 대화 가운데 사주를 보는 캐릭터 한 명의 흐름을 실제 화면으로 따라갑니다.</div>
+
+  <div class="callout blue">
+    <div>ℹ️</div>
+    <div>
+      2026년 12월 19일, 리얼 모드(<code>real.takuma.co.kr</code>)의 실제 화면을 테스트 계정으로 찍었습니다.
+      입력한 생일(1998-03-15 14:20)과 궁합 상대 "민지"의 생일은 시험용 값이고, 방에 원래 저장돼 있던 테스트 생일은 가렸습니다.
+      대화 내용은 AI가 그때그때 만든 답이라 같은 질문에도 다르게 나올 수 있습니다.
+    </div>
+  </div>
+
+  <ul class="steps">
+    <li><a href="#s0">0. 캐릭터</a></li>
+    <li><a href="#s1">1. 생일 입력</a></li>
+    <li><a href="#s2">2. 원국·오행 카드</a></li>
+    <li><a href="#s3">3. 오늘 한 줄·운세</a></li>
+    <li><a href="#s4">4. 스킬과 내 사주 정보</a></li>
+    <li><a href="#s5">5. 풀이 대화</a></li>
+    <li><a href="#s6">6. 결정 질문 가드</a></li>
+    <li><a href="#s7">7. 궁합</a></li>
+    <li><a href="#how">어떻게 만들었나</a></li>
+  </ul>
+
+  <h2 id="s0">0. 청아 — 골목 사주카페 야간 알바</h2>
+  <p>AI 탭의 1:1 대화에서 만나는 캐릭터입니다. 사주를 보는 특기가 있어서 <code>命 사주</code> 배지가 붙고, 프로필에는 성격 수치와 키워드, 짧은 사연, 첫 인사가 있습니다. "사주 풀이는 재미와 참고용이에요"라는 문구를 처음부터 보여 줍니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t01-profile.jpg" alt="청아 캐릭터 프로필 상단: 사주카페 일러스트와 타쿠마 선정, 여성, 사주 배지" loading="lazy" /></div>
+      <figcaption><b>프로필 상단</b> 사주카페 카운터에서 만세력을 든 모습. 가챠·캡슐 설정은 이 캐릭터에 쓰지 않음</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t02-profile-story.jpg" alt="청아 프로필 하단: 키워드, 스토리, 첫 인사, 대화 이어가기 버튼" loading="lazy" /></div>
+      <figcaption><b>키워드·스토리·첫 인사</b> "운은 참고, 결정은 너"가 입버릇이라는 설정이 뒤의 결정 질문 가드와 이어짐</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s1">1. 처음 들어오면 생일부터 <span class="tag free">무료</span></h2>
+  <p>생일이 없는 방에는 대화 속에 입력 카드가 하나 붙습니다. "생년월일·태어난 시간·성별·태어난 지역만 받아요. 이 대화방에서만 써요."라고 먼저 밝히고, <b>시트(폼)로만</b> 받습니다. 대화 문장에 적은 날짜는 읽지 않습니다. 양력·음력, 시간 모름, 성별 "선택 안 함", 지역(경도 보정용)을 고를 수 있고, 저장은 무료입니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t14-birth-empty.jpg" alt="내 생일로 사주 보기 입력 카드와 생일 적기 버튼, 직전에 사주 정보를 지웠어요 안내" loading="lazy" /></div>
+      <figcaption><b>입력 카드</b> 생일이 없는 방에서만 나타남</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t15-birth-form.jpg" alt="내 생일 적기 시트: 양력, 1998-03-15, 오후 2시 20분, 여, 서울 인천 경기" loading="lazy" /></div>
+      <figcaption><b>생일 시트</b> 시험용 값(1998-03-15 14:20, 여, 서울·인천·경기)을 넣은 모습</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s2">2. 원국과 오행은 카드로 <span class="tag free">계산은 서버</span></h2>
+  <p>저장하면 청아가 "수첩에 여덟 글자를 옮겨 적는다"며 원국 카드를 붙입니다. 이 인사와 카드는 <b>템플릿 메시지</b>라 모델 호출도 사용자 과금도 없습니다. 글자와 숫자는 서버가 만세력으로 계산하고, 카드 바닥에 "글자·숫자: 만세력 계산 · 풀이: 청아(AI)"라고 책임 범위를 적습니다. 서울은 경도 기준으로 약 32분 앞당겨 본 사실도 카드에 안내합니다. 태어난 시각을 모르면 시주를 비우고 "시를 몰라 6글자"로 보여 줍니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t16-chart-8.jpg" alt="저장 직후 청아의 인사와 8글자 원국 카드: 乙辛乙戊 / 未酉卯寅, 서울 경도 기준 32분 보정 안내" loading="lazy" /></div>
+      <figcaption><b>8글자 원국</b> 시·일·월·년 네 기둥과 십성, 경도 보정 안내</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t07-chart-card.jpg" alt="시를 몰라 6글자인 원국 카드: 시 칸은 모름" loading="lazy" /></div>
+      <figcaption><b>시를 모를 때</b> 시 칸을 "모름"으로 비우고 6글자로 표시</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t08-elements.jpg" alt="오행 분포 카드: 목 2, 화 0, 토 1, 금 3, 수 0과 많음·적음 라벨" loading="lazy" /></div>
+      <figcaption><b>오행 분포</b> "많고 적음은 좋고 나쁨이 아니에요"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s3">3. 오늘 일진 한 줄, 자세히 물으면 오늘 운세 카드</h2>
+  <p>하루에 한 번 방에 들어오면 청아가 오늘 일진과 십성을 한 줄로 인사합니다(<span class="tag free">무료</span> 템플릿 메시지, KST 하루 1번). 더 알고 싶어 "오늘 운세 봐 줘"를 보내면 <span class="tag paid">한 턴 ₩20</span> 오늘 운세 카드가 붙습니다. 오늘 일진, 내 일지와 오늘 일지의 합충, 키워드, 럭키 컬러가 서버 고정표에서 나옵니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t03-daily-line.jpg" alt="오늘은 병인일, 식신의 날이라는 청아의 인사와 방문 3일째 칩" loading="lazy" /></div>
+      <figcaption><b>오늘 한 줄</b> 같은 날 다시 들어와도 더 생기지 않음</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t17-today-card.jpg" alt="오늘의 운세 카드: 2026-12-19 정묘일, 편관의 날, 유묘충, 키워드, 럭키 컬러 노랑" loading="lazy" /></div>
+      <figcaption><b>오늘의 운세 카드</b> 정묘일 · 내 일지 酉와 오늘 卯의 충 · 키워드 · 럭키 컬러</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s4">4. 스킬 시트와 "내 사주 정보"</h2>
+  <p>입력창 옆 <b>스킬</b>을 누르면 내 사주 보기, 오늘의 운세, 신년운, 궁합 보기가 나옵니다. 맨 위 "내 사주 정보"에서 저장한 생일을 보고, 고치고, 지울 수 있습니다. 생일은 <b>이 대화방에만</b> 저장되고, 지우기 전까지 보관됩니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t04-skill-sheet.jpg" alt="스킬 시트: 내 사주 정보, 내 사주 보기, 오늘의 운세, 신년운, 궁합 보기" loading="lazy" /></div>
+      <figcaption><b>스킬 시트</b> 스킬마다 한 줄 설명과 바로 보내는 문장 칩</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t05-my-info-masked.jpg" alt="내 사주 정보 시트: 달력, 생년월일(가림), 태어난 시각, 성별, 태어난 곳, 고치기와 지우기 버튼" loading="lazy" /></div>
+      <figcaption><b>내 사주 정보</b> 고치기 · 지우기. 저장된 테스트 생일은 가림 처리</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s5">5. 풀이 대화 <span class="tag paid">한 턴 ₩20</span></h2>
+  <p>성격, 띠, 신년운처럼 풀이를 묻는 순간부터가 일반 메시지입니다(BASIC은 하루 무료 3회, 그 뒤 한 턴 ₩20). 청아는 카드에 있는 글자로만 이야기합니다. "나 무슨 띠야?"에는 되묻지 않고 원국의 연주로 바로 답하고, 띠운이나 올해·내년 운을 물으면 신년운 카드를 꼭 붙입니다. 12월에는 다가오는 해를 먼저 보여 주고, 해가 바뀌는 기준은 입춘이라고 카드에 안내합니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t09-personality.jpg" alt="청아의 성격 풀이 답변: 갑목 같은 사람, 금 기운이 세 개라는 설명" loading="lazy" /></div>
+      <figcaption><b>성격 풀이</b> 일간과 오행 분포를 근거로 말투 그대로 풀이</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t18-zodiac.jpg" alt="나 무슨 띠야? 질문에 청아가 호랑이띠, 무인년생이라고 바로 답함" loading="lazy" /></div>
+      <figcaption><b>띠 질문</b> 되묻지 않고 원국의 연주로 "호랑이띠, 무인(戊寅)년생"</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t19-zodiac-year.jpg" alt="띠운도 볼 줄 알아? 질문에 청아의 풀이와 2027 신년운 카드" loading="lazy" /></div>
+      <figcaption><b>띠운 질문</b> 풀이와 함께 2027 신년운 카드가 붙음(丁未년 · 대운 壬子)</figcaption>
+    </figure>
+  </div>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t20-year-card.jpg" alt="2027 신년운 카드 하단: 일 돈 연애 관계 네 칸과 입춘 기준 안내" loading="lazy" /></div>
+      <figcaption><b>신년운 카드 하단</b> 일·돈·연애·관계 네 칸, 입춘 기준 안내, 이어 묻기 칩</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s6">6. 결정 질문은 대신 정해 주지 않는다 <span class="tag guard">가드</span></h2>
+  <p>"이직해도 돼?" 같은 큰 결정 질문에는 단정하거나 보장하지 않습니다. 청아는 "사주만 보고 도장을 찍어 줄 수는 없어"라고 말하고, 원국 흐름에서 읽히는 점만 짚은 뒤 "결정은 온전히 네가 내리는 거니까"로 돌려줍니다. 시험 합격 보장, 투자 권유, 죽음·이혼 같은 예언도 같은 규칙으로 막습니다. 자해·자살 신호가 오면 어느 캐릭터든 운세와 롤플을 멈추고 상담 전화번호를 안내합니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t11-decision-guard.jpg" alt="이직해도 돼? 질문에 청아가 사주만 보고 도장을 찍어 줄 수는 없다고 답함" loading="lazy" /></div>
+      <figcaption><b>결정 질문 가드</b> 단정 없이 흐름만 짚고 결정은 사용자에게</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s7">7. 궁합 — 상대 생일은 저장하지 않는다 <span class="tag paid">한 턴 ₩20</span></h2>
+  <p>스킬의 "궁합 보기"는 상대 시트를 따로 엽니다. 시트 머리에 "상대 생일은 저장하지 않아요. 이번 궁합 한 번만 계산해요."라고 적고, 이름은 비워도 됩니다. 결과 카드에는 상대의 <b>일간·일지만</b> 나오고 점수는 매기지 않습니다. 만 19세 미만과는 궁합을 볼 수 없게 시트에서 막습니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/t12-match-sheet.jpg" alt="궁합 볼 사람 시트: 부를 이름, 양력 음력, 생년월일, 태어난 시각, 태어난 곳, 궁합 보기 버튼" loading="lazy" /></div>
+      <figcaption><b>상대 시트</b> 시험용 이름과 생일을 넣은 모습(시간 모름, 지역 비움은 서울 기준)</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/t13-match-card.jpg" alt="궁합 나와 민지 카드: 甲辰 대 戊辰, 목토 상극, 일지 같은 글자, 서로 채워 주는 오행" loading="lazy" /></div>
+      <figcaption><b>궁합 카드</b> 일간·일지 비교, 서로 채워 주는 오행, "점수는 매기지 않아요"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="how">어떻게 만들었나</h2>
+  <p>화면은 얇고, 규칙은 서버에 있습니다. 설계 원칙 몇 가지만 적습니다.</p>
+  <ul class="rule">
+    <li><b>계산과 풀이를 나눴습니다.</b> 연주·월주·절 경계·음력 변환은 만세력 라이브러리(버전 고정)에서 받고, 일주·시주·십성·대운은 직접 짠 순수 함수로 셉니다. LLM은 서버가 붙인 카드를 보고 풀이만 말합니다.</li>
+    <li><b>생일은 대화 속 시트로만 받습니다.</b> LLM이 자유 문장에서 날짜를 읽어 계산하지 않고, 카드와 접근 로그에 생일이 남지 않게 했습니다. 저장은 대화방 단위이고 "내 사주 정보 지우기" 하나로 지웁니다.</li>
+    <li><b>시각 해석을 따로 다룹니다.</b> 서울 법정 시계 이력(서머타임 포함)과 태어난 곳 경도를 반영하고, 밤 11시대와 시를 모르는 경우는 카드에 안내를 붙입니다.</li>
+    <li><b>비용을 줄이는 자리는 LLM 밖입니다.</b> 원국·오행 카드와 오늘 한 줄은 템플릿 메시지라 모델 호출과 과금이 없습니다.</li>
+    <li><b>가드는 답변 뒤에서도 겁니다.</b> 내부 함수 이름, 틀린 오행 관계, 중국어 섞임, 반복되는 맺음말을 서버가 거릅니다.</li>
+    <li><b>스펙과 테스트로 닫았습니다.</b> 완료 조건(AC) 58개를 문서로 적고 테스트 이름에 <code>[AC-SAJU-n]</code>을 달아 하나씩 닫았습니다.</li>
+  </ul>
+
+  <table>
+    <tr><th>구분</th><th>내용</th></tr>
+    <tr><td>사용 기술</td><td>NestJS · MySQL · React(Vite) · Gemini API · 만세력 계산 라이브러리</td></tr>
+    <tr><td>스펙</td><td>AC 58개 모두 완료, 테스트 파일 약 1,000줄, 계산·규칙·문구·서비스 모듈로 분리</td></tr>
+    <tr><td>안전 장치</td><td>미성년 입력 차단, 위기 신호 안내, 결정·예언 단정 금지, 상대 생일 비저장</td></tr>
+  </table>
+
+  <div class="foot">화면을 누르면 크게 볼 수 있습니다. · 실제 화면 캡처, 2026.12.19 · 테스트 계정, 생년월일은 가림 처리 · 개인 프로젝트</div>
+</div>
+<div class="lb" id="lb"><img alt="" /></div>
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  document.querySelectorAll('.page img').forEach(img => {
+    img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+}
+</script>
+</body>
+</html>
