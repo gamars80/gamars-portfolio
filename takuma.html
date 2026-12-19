@@ -60,16 +60,16 @@
 
     <div class="stats">
       <div class="stat"><b>4개</b><span>레포 · API / 소비자 웹 / 어드민 / 인프라</span></div>
-      <div class="stat"><b>581</b><span>커밋 (main 기준 합계)</span></div>
-      <div class="stat"><b>151</b><span>머지한 PR (merge 커밋 기준)</span></div>
-      <div class="stat"><b>약 9주</b><span>2026.10.17 ~ 12.19</span></div>
+      <div class="stat"><b>149</b><span>리얼 모드·결제 관련 커밋 (main, 경로 기준)</span></div>
+      <div class="stat"><b>154</b><span>머지한 PR (리얼 모드·결제 관련, 제목 기준)</span></div>
+      <div class="stat"><b>약 5주</b><span>2026.11.16 ~ 12.19</span></div>
     </div>
 
     <h2>서비스 구성</h2>
     <ul class="facts">
       <li>소비자 웹(React · Vite)과 Flutter 껍데기, 점주·슈퍼 어드민 웹, NestJS API, AWS Terraform 인프라를 한 워크스페이스에서 함께 다룹니다.</li>
       <li>리얼 모드는 캡슐·세트, AI 캐릭터 1:1 대화, 연재 스토리로 이뤄집니다.</li>
-      <li>AI 기능은 Gemini API로 연동했습니다.</li>
+      <li>AI 기능은 Gemini API로, 결제는 포트원 V2와 나이스(카드·카카오페이·PAYCO·SSGPAY, 환불 포함)로 연동했습니다.</li>
       <li>스펙과 완료 조건(AC)을 먼저 쓰고, 테스트 이름에 AC 번호를 달아 닫는 방식으로 개발합니다. 응답 계약은 API에서 만들어 두 웹에 내려 주고, 배포 뒤에는 smoke 검사를 돌립니다.</li>
     </ul>
 
