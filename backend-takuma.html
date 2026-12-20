@@ -153,6 +153,7 @@
     <a href="#d-spec">3-9. 스펙 · AC · 계약 체계</a><br />
     <a href="#ai">4. AX 하네스</a><br />
     <a href="#trouble">5. 문제 해결 사례</a><br />
+    <a href="#audit">코드 감사와 후속 수정</a><br />
     <a href="#principle">6. 일하는 방식</a>
   </div>
 
@@ -553,6 +554,47 @@
       <p><b>해결</b> 지어낸 키와 빈 약속을 감지해 한 번 다시 만들고, 못 찾으면 지어내지 않고 솔직하게 말하게 했습니다(커밋 <code>0e0b030</code>, <code>dd96392</code>, <code>8986d46</code>, <code>f4fadb2</code>, AC-SHOP-50~60). 카드 링크·가격·이미지는 서버가 DB 값으로만 붙입니다.</p>
     </div>
   </details>
+
+  <!-- ============ AUDIT ============ -->
+  <h2 id="audit">코드 감사와 후속 수정</h2>
+  <p>서비스를 열기 전에 API 코드를 우선순위(P0~P3)별로 직접 감사하고, 나온 항목을 PR 약 20개로 나눠 고쳤습니다. 항목마다 완료 조건(AC) 스펙을 먼저 쓰고 테스트 이름에 AC 태그를 달았으며, 머지 뒤에는 배포와 smoke(5개 확인)까지 거쳤습니다.</p>
+  <div class="domain">
+    <h3>결제와 보안</h3>
+    <ul>
+      <li>결제 확정을 행 잠금과 상태 확인으로 한 번만 처리하게 했습니다(멱등). PG 호출은 잠금 트랜잭션 밖으로 빼고 타임아웃을 달았습니다.</li>
+      <li>승인 뒤 지급이 실패하면 자동으로 결제를 취소합니다(상태 <code>CANCELING</code>).</li>
+      <li>포트원 웹훅은 서명을 검증하고, 본문을 믿지 않고 PG에 다시 조회합니다. 취소 이벤트도 DB에 반영합니다. 서명 없는 요청은 운영에서 401로 막히는 것을 확인했습니다.</li>
+      <li>어드민 환불과 AI 지갑 적립에 <code>Idempotency-Key</code>를 붙여 같은 요청이 두 번 와도 한 번만 처리합니다.</li>
+      <li>예측할 수 있던 식별자(<code>Date.now</code> 기반)를 <code>crypto</code> 난수로, 추첨의 <code>Math.random</code>을 <code>crypto.randomInt</code>로 바꿨습니다.</li>
+      <li>KCP 재인증이 이미 인증된 명의를 덮어쓰지 못하게 했고, JWT 비밀값은 길이를 검사하며, 어드민 비밀번호를 바꾸면 이전 토큰이 끊깁니다.</li>
+      <li>운영에서 모의 결제(<code>PORTONE_MOCK</code>)가 켜지지 않게 막았습니다.</li>
+    </ul>
+  </div>
+  <div class="domain">
+    <h3>데이터와 동시성</h3>
+    <ul>
+      <li>마이그레이션 러너에 <code>GET_LOCK</code>과 체크섬을 넣어 동시 실행과 변조를 막았습니다(운영 94건 보충 확인).</li>
+      <li>목록 API에 상한을 두고, 환불 스윕이 겹쳐 돌지 않게 가드를 달았습니다.</li>
+      <li>AI 호출은 사용자당 동시 1건, 하루 전체 턴 상한으로 묶었습니다(409 <code>AI_TURN_IN_PROGRESS</code>, 503 <code>AI_DAILY_LIMIT</code>).</li>
+    </ul>
+  </div>
+  <div class="domain">
+    <h3>운영</h3>
+    <ul>
+      <li>운영 로그를 JSON 구조화하고 <code>X-Request-Id</code>를 달아 CloudWatch에서 요청 단위로 따라갈 수 있게 했습니다.</li>
+      <li>부팅할 때 환경변수 형식을 검사하고, <code>/health/live</code>와 기존 <code>/health</code>(readiness)를 나눴으며, 컨테이너에 <code>tini</code>와 종료 훅을 넣었습니다.</li>
+    </ul>
+  </div>
+  <div class="domain">
+    <h3>품질</h3>
+    <ul>
+      <li>검증 파이프 whitelist를 켰습니다. 선언하지 않은 필드는 지우고, 바디 통째 DTO 22개는 예외로 두며, 재발 방지 테스트(<code>validation-whitelist.test.cjs</code>)를 넣었습니다.</li>
+      <li>타입 기반 린트(oxlint + tsgolint)를 <code>pnpm lint</code>와 <code>pnpm test</code>에 넣고 Promise 규칙 3개를 error로 뒀습니다.</li>
+      <li><code>tsconfig</code>에 <code>noUncheckedIndexedAccess</code> 등 4개를 켜고 타입 오류 168개를 동작 그대로 정리했습니다. 그 과정에서 실제로 <code>null</code>이 나가던 응답 계약 1건을 바로잡았습니다.</li>
+      <li>실제 MySQL 8.4와 Nest 앱으로 도는 통합 테스트(<code>pnpm test:int</code>, CI 잡 포함)를 넣었습니다. 결제 중복·동시 확정과 환불 스윕 동시 실행을 시험합니다.</li>
+      <li>이 감사에서 나온 재발 방지 규칙은 레포 규칙 문서로 남겼습니다.</li>
+    </ul>
+  </div>
 
   <!-- ============ PRINCIPLE ============ -->
   <h2 id="principle">6. 일하는 방식</h2>
