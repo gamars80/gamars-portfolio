@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · 뷰티트립 · 디자인 시안</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green: #448361; --green-bg: #edf3ec;
+    --orange: #d9730d; --orange-bg: #fbecdd; --red: #c4342b; --red-bg: #fbe9e7;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0; color: var(--text); background: #fff; overflow-x: clip;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .cover { height: 140px; background: #9db8ee; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 40px 96px; }
+  .icon { font-size: 64px; margin-top: -40px; line-height: 1; }
+  h1 { font-size: 36px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 56px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 17px; margin: 24px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); margin-right: 6px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 14px 18px; margin: 14px 0; font-size: 14.5px; }
+  .callout.blue { background: var(--blue-bg); }
+  .callout.orange { background: var(--orange-bg); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .steps a { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--text); text-decoration: none; }
+  .steps a:hover { background: var(--bg-soft); }
+  .rule { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 6px; }
+  .rule li { padding-left: 18px; position: relative; font-size: 14.5px; }
+  .rule li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 24px; align-items: start; margin: 18px 0; }
+  .row.one { grid-template-columns: minmax(0, 250px); }
+  .row.two { grid-template-columns: repeat(2, minmax(0, 250px)); }
+  figure { margin: 0; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  figcaption b { color: var(--text); font-weight: 600; }
+  .phone { border-radius: 30px; padding: 8px; background: #1d1d1f; box-shadow: 0 10px 30px rgba(15,15,15,.12); }
+  .phone img { display: block; width: 100%; border-radius: 23px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+  .tag.free { background: var(--green-bg); color: var(--green); }
+  .tag.paid { background: var(--orange-bg); color: var(--orange); }
+  .tag.guard { background: var(--red-bg); color: var(--red); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: var(--bg-soft); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -0.4px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; margin: 4px 0; font-size: 14px; }
+  details { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 4px 16px; }
+  summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details ul { padding-left: 20px; font-size: 14.5px; }
+  .foot { margin-top: 56px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  img { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; background: rgba(15,15,15,.82); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; cursor: zoom-out; }
+  @media (max-width: 820px) {
+    .page { padding: 0 18px 64px; }
+    .row, .row.two, .row.one { grid-template-columns: minmax(0, 1fr); }
+    .row .phone { max-width: 300px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+    table, th, td { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 64px; }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
+  .wide { margin: 18px 0; }
+  .wide img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+  .steps a { white-space: nowrap; }
+  .cover { background: #cdb8f5; }
+  h1, h2, h3 { word-break: keep-all; }
+  [id] { scroll-margin-top: 64px; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./viewty.html">← 뷰티트립</a><a href="./backend-viewty.html">백엔드</a><a href="./frontend-viewty.html">프론트엔드</a><a href="./infra-viewty.html">인프라</a><a href="./viewty-trip.html">일정 만들기</a><a href="./viewty-cost.html">시술 금액 비교</a><a href="./viewty-tools.html">현장 도구</a><a class="on" href="./viewty-design.html">디자인 시안</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">🎨</div>
+  <h1>디자인 시안 — 코드보다 먼저 그린 화면들</h1>
+  <div class="subtitle"><span class="badge">개인 프로젝트 · 회사 업무 아님</span>병원 상세, 홈, 일정표, 금액 비교, 주문 카드, 볼거리의 시안과 고른 이유를 모았습니다. <a href="./index.html#harness">일하는 방식 보기 →</a></div>
+
+  <ul class="steps">
+    <li><a href="#s1">1. 병원 상세</a></li>
+    <li><a href="#s2">2. 홈</a></li>
+    <li><a href="#s3">3. 일정표</a></li>
+    <li><a href="#s4">4. 금액 비교</a></li>
+    <li><a href="#s5">5. 주문 카드</a></li>
+    <li><a href="#s6">6. 볼거리</a></li>
+    <li><a href="#how">시안에서 화면까지</a></li>
+  </ul>
+
+  <p>화면이 있는 기능은 코드보다 시안을 먼저 만듭니다. 기획 역할과 디자인 역할을 맡긴 AI 에이전트가 시안을 두 번 이상 주고받고, 저는 방향을 고르고 범위를 정합니다. 시안은 Claude Design 캔버스에 모바일·데스크톱·언어·빈 상태를 한 장씩 따로 그립니다. 지금까지 캔버스 15개에 약 300장을 그렸고, 여기에는 여섯 기능에서 고른 장면만 실었습니다.</p>
+  <p>시안의 설명 메모는 지웠고, 병원 이름은 "예시"로 바꿨습니다. 시안이라 실제 화면과 문구나 숫자가 다를 수 있습니다.</p>
+
+  <h2 id="s1">1. 병원 상세 — 세 방향에서 하나로</h2>
+  <p>같은 병원, 같은 자료로 첫 화면을 세 가지로 그려 비교했습니다. 무엇을 가장 크게 보여 주느냐가 다릅니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/h1.jpg" alt="병원 상세 시안 A: 분홍 바탕에 큰 빨간 금액 495만원과 게시글 그래프" loading="lazy" /></div>
+      <figcaption><b>A. 금액이 먼저</b> 후기 금액의 분포를 첫 화면의 그림으로</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/h2.jpg" alt="병원 상세 시안 B: 노란 바탕에 강남역 12번 출구를 크게" loading="lazy" /></div>
+      <figcaption><b>B. 12번 출구</b> 지하철 안내판처럼 가는 길부터</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/h3.jpg" alt="병원 상세 시안 C: 짙은 초록 바탕에 명조체 병원 이름" loading="lazy" /></div>
+      <figcaption><b>C. 병원의 벽</b> 공간 사진과 이름으로 분위기부터</figcaption>
+    </figure>
+  </div>
+  <p>A의 큰 금액과 B의 노선도를 합쳤습니다. C는 사진에 많이 기대고, 병원 자체 홈페이지처럼 보일 위험이 있어 뺐습니다. 구도를 정한 뒤 색만 다른 두 장을 비교해 연한 보라를 골랐습니다. 금액은 조심해서 읽어야 하는 정보라 광고처럼 보이지 않는 쪽이 맞다고 봤습니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="design-viewty/h4.jpg" alt="진한 보라 바탕에 흰 글자로 쓴 시안" loading="lazy" /></div>
+      <figcaption><b>진한 보라</b> 인상은 강하지만 광고처럼 읽힘</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/h5.jpg" alt="연한 보라 바탕에 짙은 보라 글자로 쓴 시안" loading="lazy" /></div>
+      <figcaption><b>연한 보라 · 선택</b> 숫자와 버튼만 진해서 다음 행동이 보임</figcaption>
+    </figure>
+  </div>
+  <h3>자료가 없는 병원도 같은 구도로</h3>
+  <p>금액이 적힌 후기가 없는 병원이 더 많습니다. 그래서 큰 숫자 자리를 비우지 않고, 금액 → 후기 수 → 시술 수 순서로 있는 자료를 씁니다. 한두 건뿐인 금액은 기준값처럼 읽힐 수 있어 크게 쓰지 않습니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/h6.jpg" alt="금액 후기가 충분한 병원: 495만원" loading="lazy" /></div>
+      <figcaption><b>금액이 있을 때</b> 최근 90일 중앙값과 건수</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/h7.jpg" alt="금액이 없는 병원: 후기 72건" loading="lazy" /></div>
+      <figcaption><b>후기만 있을 때</b> 같은 자리에 후기 수</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/h8.jpg" alt="금액과 후기가 없는 병원: 시술 7개" loading="lazy" /></div>
+      <figcaption><b>둘 다 없을 때</b> 시술 수와 병원 홈페이지</figcaption>
+    </figure>
+  </div>
+  <figure class="wide"><img src="design-viewty/hd3.jpg" alt="다섯 언어로 쓴 금액의 크기 비교: 495만원, ₩4,950,000, 495万ウォン" loading="lazy" />
+    <figcaption><b>다섯 언어의 숫자 크기</b> 같은 금액도 영어는 글자가 훨씬 길어 같은 크기로 쓸 수 없습니다. 칸 폭과 글자 수로 크기를 정하는 규칙을 시안에서 먼저 정했습니다.</figcaption></figure>
+  <figure class="wide"><img src="design-viewty/hd2.jpg" alt="역에서 병원까지 노선도 모양으로 그린 길 안내 세 가지" loading="lazy" />
+    <figcaption><b>길 안내 부품</b> 원문에 있는 정보까지만 그립니다. 출구 다음이 확실하지 않으면 실선 대신 점선으로 잇습니다.</figcaption></figure>
+  <figure class="wide"><img src="design-viewty/hd1.jpg" alt="병원 상세 데스크톱 확정 시안" loading="lazy" />
+    <figcaption><b>데스크톱 확정안</b> 운영 화면에 있던 정보 103개를 표로 적어 하나도 빠지지 않았는지 대조한 뒤 구현했습니다.</figcaption></figure>
+
+  <h2 id="s2">2. 홈 — 근거 없는 숫자 빼기</h2>
+  <p>첫 시안은 입구마다 "가게 정보 1,240곳", "금액 후기 2,180건" 같은 숫자를 달았습니다. 개발 검토에서 아직 집계하지 않는 값이라는 점이 나와, 다음 판에서는 숫자 줄을 빼고 무엇을 볼 수 있는지를 적었습니다.</p>
+  <figure class="wide"><img src="design-viewty/md1.jpg" alt="홈 첫 시안: 입구 네 개에 숫자 줄이 있음" loading="lazy" />
+    <figcaption><b>첫 시안</b> 입구와 동네 카드에 자리표시 숫자가 있음</figcaption></figure>
+  <figure class="wide"><img src="design-viewty/md2.jpg" alt="홈 다음 시안: 숫자 줄 대신 동네 이름과 설명" loading="lazy" />
+    <figcaption><b>다음 판</b> 숫자를 빼고 동네 이름에 구 이름을 함께 적음</figcaption></figure>
+
+  <h2 id="s3">3. 여행 일정표 — 실패한 칸까지 그리기</h2>
+  <p>일정표는 오전·오후·저녁 칸을 채우는 화면이라, 칸이 안 채워지는 경우가 반드시 생깁니다. 만드는 중, 맞는 장소가 없음, 조건에 맞는 병원이 없음을 시안에 함께 그려 구현할 때 빈 화면이 나오지 않게 했습니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/p1.jpg" alt="일본어 일정표 시안: 강남 3박 4일" loading="lazy" /></div>
+      <figcaption><b>일본어 일정표</b> 긴 장소 이름도 같은 칸 안에서</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/p2.jpg" alt="번체 일정표 시안: 조건에 맞는 숙소가 없음" loading="lazy" /></div>
+      <figcaption><b>중국어 번체</b> 맞는 숙소가 없으면 그대로 알림</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/p3.jpg" alt="일정표 상태 모음: 불러오는 중, 자유 시간, 병원 없음" loading="lazy" /></div>
+      <figcaption><b>상태 모음</b> 불러오는 중 · 자유 시간 · 병원 없음</figcaption>
+    </figure>
+  </div>
+  <figure class="wide"><img src="design-viewty/pd1.jpg" alt="일정표 한국어 데스크톱 시안" loading="lazy" />
+    <figcaption><b>데스크톱</b> 왼쪽에 전체 일정, 오른쪽에 하루 흐름</figcaption></figure>
+
+  <h2 id="s4">4. 시술 금액 비교 — 말 한마디를 정하는 시안</h2>
+  <p>받은 견적이 후기 금액 중 어디쯤인지 알려 주는 화면입니다. "비싸다"고 판단하지 않고 위치만 말하기로 하고, 세 단계와 다섯 단계를 같은 견적으로 나란히 놓아 비교했습니다.</p>
+  <figure class="wide"><img src="design-viewty/cd1.jpg" alt="견적 300만원을 3단계와 5단계로 판정한 비교 시안" loading="lazy" />
+    <figcaption><b>3단계와 5단계</b> 세 단계로는 230만원과 300만원에 같은 말이 나옵니다. 다섯 단계는 양 끝 10%를 따로 말합니다.</figcaption></figure>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/c1.jpg" alt="강남 눈성형 시술별 후기 금액 모바일 시안" loading="lazy" /></div>
+      <figcaption><b>시술별 금액</b> 막대는 가운데 절반, 세로선은 중간값</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/c2.jpg" alt="받은 견적 230만원을 입력한 시안" loading="lazy" /></div>
+      <figcaption><b>견적 확인</b> 내 견적이 놓이는 자리</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/c3.jpg" alt="후기가 적은 시술과 빈 상태 시안" loading="lazy" /></div>
+      <figcaption><b>후기가 적을 때</b> 20건 미만은 접어서 참고용으로</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s5">5. 미용실 주문 카드 — 건네서 보여 주는 화면</h2>
+  <p>이용자가 고르는 화면과 미용사가 읽는 화면을 나눴습니다. 보여 주는 화면은 한국어만 크게 두고 나머지를 지웠습니다. 미용실은 신호가 약할 수 있어 오프라인 상태도 처음부터 그렸습니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/r2.jpg" alt="허쉬컷 고르기 화면 시안: 길이와 층 선택" loading="lazy" /></div>
+      <figcaption><b>고르기</b> 그림으로 길이를 확인</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/r3.jpg" alt="미용사에게 보여 주는 큰 한국어 카드" loading="lazy" /></div>
+      <figcaption><b>보여 주기</b> 화면이 꺼지지 않는 큰 글씨</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/r4.jpg" alt="오프라인에서 마지막 카드를 되살린 화면" loading="lazy" /></div>
+      <figcaption><b>오프라인</b> 마지막 카드를 되살림</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s6">6. 한국 볼거리 — 쉬는 날과 빈 결과</h2>
+  <p>명소 화면은 사진보다 "지금 가도 되는가"가 중요합니다. 휴업 안내를 사진 위에 두고, 조건에 맞는 곳이 없으면 어떤 조건을 빼면 몇 곳이 나오는지 버튼으로 알려 줍니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="design-viewty/s1.jpg" alt="한국 볼거리 목록 한국어 시안" loading="lazy" /></div>
+      <figcaption><b>목록</b> 실내 · 1시간 이내 · 역에서 500m</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/s3.jpg" alt="번체 남산서울타워 상세: 휴업 예정 안내" loading="lazy" /></div>
+      <figcaption><b>휴업 예정</b> 사진보다 먼저 알림</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="design-viewty/s4.jpg" alt="조건에 맞는 볼거리가 없는 일본어 화면" loading="lazy" /></div>
+      <figcaption><b>결과 없음</b> 조건을 빼면 나오는 곳 수</figcaption>
+    </figure>
+  </div>
+  <figure class="wide"><img src="design-viewty/sd1.jpg" alt="한국 볼거리 목록 데스크톱 시안" loading="lazy" />
+    <figcaption><b>데스크톱 목록</b> 동네별로 묶고 사진 출처를 표기합니다. 사진: 한국관광공사</figcaption></figure>
+
+  <h2 id="how">시안에서 화면까지</h2>
+  <details open>
+    <summary>정하는 순서</summary>
+    <ul>
+      <li>기획 역할이 문제와 규칙을 쓰고, 디자인 역할이 시안을 그립니다. 서로 검토해 고친 판을 다시 올립니다.</li>
+      <li>백엔드·프론트엔드 역할이 자료가 실제로 있는지, 이미 만든 부품을 쓸 수 있는지 봅니다.</li>
+      <li>제가 방향을 고르고 비용을 확인한 뒤 구현을 시작합니다.</li>
+      <li>끝나기 전에 모바일과 데스크톱에서 시안과 나란히 대조합니다.</li>
+    </ul>
+  </details>
+  <details open>
+    <summary>시안에 꼭 넣는 것</summary>
+    <ul>
+      <li>자료가 없을 때, 불러오지 못했을 때, 글자가 길 때의 화면</li>
+      <li>일본어·중국어·영어 화면. 한국어로만 맞추면 줄바꿈이 깨집니다.</li>
+      <li>되도록 실제 자료로 채운 값. 모르는 값은 자리만 비워 둡니다.</li>
+    </ul>
+  </details>
+  <p>완성된 화면은 <a href="./viewty-trip.html">일정 만들기</a>, <a href="./viewty-cost.html">시술 금액 비교</a>, <a href="./viewty-tools.html">현장 도구</a>에서 볼 수 있습니다.</p>
+
+  <div class="foot">화면을 누르면 크게 볼 수 있습니다. · Claude Design 캔버스 시안(2026-12) · 개인 프로젝트</div>
+</div>
+<div class="lb" id="lb"><img alt="" /></div>
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  document.querySelectorAll('.page img').forEach(img => {
+    img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+}
+</script>
+</body>
+</html>
