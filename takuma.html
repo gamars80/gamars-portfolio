@@ -33,6 +33,15 @@
   .bar.flow { background: #f7a072; } .bar.flow + .body { background: #fdeee0; }
   .bar.skills { background: #f6cf57; } .bar.skills + .body { background: #fbf3d6; }
   .bar.saju { background: #f08a7e; } .bar.saju + .body { background: #fcebe8; }
+  .bar.story { background: #9db8ee; } .bar.story + .body { background: #e9effb; }
+  .bar.chars { background: #8fd0b5; } .bar.chars + .body { background: #e6f5ee; }
+  .map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0; }
+  a.mapcard { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  a.mapcard:hover { border-color: #cfcfcb; }
+  a.mapcard b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  a.mapcard span { font-size: 13px; color: var(--muted); }
+  .note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+  @media (max-width: 640px) { .map { grid-template-columns: 1fr; } }
   .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: #fbecdd; color: #d9730d; margin-bottom: 10px; }
   h2 { font-size: 18px; margin: 34px 0 10px; }
   ul.facts { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14.5px; }
@@ -64,6 +73,21 @@
       <div class="stat"><b>154</b><span>머지한 PR (리얼 모드·결제 관련, 제목 기준)</span></div>
       <div class="stat"><b>약 5주</b><span>2026.11.16 ~ 12.19</span></div>
     </div>
+
+    <h2>서비스 소개</h2>
+    <p style="margin:0 0 10px;font-size:14.5px;">타쿠마 리얼 모드는 관심사별 AI 캐릭터와 1:1로 대화하고, 운영자가 연재하는 스토리를 챕터 단위로 플레이해 결말을 투표로 이어 가는 서비스입니다. 캐릭터마다 다른 특기 카드가 붙고, 대화는 한 턴 단위로 과금되는 지갑으로 이뤄지며, 모든 입출력은 수위 검사를 지나고, 결제 모듈도 붙어 있습니다.</p>
+    <ul class="facts">
+      <li><b>누구를 위한 것인가</b> 캐릭터와 이야기를 즐기는 이용자가 대상이고, 운영자는 어드민에서 스토리·캐릭터·수위·지갑을 관리합니다.</li>
+    </ul>
+    <div class="map">
+      <a class="mapcard" href="./frontend-takuma.html"><b>1:1 캐릭터 채팅</b><span>폰 틀 안의 대화 화면과 한 턴 과금</span></a>
+      <a class="mapcard" href="./takuma-saju.html"><b>사주 청아</b><span>생일 입력부터 원국·운세·궁합까지</span></a>
+      <a class="mapcard" href="./takuma-story.html"><b>연재 스토리챗</b><span>계약 결혼 한 편을 따라가며 투표까지</span></a>
+      <a class="mapcard" href="./takuma-characters.html"><b>캐릭터 특기 카드</b><span>서준·미오·유나의 카드와 단골 수첩</span></a>
+      <a class="mapcard" href="./backend-takuma.html"><b>지갑·과금</b><span>무료 횟수, 원화 지갑, 원장 설계</span></a>
+      <a class="mapcard" href="./backend-takuma.html"><b>어드민·수위</b><span>스토리 관리, 금칙어, 입출력 검사</span></a>
+    </div>
+    <p class="note">실제 서비스(real.takuma.co.kr)는 기본 인증으로 잠긴 비공개 미리보기라 공개 링크는 없고, 대신 실제 화면 캡처와 코드 근거를 페이지로 정리했다.</p>
 
     <h2>서비스 구성</h2>
     <ul class="facts">
@@ -105,6 +129,22 @@
           <div class="label">Flow · 실제 화면</div>
           <p class="title">사주 캐릭터 청아와 대화 한 판</p>
           <p class="desc">프로필, 오늘 한 줄, 원국·오행 카드, 풀이, 결정 질문 가드, 궁합까지 실제 서비스 화면으로 봅니다</p>
+        </div>
+      </a>
+      <a class="card" href="./takuma-story.html">
+        <div class="bar story"></div>
+        <div class="body">
+          <div class="label">Flow · 실제 화면</div>
+          <p class="title">연재 스토리챗 (계약 결혼)</p>
+          <p class="desc">목록, 등장인물, 플레이, 말풍선, 턴 표시, 후보와 투표까지 한 편을 따라가며 구현 근거를 봅니다</p>
+        </div>
+      </a>
+      <a class="card" href="./takuma-characters.html">
+        <div class="bar chars"></div>
+        <div class="body">
+          <div class="label">Feature · 실제 화면</div>
+          <p class="title">캐릭터별 특기 기능</p>
+          <p class="desc">서준·미오·유나의 카드, 단골 수첩, 캐릭터 소개하기 — 일반 채팅과 무엇이 다른가</p>
         </div>
       </a>
     </div>
