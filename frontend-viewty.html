@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · Frontend · 뷰티트립</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
+    --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
+    --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fff;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .cover { height: 180px; background: #f08a7e; }
+  .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
+  .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
+  h1 { font-size: 40px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
+  h2 { font-size: 24px; margin: 48px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 18px; margin: 28px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 12px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--red-bg); color: var(--red); font-size: 13.5px; font-weight: 700; border: 1px solid #f3c9cb; margin-bottom: 10px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+  .callout .ci { font-size: 20px; line-height: 1.4; }
+  .callout.blue { background: var(--blue-bg); } .callout.yellow { background: var(--yellow-bg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.5px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .tag { display: inline-block; padding: 1px 8px; margin: 2px 3px 2px 0; border-radius: 4px; font-size: 13px; white-space: nowrap; }
+  .t-blue { background: var(--blue-bg); color: #1a6aa8; } .t-green { background: var(--green-bg); color: var(--green); }
+  .t-orange { background: var(--orange-bg); color: var(--orange); } .t-purple { background: var(--purple-bg); color: var(--purple); }
+  .t-red { background: var(--red-bg); color: var(--red); } .t-gray { background: #f1f1ef; color: #5f5e5b; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; color: var(--muted); width: 150px; }
+  details { border-radius: 6px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 4px; list-style: none; }
+  summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > div { padding: 2px 0 8px 22px; }
+  ul { margin: 6px 0; padding-left: 22px; } li { margin: 3px 0; }
+  .domain { border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 16px 0; }
+  .domain h3 { margin-top: 0; }
+  .domain h4 { margin: 14px 0 2px; font-size: 14.5px; color: var(--muted); }
+  .domain .stack { margin: 4px 0 10px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .quote { border-left: 3px solid var(--text); padding: 2px 14px; margin: 12px 0; }
+  .toc { columns: 2; font-size: 14px; }
+  .toc a { text-decoration: none; color: var(--muted); }
+  .toc a:hover { color: var(--text); }
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 12px; position: relative; padding-bottom: 14px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+  .step .n { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .step .b { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .step .b b { display: block; margin-bottom: 2px; }
+  .step .who { float: right; font-size: 12px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; font-size: 14px; }
+  .gate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin: 10px 0; }
+  .gate span.g { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: #fff; }
+  .gate span.g.ok { background: var(--green-bg); border-color: #cfe3cc; }
+  .gate span.g.warn { background: var(--orange-bg); border-color: #f0dcc4; }
+  .gate span.arrow { color: var(--muted); }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
+  @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .flowlink { display: inline-block; margin: 4px 0 10px; padding: 7px 14px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
+  @media print { .topnav, .flowlink { display: none; } }
+  p, li, .subtitle { word-break: keep-all; overflow-wrap: anywhere; }
+  .cover { background: #b9a2f3; }
+  h1, h2, h3 { word-break: keep-all; }
+  [id] { scroll-margin-top: 64px; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./viewty.html">← 뷰티트립</a><a href="./backend-viewty.html">백엔드</a><a class="on" href="./frontend-viewty.html">프론트엔드</a><a href="./infra-viewty.html">인프라</a><a href="./viewty-trip.html">일정 만들기</a><a href="./viewty-cost.html">시술 금액 비교</a><a href="./viewty-tools.html">현장 도구</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">🖥️</div>
+  <h1>기형남</h1>
+  <div class="subtitle">Frontend · 뷰티트립 (개인 프로젝트)</div>
+  <span class="badge">개인 프로젝트 · 회사 업무 아님</span>
+
+  <div class="callout blue">
+    <div class="ci">💡</div>
+    <div>
+      뷰티트립의 화면은 <b>Next.js 15 App Router</b>로 만든 다국어 웹(<code>beauty-trip-web</code>)입니다. 검색으로 들어온 해외 이용자가 모바일에서 바로 읽을 수 있어야 해서 <b>서버에서 그리는 화면</b>을 기본으로 하고, 지도·일정 만들기·얼굴 측정처럼 손이 닿는 부분만 클라이언트로 둡니다.<br /><br />
+      런타임 의존성은 네 묶음뿐입니다(Next, React, JWT 검증용 jose, 얼굴 측정용 MediaPipe). 상태 관리·데이터 패칭·UI 라이브러리는 쓰지 않았습니다.<br /><br />
+      <b>AI 팀원들과 함께</b> 만들었고, 디자인 시안을 먼저 확정한 뒤 모바일·데스크톱에서 대조하며 구현했습니다. 일하는 방식은 <a href="./index.html#harness">하네스 소개</a>에 있습니다.
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5</b><span>언어 (한·영·일·간체·번체)</span></div>
+    <div class="stat"><b>49</b><span>화면 라우트 (page.tsx)</span></div>
+    <div class="stat"><b>600</b><span>테스트 케이스 (105개 파일)</span></div>
+    <div class="stat"><b>156</b><span>머지한 PR</span></div>
+  </div>  <p class="muted">※ 테스트 케이스는 줄 시작이 <code>test(</code>·<code>it(</code>인 것을 센 값이고, 순수 함수 위주입니다.</p>
+
+  <h2>목차</h2>
+  <div class="toc">
+    <a href="#stack">1. 기술 스택 · 구조</a><br />
+    <a href="#i18n">2. 다섯 언어</a><br />
+    <a href="#screens">3. 화면별 구현</a><br />
+    <a href="#seo">4. 검색과 AI 답변 노출</a><br />
+    <a href="#data">5. API 연동 · 분석</a><br />
+    <a href="#test">6. 테스트 · 배포</a><br />
+    <a href="#trouble">7. 문제 해결 사례</a><br />
+    <a href="#principle">8. 일하는 방식</a><br />
+  </div>
+
+  <h2 id="stack">1. 기술 스택 · 구조</h2>
+  <table>
+    <tr><th>Framework</th><td><span class="tag t-blue">Next.js 15 (App Router)</span><span class="tag t-blue">React 19</span><span class="tag t-blue">TypeScript 5</span></td></tr>
+    <tr><th>스타일</th><td><span class="tag t-gray">일반 CSS + 변수</span><span class="tag t-gray">화면별 CSS 파일</span></td></tr>
+    <tr><th>지도</th><td><span class="tag t-green">네이버 지도 JS SDK</span><span class="tag t-gray">직접 만든 로더</span></td></tr>
+    <tr><th>얼굴 측정</th><td><span class="tag t-purple">MediaPipe FaceLandmarker</span><span class="tag t-gray">브라우저 안에서 실행</span></td></tr>
+    <tr><th>인증</th><td><span class="tag t-gray">jose로 JWT 서명 검증</span></td></tr>
+    <tr><th>분석</th><td><span class="tag t-gray">GA4</span><span class="tag t-gray">Meta 픽셀</span></td></tr>
+    <tr><th>Test</th><td><span class="tag t-gray">node --test</span><span class="tag t-gray">tsc</span><span class="tag t-gray">ESLint</span></td></tr>
+  </table>
+  <div class="grid2">
+    <div class="card"><h4>폴더</h4>
+    <ul>
+      <li><code>app/[locale]</code> · 화면</li>
+      <li><code>components</code> · 공용 부품과 화면별 하위 폴더</li>
+      <li><code>lib</code> · 순수 함수와 API 호출. 테스트가 옆에 있음</li>
+      <li><code>i18n</code> · 언어별 문구 사전</li>
+    </ul>
+    </div>
+    <div class="card"><h4>그리는 방식</h4>
+    <ul>
+      <li>동네·볼거리·금액 보드: 1~6시간마다 다시 만듦</li>
+      <li>병원 상세·후기·일정: 로그인과 저장 상태에 따라 요청마다</li>
+      <li>지도·일정 만들기·얼굴 측정: 클라이언트</li>
+      <li>홈은 헤더가 쿠키를 읽어, 페이지 전체보다 데이터 캐시로 효과를 봄</li>
+    </ul>
+    </div>
+  </div>
+
+  <h2 id="i18n">2. 다섯 언어</h2>
+  <p>문구는 코드 안 사전 객체입니다. 영어를 기준 타입으로 삼아 <b>다른 언어에 키가 하나라도 빠지면 컴파일이 실패</b>합니다. 타입으로 못 잡는 실수는 테스트로 막습니다.</p>
+  <ul>
+      <li>일본어·중국어 값이 영어와 똑같으면 실패. 번역하지 않고 넘어가는 일을 막음</li>
+      <li>번체가 간체의 복사본이면 실패. 번체는 변환 뒤 의료 어휘를 따로 손봄</li>
+      <li><code>{n}</code> 같은 자리표시자가 모든 언어에 남아 있는지 확인</li>
+      <li>순위·최저가·효과 단정처럼 쓰지 않기로 한 표현을 검사</li>
+      <li>한국어 화면은 서비스하되 검색에는 올리지 않고, 해외 이용자용 네 언어만 색인</li>
+    </ul>
+
+  <h2 id="screens">3. 화면별 구현</h2>
+  <div class="domain" id="s-report">
+    <h3>3-1. 일정 만들기와 일정표</h3>
+    <div class="stack"><span class="tag t-blue">report-builder</span><span class="tag t-gray">순수 함수 단계 규칙</span></div>
+    <p>질문 세네 개로 일정을 만들고, 일정표에서 장소를 바꿔 볼 수 있습니다. <a class="flowlink" href="./viewty-trip.html">실제 화면 보기 →</a></p>
+    <h4>구현</h4>
+    <ul>
+      <li>단계 순서와 요청 본문은 화면과 떼어 테스트합니다. 시술을 고르지 않으면 고민 단계가 빠집니다.</li>
+      <li>단계가 바뀌면 제목으로 초점을 옮겨 화면 낭독기 이용자도 위치를 압니다.</li>
+      <li>데스크톱은 왼쪽에 날짜 격자, 오른쪽에 하루 흐름을 나란히 둡니다.</li>
+    </ul>
+  </div>
+  <div class="domain" id="s-map">
+    <h3>3-2. 탐색 지도와 코스 지도</h3>
+    <div class="stack"><span class="tag t-green">네이버 지도</span><span class="tag t-gray">IntersectionObserver</span></div>
+    <p>목록과 지도가 같은 상태를 씁니다. 지도 로더 하나를 탐색·코스·로드뷰가 나눠 씁니다.</p>
+    <h4>구현</h4>
+    <ul>
+      <li>지도는 호출 수로 과금되므로 보일 때만 불러옵니다. 자리는 미리 잡아 화면이 밀리지 않게 합니다.</li>
+      <li>스크립트 시간 초과와 인증 실패를 처리하고, 지도가 안 떠도 목록은 그대로 쓸 수 있습니다.</li>
+      <li>현재 위치가 서울·부산 밖이면 안내하고, 안이면 가장 가까운 동네로 옮깁니다.</li>
+    </ul>
+  </div>
+  <div class="domain" id="s-cost">
+    <h3>3-3. 시술 금액과 병원 상세</h3>
+    <div class="stack"><span class="tag t-blue">서버 컴포넌트</span><span class="tag t-gray">숫자 전용 글꼴</span></div>
+    <p>금액을 범위 막대로 그리고, 병원 상세는 큰 숫자와 노선도 모양 길 안내로 정리했습니다. <a class="flowlink" href="./viewty-cost.html">실제 화면 보기 →</a></p>
+    <h4>구현</h4>
+    <ul>
+      <li>견적 대조는 브라우저에서 계산합니다. 판정은 위치만 말하고 좋고 나쁨을 말하지 않습니다.</li>
+      <li>큰 금액에는 숫자와 기호만 담은 글꼴을 이 화면에서만 불러옵니다.</li>
+      <li>자료가 없는 칸은 빈칸 대신 "아직 모이지 않았습니다"로 적습니다.</li>
+    </ul>
+  </div>
+  <div class="domain" id="s-tool">
+    <h3>3-4. 주문 카드 · 얼굴 가이드 · 후기 찾기</h3>
+    <div class="stack"><span class="tag t-purple">MediaPipe</span><span class="tag t-gray">Canvas</span><span class="tag t-gray">Wake Lock</span></div>
+    <p>현장에서 쓰는 도구입니다. <a class="flowlink" href="./viewty-tools.html">실제 화면 보기 →</a></p>
+    <h4>구현</h4>
+    <ul>
+      <li>얼굴 사진은 브라우저 캔버스에만 두고 측정한 숫자만 보냅니다. 모델은 이 화면에서만 불러옵니다.</li>
+      <li>주문 카드는 이미지로 저장할 수 있고, 보여 주는 동안 화면이 꺼지지 않습니다.</li>
+      <li>후기 검색은 조건을 주소에 담고, 0건이면 어떤 조건을 풀면 몇 건이 나오는지 알려 줍니다.</li>
+    </ul>
+  </div>
+
+  <h2 id="seo">4. 검색과 AI 답변 노출</h2>
+  <table>
+    <tr><th>항목</th><th style="width:auto">방식</th></tr>
+    <tr><td>canonical · hreflang</td><td>한 함수(<code>pageMetadata()</code>)가 모두 만듭니다. 번역이 없는 언어는 hreflang에서 뺍니다.</td></tr>
+    <tr><td>구조화 데이터</td><td>병원, 코스, 볼거리, 매장, 빵부스러기, 자주 묻는 질문. 문자를 이스케이프해 스크립트 삽입을 막습니다.</td></tr>
+    <tr><td>사이트맵</td><td>색인할 언어와 페이지만 싣습니다. API 하나가 실패해도 그 항목만 빠집니다.</td></tr>
+    <tr><td>llms.txt</td><td>AI가 인용해도 되는 주소와 "예약 서비스로 설명하지 말 것" 같은 주의를 적어 동적으로 만듭니다.</td></tr>
+    <tr><td>noindex</td><td>메타 태그와 HTTP 헤더 두 곳에서 막습니다. 검색 결과·저장한 일정·로그인 화면이 대상입니다.</td></tr>
+    <tr><td>빈 페이지</td><td>병원이 세 곳 미만인 시술 지역 페이지와 등록되지 않은 주소는 실제 404로 답합니다.</td></tr>
+  </table>
+
+  <h2 id="data">5. API 연동 · 분석</h2>
+  <ul>
+      <li>브라우저는 <code>/api</code>로만 부르고 Next가 API로 넘깁니다. 서버 컴포넌트는 API를 직접 부릅니다.</li>
+      <li>응답 타입은 API의 DTO를 읽고 맞추고, 파일 위에 출처를 적습니다. 짝이 되는 변경은 어느 쪽이 먼저 배포돼도 깨지지 않게 선택 필드로 둡니다.</li>
+      <li>API가 실패하면 그 영역만 숨기고 나머지 화면은 보여 줍니다.</li>
+      <li>운영 화면은 허용된 계정이 아니면 404로 답하고, API에서 한 번 더 검사합니다.</li>
+      <li>인스타그램 인앱 브라우저는 창을 닫을 때 체류 기록이 자주 빠져서, 5초·15초·스크롤 깊이를 따로 보냅니다.</li>
+      <li>광고 픽셀에는 이벤트 이름만 보내고 개인정보를 싣지 않습니다.</li>
+    </ul>
+
+  <h2 id="test">6. 테스트 · 배포</h2>
+  <div class="gate">
+    <span class="g">PR</span><span class="arrow">→</span>
+    <span class="g ok">lint</span><span class="arrow">→</span>
+    <span class="g ok">tsc</span><span class="arrow">→</span>
+    <span class="g ok">node --test</span><span class="arrow">→</span>
+    <span class="g">머지</span><span class="arrow">→</span>
+    <span class="g ok">arm64 빌드</span><span class="arrow">→</span>
+    <span class="g ok">health 확인</span>
+  </div>
+
+  <ul>
+      <li>화면에서 로직을 떼어 Next 없이 돌아가는 순수 함수로 만들고, Node 내장 러너로 테스트합니다.</li>
+      <li>지도 키 같은 빌드 변수가 비어 있으면 배포가 멈춥니다.</li>
+    </ul>
+
+  <h2 id="trouble">7. 문제 해결 사례</h2>
+  <details open>
+    <summary>① 모바일 가게 목록이 22곳에서 멈춤 (PR #92)</summary>
+    <div><p><b>문제</b> 모바일에서 명동 카페 목록이 22곳에서 끝났습니다.</p><p><b>원인</b> 모바일 목록 화면에서는 지도가 <code>display:none</code>인데, 지도가 그때 약 400m짜리 작은 범위를 내놓고 목록이 그 안에서 끝났습니다.</p><p><b>해결</b> 보이지 않는 지도는 범위를 내지 않게 하고, 범위가 없으면 동네 중심 둘레로 조회합니다. 375px 폭에서 52곳까지 이어지는 것을 확인했습니다.</p></div>
+  </details>
+  <details>
+    <summary>② 지도 없는 웹이 두 번 배포됨 (PR #14)</summary>
+    <div><p><b>문제</b> 배포 뒤 운영 사이트의 지도가 꺼졌습니다. 같은 일이 두 번 있었습니다.</p><p><b>원인</b> 공개 환경변수는 빌드할 때 번들에 굳는데, 값이 비어 있어도 빌드가 성공했습니다.</p><p><b>해결</b> 지도 키가 비면 배포를 멈춥니다. 이미지 태그에 빌드 변수 해시를 섞어, 변수만 바꿔도 새로 빌드합니다.</p></div>
+  </details>
+  <details>
+    <summary>③ 번체 시술 페이지가 404 (PR #13)</summary>
+    <div><p><b>문제</b> 사이트맵에 이미 올라간 번체 주소가 404였습니다.</p><p><b>원인</b> 주소를 바꿔 주는 규칙의 언어 패턴에 <code>zh-tw</code>가 빠져 있었습니다.</p><p><b>해결</b> 빠진 두 곳을 고치고 이후 규칙은 모두 다섯 언어 패턴을 씁니다.</p></div>
+  </details>
+  <details>
+    <summary>④ 없는 일정 주소가 404 대신 500 (PR #134)</summary>
+    <div><p><b>문제</b> 없는 주소를 열면 500이 났습니다.</p><p><b>원인</b> 빈 <code>generateStaticParams</code> 때문에 정적 페이지로 취급됐는데, 헤더가 요청 시점 데이터를 읽어 충돌했습니다.</p><p><b>해결</b> 그 설정을 지우고, 운영과 같은 빌드로 수정 전 500 · 수정 후 404를 확인했습니다. 남은 캐시 문제는 별도 작업으로 PR에 적었습니다.</p></div>
+  </details>
+  <details>
+    <summary>⑤ 얼굴 가이드 PC 결과에서 글자가 세로로 쌓임 (PR #52)</summary>
+    <div><p><b>문제</b> PC 결과 화면의 카드 글자가 한 자씩 세로로 쌓였습니다.</p><p><b>원인</b> 결과를 질문 단계용 760px 틀 안에 그려 오른쪽 열이 394px로 줄었습니다.</p><p><b>해결</b> 결과 단계에서만 틀을 1280px까지 넓혀 오른쪽 열을 754px로 되돌렸습니다.</p></div>
+  </details>
+
+  <h2 id="principle">8. 일하는 방식</h2>
+  <div class="quote">“예쁜 화면보다, 처음 온 외국인이 오해하지 않는 화면.”</div>
+  <ul>
+      <li><b>시안 먼저, 대조는 두 폭에서</b>: 확정한 시안을 기준으로 모바일과 데스크톱을 모두 열어 비교합니다.</li>
+      <li><b>네 언어를 처음부터</b>: 한국어로 만들고 나중에 번역하지 않고, 기획 단계부터 긴 문장과 줄바꿈을 같이 봅니다.</li>
+      <li><b>라이브러리는 꼭 필요할 때만</b>: 먼저 브라우저 기능으로 풀고, 그다음에 의존성을 더합니다.</li>
+      <li><b>모르면 그렇게 적는다</b>: 자료가 없는 칸, 직선 거리, 기준일을 화면에 그대로 밝힙니다.</li>
+    </ul>
+  <p class="muted" style="margin-top:40px">※ 기준은 beauty-trip-web <code>origin/main</code>(2026-12-19)입니다.</p>
+  <p class="muted">© gamars80 · gamars-portfolio</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · Infra · 뷰티트립</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green-bg: #edf3ec; --green: #448361;
+    --orange-bg: #fbecdd; --orange: #d9730d; --purple-bg: #f6f3f9; --purple: #9065b0;
+    --red-bg: #fdebec; --red: #d44c47; --yellow-bg: #fbf3db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: #fff;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .cover { height: 180px; background: #f08a7e; }
+  .page { max-width: 900px; margin: 0 auto; padding: 0 56px 96px; }
+  .icon { font-size: 72px; margin-top: -44px; line-height: 1; }
+  h1 { font-size: 40px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; }
+  h2 { font-size: 24px; margin: 48px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 18px; margin: 28px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 18px; color: var(--muted); margin-bottom: 12px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--red-bg); color: var(--red); font-size: 13.5px; font-weight: 700; border: 1px solid #f3c9cb; margin-bottom: 10px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 16px 18px; margin: 14px 0; }
+  .callout .ci { font-size: 20px; line-height: 1.4; }
+  .callout.blue { background: var(--blue-bg); } .callout.yellow { background: var(--yellow-bg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .stat b { display: block; font-size: 24px; letter-spacing: -0.5px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .tag { display: inline-block; padding: 1px 8px; margin: 2px 3px 2px 0; border-radius: 4px; font-size: 13px; white-space: nowrap; }
+  .t-blue { background: var(--blue-bg); color: #1a6aa8; } .t-green { background: var(--green-bg); color: var(--green); }
+  .t-orange { background: var(--orange-bg); color: var(--orange); } .t-purple { background: var(--purple-bg); color: var(--purple); }
+  .t-red { background: var(--red-bg); color: var(--red); } .t-gray { background: #f1f1ef; color: #5f5e5b; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-soft); font-weight: 600; color: var(--muted); width: 150px; }
+  details { border-radius: 6px; margin: 8px 0; }
+  summary { cursor: pointer; font-weight: 600; padding: 6px 4px; list-style: none; }
+  summary::before { content: "▸"; display: inline-block; width: 18px; color: var(--muted); transition: transform .15s; }
+  details[open] > summary::before { transform: rotate(90deg); }
+  details > div { padding: 2px 0 8px 22px; }
+  ul { margin: 6px 0; padding-left: 22px; } li { margin: 3px 0; }
+  .domain { border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin: 16px 0; }
+  .domain h3 { margin-top: 0; }
+  .domain h4 { margin: 14px 0 2px; font-size: 14.5px; color: var(--muted); }
+  .domain .stack { margin: 4px 0 10px; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  .quote { border-left: 3px solid var(--text); padding: 2px 14px; margin: 12px 0; }
+  .toc { columns: 2; font-size: 14px; }
+  .toc a { text-decoration: none; color: var(--muted); }
+  .toc a:hover { color: var(--text); }
+  .flow { display: flex; flex-direction: column; gap: 0; margin: 14px 0; }
+  .step { display: grid; grid-template-columns: 44px 1fr; gap: 12px; position: relative; padding-bottom: 14px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+  .step .n { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+  .step .b { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .step .b b { display: block; margin-bottom: 2px; }
+  .step .who { float: right; font-size: 12px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; font-size: 14px; }
+  .gate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; margin: 10px 0; }
+  .gate span.g { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: #fff; }
+  .gate span.g.ok { background: var(--green-bg); border-color: #cfe3cc; }
+  .gate span.g.warn { background: var(--orange-bg); border-color: #f0dcc4; }
+  .gate span.arrow { color: var(--muted); }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .page { padding: 0 20px 64px; } .stats { grid-template-columns: repeat(2, 1fr); } .toc { columns: 1; } }
+  @media print { .cover { height: 80px; } details > div { display: block !important; } .domain { break-inside: avoid; } }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 900px; margin: 0 auto; padding: 0 40px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .flowlink { display: inline-block; margin: 4px 0 10px; padding: 7px 14px; border-radius: 6px; background: var(--blue-bg); color: var(--blue); font-size: 14px; font-weight: 600; text-decoration: none; }
+  @media print { .topnav, .flowlink { display: none; } }
+  p, li, .subtitle { word-break: keep-all; overflow-wrap: anywhere; }
+  .cover { background: #b9a2f3; }
+  .infra { margin: 14px 0 4px; } .infra figcaption { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .infra svg { width: 100%; height: auto; display: block; } .infra-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  @media (max-width: 720px) { .infra { overflow-x: auto; } .infra svg { min-width: 720px; } }
+  h1, h2, h3 { word-break: keep-all; }
+  [id] { scroll-margin-top: 64px; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./viewty.html">← 뷰티트립</a><a href="./backend-viewty.html">백엔드</a><a href="./frontend-viewty.html">프론트엔드</a><a class="on" href="./infra-viewty.html">인프라</a><a href="./viewty-trip.html">일정 만들기</a><a href="./viewty-cost.html">시술 금액 비교</a><a href="./viewty-tools.html">현장 도구</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">☁️</div>
+  <h1>기형남</h1>
+  <div class="subtitle">Infra · 뷰티트립 (개인 프로젝트)</div>
+  <span class="badge">개인 프로젝트 · 회사 업무 아님</span>
+
+  <div class="callout blue">
+    <div class="ci">💡</div>
+    <div>
+      뷰티트립은 <b>서버 한 대</b>에서 돕니다. 서울 리전 EC2 한 대에 웹, API, 정기 작업, DB, 캐시, 벡터 DB, 임베딩 모델까지 컨테이너 여덟 개를 올리고, 로드 밸런서·관리형 DB·NAT는 두지 않았습니다. 초기 서비스의 고정비를 낮추는 것이 목표였습니다.<br /><br />
+      모든 구성은 <b>Terraform</b>으로 관리하고, 배포는 GitHub Actions가 장기 키 없이 이미지 한 줄만 바꿀 수 있게 권한을 좁혔습니다. 서비스는 <b>AI 팀원들과 함께</b> 만들지만 인프라 적용은 계획을 본 뒤 사람이 직접 합니다. <a href="./index.html#harness">일하는 방식</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>1대</b><span>EC2 (Graviton, 8GB)</span></div>
+    <div class="stat"><b>8</b><span>컨테이너 (compose 기준)</span></div>
+    <div class="stat"><b>약 $65~70</b><span>월 예상 비용 (스펙 작성 시 추정)</span></div>
+    <div class="stat"><b>24</b><span>머지한 인프라 PR</span></div>
+  </div>  <p class="muted">※ 비용은 스펙 문서의 추정치이고 실제 청구액이 아닙니다. 계정·주소·네트워크 값은 일부러 적지 않았습니다.</p>
+
+  <h2 id="overview">1. 구성 한눈에</h2>
+  <figure class="infra">
+    <figcaption>운영 구성도 · Terraform과 compose 기준</figcaption>
+    <svg viewBox="0 0 960 430" role="img" aria-label="뷰티트립 운영 인프라 구성도: 브라우저에서 Route 53과 Caddy를 거쳐 web과 api 컨테이너로, 배포는 GitHub Actions에서 ECR과 SSM으로">
+      <defs><marker id="infra-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1.2 L 8 5 L 0 8.8 Z" fill="#6f6d68"/></marker></defs>
+      <style>
+        .nd { fill: #fff; stroke: #c8c6c0; stroke-width: 1.25; } .nd.blue { fill: #e7f3f8; stroke: #c5dff0; } .nd.purple { fill: #f6f3f9; stroke: #e0d4ea; } .nd.green { fill: #edf3ec; stroke: #cfe3cc; } .nd.orange { fill: #fbecdd; stroke: #f0dcc4; }
+        .tt { font: 600 14px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #37352f; }
+        .ss { font: 11.5px ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; fill: #5f5e5a; }
+        .ln { fill: none; stroke: #6f6d68; stroke-width: 1.35; marker-end: url(#infra-arrow); } .ln-d { fill: none; stroke: #8a877f; stroke-width: 1.35; stroke-dasharray: 4 3; marker-end: url(#infra-arrow); }
+      </style>
+<rect class="nd " x="20" y="20" width="170" height="52" rx="8"/><text class="tt" x="105.0" y="43.0" text-anchor="middle">이용자 브라우저</text><text class="ss" x="105.0" y="61.0" text-anchor="middle">해외 · 모바일 중심</text>
+<rect class="nd blue" x="230" y="20" width="150" height="52" rx="8"/><text class="tt" x="305.0" y="43.0" text-anchor="middle">Route 53</text><text class="ss" x="305.0" y="61.0" text-anchor="middle">웹 · API 도메인</text>
+<rect class="nd purple" x="560" y="20" width="170" height="52" rx="8"/><text class="tt" x="645.0" y="43.0" text-anchor="middle">GitHub Actions</text><text class="ss" x="645.0" y="61.0" text-anchor="middle">OIDC · 장기 키 없음</text>
+<rect class="nd purple" x="770" y="20" width="170" height="52" rx="8"/><text class="tt" x="855.0" y="43.0" text-anchor="middle">ECR · SSM</text><text class="ss" x="855.0" y="61.0" text-anchor="middle">이미지 · 배포 문서</text>
+
+      <path class="ln" d="M190 46H228"/><path class="ln-d" d="M730 46H768"/><path class="ln-d" d="M855 72V118"/>
+      <rect x="20" y="120" width="920" height="225" rx="12" fill="#f7f8fa" stroke="#c8c6c0"/>
+      <text class="ss" x="36" y="142">EC2 한 대 · Graviton 8GB · Docker Compose 컨테이너 8개 · 인바운드 80/443만, 접속은 SSM</text>
+<rect class="nd blue" x="230" y="160" width="150" height="52" rx="8"/><text class="tt" x="305.0" y="183.0" text-anchor="middle">Caddy</text><text class="ss" x="305.0" y="201.0" text-anchor="middle">자동 HTTPS</text>
+<rect class="nd green" x="440" y="160" width="150" height="52" rx="8"/><text class="tt" x="515.0" y="183.0" text-anchor="middle">web</text><text class="ss" x="515.0" y="201.0" text-anchor="middle">Next.js</text>
+<rect class="nd green" x="650" y="160" width="150" height="52" rx="8"/><text class="tt" x="725.0" y="183.0" text-anchor="middle">api</text><text class="ss" x="725.0" y="201.0" text-anchor="middle">NestJS</text>
+<rect class="nd orange" x="440" y="270" width="150" height="52" rx="8"/><text class="tt" x="515.0" y="293.0" text-anchor="middle">worker</text><text class="ss" x="515.0" y="311.0" text-anchor="middle">수집 · 색인 · 번역</text>
+<rect class="nd " x="36" y="270" width="110" height="52" rx="8"/><text class="tt" x="91.0" y="293.0" text-anchor="middle">MySQL 8.4</text><text class="ss" x="91.0" y="311.0" text-anchor="middle">버퍼 풀 1GB</text>
+<rect class="nd " x="160" y="270" width="100" height="52" rx="8"/><text class="tt" x="210.0" y="301.0" text-anchor="middle">Redis</text>
+<rect class="nd purple" x="274" y="270" width="120" height="52" rx="8"/><text class="tt" x="334.0" y="293.0" text-anchor="middle">Qdrant</text><text class="ss" x="334.0" y="311.0" text-anchor="middle">후기 벡터</text>
+<rect class="nd purple" x="650" y="270" width="150" height="52" rx="8"/><text class="tt" x="725.0" y="293.0" text-anchor="middle">embed</text><text class="ss" x="725.0" y="311.0" text-anchor="middle">bge-m3 임베딩</text>
+
+      <path class="ln" d="M305 72V118"/><path class="ln" d="M380 186H438"/><path class="ln" d="M590 186H648"/><path class="ln" d="M380 172C470 138 620 138 690 158"/>
+      <path class="ln" d="M725 212V268"/><path class="ln" d="M590 296H648"/><path class="ln" d="M440 296H396"/><path class="ln" d="M660 212C560 246 300 236 110 268"/>
+<rect class="nd " x="36" y="368" width="220" height="46" rx="8"/><text class="tt" x="146.0" y="388.0" text-anchor="middle">데이터 EBS (암호화)</text><text class="ss" x="146.0" y="406.0" text-anchor="middle">주 1회 스냅샷</text>
+<rect class="nd " x="370" y="368" width="220" height="46" rx="8"/><text class="tt" x="480.0" y="388.0" text-anchor="middle">S3</text><text class="ss" x="480.0" y="406.0" text-anchor="middle">볼거리 · 후기 사진</text>
+<rect class="nd " x="700" y="368" width="240" height="46" rx="8"/><text class="tt" x="820.0" y="388.0" text-anchor="middle">Secrets Manager</text><text class="ss" x="820.0" y="406.0" text-anchor="middle">메모리 파일로만 전달</text>
+
+      <path class="ln" d="M91 322V366"/><path class="ln" d="M515 322V366"/><path class="ln-d" d="M855 368V347"/>
+    </svg>
+  </figure>
+  <p class="infra-note">점선은 배포와 비밀값 전달 경로입니다.</p>
+  <table>
+    <tr><th>구성 요소</th><th style="width:auto">사용 방식</th></tr>
+    <tr><td>EC2 · EBS</td><td>Amazon Linux 2023 arm64. 시스템 디스크와 데이터 디스크를 나누고 둘 다 암호화합니다. DB·벡터·모델 파일은 데이터 디스크에만 둡니다.</td></tr>
+    <tr><td>Caddy</td><td>인증서를 자동으로 받고 웹과 API로 넘깁니다.</td></tr>
+    <tr><td>api · worker</td><td>같은 이미지로 띄웁니다. api는 요청만, worker는 정기 작업만 맡습니다.</td></tr>
+    <tr><td>embed</td><td>임베딩 모델 서버입니다. 메모리가 모자라면 DB보다 먼저 종료되도록 순서를 정했습니다.</td></tr>
+    <tr><td>ECR</td><td>푸시할 때 이미지를 검사하고 최근 것만 보관합니다.</td></tr>
+    <tr><td>Secrets Manager</td><td>값은 Terraform 코드에 없습니다. 서버가 부팅·배포 때 읽어 메모리 파일로만 만듭니다.</td></tr>
+    <tr><td>S3</td><td>공개해도 되는 사진 폴더만 읽기를 열고, 앱에는 그 폴더 쓰기 권한만 줍니다.</td></tr>
+  </table>
+
+  <h2 id="deploy">2. 배포 파이프라인</h2>
+  <div class="gate">
+    <span class="g ok">main 머지</span><span class="arrow">→</span>
+    <span class="g ok">테스트</span><span class="arrow">→</span>
+    <span class="g ok">arm64 이미지 빌드 → ECR</span><span class="arrow">→</span>
+    <span class="g ok">SSM 배포 문서</span><span class="arrow">→</span>
+    <span class="g ok">마이그레이션</span><span class="arrow">→</span>
+    <span class="g ok">컨테이너 교체</span><span class="arrow">→</span>
+    <span class="g ok">health 확인 / 자동 롤백</span>
+  </div>
+
+  <ul>
+      <li><b>권한.</b> GitHub OIDC로 역할을 받습니다. 역할은 main 브랜치만 믿고, 정해진 배포 문서를 이 서버에만 실행할 수 있습니다. 이미지 이름도 형식이 맞아야 받습니다.</li>
+      <li><b>마이그레이션.</b> 새 이미지로 스키마를 먼저 바꾸고, 실패하면 컨테이너를 바꾸지 않고 멈춥니다.</li>
+      <li><b>확인과 롤백.</b> 컨테이너 안에서 약 120초 동안 상태를 확인하고, 실패하면 직전 이미지로 되돌립니다. DB는 되돌리지 않으므로 마이그레이션은 옛 코드와 맞아야 합니다.</li>
+      <li><b>긴 작업 보호.</b> 새벽 정기 작업 시간에는 API를 교체하지 않고 끝날 때까지 기다립니다.</li>
+      <li><b>겹침 방지.</b> 웹과 API 배포가 동시에 같은 설정 파일을 고치지 못하게 잠급니다.</li>
+    </ul>
+
+  <h2 id="ops">3. 백업 · 디스크</h2>
+  <ul>
+      <li>데이터 디스크를 매주 스냅샷으로 남기고 두 개를 보관합니다.</li>
+      <li>배포 전에 옛 이미지를 지우고 지금 도는 이미지만 남겨, 되돌릴 대상은 지키면서 디스크가 차지 않게 합니다.</li>
+    </ul>
+
+  <h2 id="safety">4. 안전장치</h2>
+  <div class="grid2">
+    <div class="card"><h4>비밀값</h4>
+    <ul>
+      <li>인터넷에 열린 웹 컨테이너에는 웹에 필요한 키만 줍니다. DB 비밀번호와 AI 키는 들어가지 않습니다.</li>
+      <li>키를 넣는 스크립트는 값을 화면·명령 인자·기록에 남기지 않습니다.</li>
+      <li>필수 키가 비면 배포를 멈춥니다.</li>
+    </ul>
+    </div>
+    <div class="card"><h4>AI 작업 제한</h4>
+    <ul>
+      <li>적용·삭제·상태 변경 같은 Terraform 명령은 훅이 거절합니다.</li>
+      <li>다른 계정의 자격증명이면 계획 단계에서 막힙니다.</li>
+      <li>변수 파일과 상태 파일은 읽지 못합니다.</li>
+      <li>비용이 늘어나는 자원은 계획 전에 먼저 말합니다.</li>
+    </ul>
+    </div>
+  </div>
+
+  <h2 id="decisions">5. 설계 판단과 이유</h2>
+  <table>
+    <tr><th>판단</th><th style="width:auto">이유</th></tr>
+    <tr><td>서버 한 대에 모두</td><td>월 고정비를 낮추려는 선택입니다. 무중단 배포와 다중 AZ를 포기했고, 배포 중 몇 초 끊길 수 있습니다. 필요해지면 로드 밸런서와 두 대로 옮깁니다.</td></tr>
+    <tr><td>8GB 인스턴스</td><td>벡터 DB와 임베딩 모델이 같은 서버에 있어 작은 크기로는 부족했습니다.</td></tr>
+    <tr><td>임베딩 모델 직접 운영</td><td>후기를 매일 색인해도 호출 비용이 들지 않습니다. 대신 CPU를 나눠 쓰므로 작업이 겹치지 않게 잠급니다.</td></tr>
+    <tr><td>기존 VPC 재사용</td><td>계정의 VPC 한도 때문에 서브넷과 보안 그룹만 따로 만들었습니다.</td></tr>
+    <tr><td>SSH 대신 SSM</td><td>관리 포트를 열지 않습니다.</td></tr>
+    <tr><td>api와 worker 분리</td><td>API를 배포할 때마다 수집과 색인이 끊기던 문제를 구조로 풀었습니다.</td></tr>
+    <tr><td>DB 메모리 1GB</td><td>기본값으로는 후기 테이블이 메모리에 올라가지 못해 집계가 디스크를 읽었습니다(PR #9).</td></tr>
+  </table>
+
+  <h2 id="trouble">6. 겪은 문제와 해결</h2>
+  <details open>
+    <summary>① 정상 배포가 자동으로 롤백됨 (PR #14)</summary>
+    <div><p><b>문제</b> 코드에 문제가 없는데 상태 확인이 120초 내내 실패해 배포가 되돌아갔습니다.</p><p><b>원인</b> 같은 시각에 수집 작업이 같은 서비스 이름으로 일회용 컨테이너를 띄워 두었고, 상태 확인이 그쪽을 골랐습니다. 진짜 새 컨테이너는 정상이었습니다.</p><p><b>해결</b> 컨테이너 라벨로 실제 서비스만 찾아 확인하게 바꿨습니다.</p></div>
+  </details>
+  <details>
+    <summary>② 하루 여러 번 배포하자 디스크가 참 (PR #7)</summary>
+    <div><p><b>문제</b> 웹 배포가 디스크 부족으로 실패했습니다.</p><p><b>원인</b> 이미지 정리가 "7일 지난 것"만 지워, 하루에 여러 번 배포하는 경우를 막지 못했습니다.</p><p><b>해결</b> 새 이미지를 받기 전에 그 서비스의 옛 이미지를 지웁니다. 지금 도는 이미지는 롤백용으로 남깁니다.</p></div>
+  </details>
+  <details>
+    <summary>③ 배포가 되다 말다 함 (PR #19)</summary>
+    <div><p><b>문제</b> 첫 시도는 실패하고 다시 하면 되는 배포가 이어졌습니다.</p><p><b>원인</b> 파이프 뒤쪽 <code>grep -q</code>가 먼저 끝나면서 앞 명령이 실패로 처리된 것으로 추정합니다. 직접 재현하지는 못했고 PR에도 그렇게 적었습니다.</p><p><b>해결</b> 목록을 변수에 먼저 받은 뒤 검사해 파이프를 없앴습니다.</p></div>
+  </details>
+  <details>
+    <summary>④ 알림 구독이 삭제될 뻔함 (PR #21)</summary>
+    <div><p><b>문제</b> 변경 계획에 운영 알림 구독 삭제가 나타났습니다.</p><p><b>원인</b> 메일 주소 변수를 주지 않으면 자원 개수가 0이 되는 구조였습니다.</p><p><b>해결</b> 삭제 방지를 걸어, 변수를 빼먹으면 지워지는 대신 계획이 멈추게 했습니다.</p></div>
+  </details>
+
+  <h2 id="principle">7. 일하는 방식</h2>
+  <div class="quote">“작게 시작하되, 무엇을 포기했는지는 적어 둔다.”</div>
+  <ul>
+      <li><b>적용은 사람이</b>: AI는 코드와 계획까지, 실제 적용은 계획을 읽은 뒤 직접 합니다.</li>
+      <li><b>실패는 멈추는 쪽으로</b>: 값이 비거나 확인이 안 되면 진행하지 않습니다.</li>
+      <li><b>추정은 추정이라고</b>: 재현하지 못한 원인은 그렇게 기록하고 확인 방법을 남깁니다.</li>
+    </ul>
+  <p class="muted" style="margin-top:40px">※ 기준은 beauty-trip-infra <code>origin/main</code>(2026-12-19)과 두 앱 레포의 배포 워크플로입니다. 읽기만 했고 plan·apply는 실행하지 않았습니다.</p>
+  <p class="muted">© gamars80 · gamars-portfolio</p>
+</div>
+</body>
+</html>

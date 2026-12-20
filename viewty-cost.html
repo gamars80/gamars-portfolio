@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · 뷰티트립 · 시술 금액 비교</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green: #448361; --green-bg: #edf3ec;
+    --orange: #d9730d; --orange-bg: #fbecdd; --red: #c4342b; --red-bg: #fbe9e7;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0; color: var(--text); background: #fff; overflow-x: clip;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .cover { height: 140px; background: #9db8ee; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 40px 96px; }
+  .icon { font-size: 64px; margin-top: -40px; line-height: 1; }
+  h1 { font-size: 36px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 56px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 17px; margin: 24px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); margin-right: 6px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 14px 18px; margin: 14px 0; font-size: 14.5px; }
+  .callout.blue { background: var(--blue-bg); }
+  .callout.orange { background: var(--orange-bg); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .steps a { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--text); text-decoration: none; }
+  .steps a:hover { background: var(--bg-soft); }
+  .rule { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 6px; }
+  .rule li { padding-left: 18px; position: relative; font-size: 14.5px; }
+  .rule li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 24px; align-items: start; margin: 18px 0; }
+  .row.one { grid-template-columns: minmax(0, 250px); }
+  .row.two { grid-template-columns: repeat(2, minmax(0, 250px)); }
+  figure { margin: 0; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  figcaption b { color: var(--text); font-weight: 600; }
+  .phone { border-radius: 30px; padding: 8px; background: #1d1d1f; box-shadow: 0 10px 30px rgba(15,15,15,.12); }
+  .phone img { display: block; width: 100%; border-radius: 23px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+  .tag.free { background: var(--green-bg); color: var(--green); }
+  .tag.paid { background: var(--orange-bg); color: var(--orange); }
+  .tag.guard { background: var(--red-bg); color: var(--red); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: var(--bg-soft); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -0.4px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; margin: 4px 0; font-size: 14px; }
+  details { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 4px 16px; }
+  summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details ul { padding-left: 20px; font-size: 14.5px; }
+  .foot { margin-top: 56px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  img { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; background: rgba(15,15,15,.82); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; cursor: zoom-out; }
+  @media (max-width: 820px) {
+    .page { padding: 0 18px 64px; }
+    .row, .row.two, .row.one { grid-template-columns: minmax(0, 1fr); }
+    .row .phone { max-width: 300px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+    table, th, td { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 64px; }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
+  .wide { margin: 18px 0; }
+  .wide img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+  .steps a { white-space: nowrap; }
+  .cover { background: #f0a9c4; }
+  h1, h2, h3 { word-break: keep-all; }
+  [id] { scroll-margin-top: 64px; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./viewty.html">← 뷰티트립</a><a href="./backend-viewty.html">백엔드</a><a href="./frontend-viewty.html">프론트엔드</a><a href="./infra-viewty.html">인프라</a><a href="./viewty-trip.html">일정 만들기</a><a class="on" href="./viewty-cost.html">시술 금액 비교</a><a href="./viewty-tools.html">현장 도구</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">💜</div>
+  <h1>시술 금액 비교 — 후기에 적힌 금액으로 내 견적 확인하기</h1>
+  <div class="subtitle"><span class="badge">개인 프로젝트 · 회사 업무 아님</span>병원 가격표나 광고 가격이 아니라 이용자가 후기에 적은 금액을 시술·동네별로 모아 보여 줍니다. 전체 금액에서 시작해 내 견적을 대조하고 병원 정보까지 보는 흐름입니다. <a href="./index.html#harness">일하는 방식 보기 →</a></div>
+
+  <ul class="steps">
+    <li><a href="#s1">1. 시술별 금액</a></li>
+    <li><a href="#s2">2. 동네 안에서 비교</a></li>
+    <li><a href="#s3">3. 내 견적 대조</a></li>
+    <li><a href="#s4">4. 병원 상세</a></li>
+    <li><a href="#s5">5. 견적 확인 가이드</a></li>
+    <li><a href="#how">어떻게 만들었나</a></li>
+  </ul>
+
+  <h2 id="s1">1. 시술별 금액</h2>
+  <p>막대는 후기 금액의 가운데 절반(25~75%), 검은 선은 중간값입니다. 최저가를 내세우지 않고 범위와 후기 건수를 같이 보여 줍니다. 분류마다 금액대가 달라 눈금은 같은 분류 안에서만 맞춥니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-viewty/c01.jpg" alt="강남 시술별 후기 금액 상단과 눈성형 막대" loading="lazy" /></div>
+      <figcaption><b>강남 시술별 후기 금액</b> 동네를 바꾸면 금액도 바뀜</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-viewty/c02.jpg" alt="코성형과 안면윤곽의 중간값과 25~75% 막대" loading="lazy" /></div>
+      <figcaption><b>분류별 막대</b> 중간값 · 가운데 절반 · 후기 건수</figcaption>
+    </figure>
+  </div>
+  <figure class="wide"><img src="flow-viewty/d04.jpg" alt="데스크톱 시술 금액 보드" loading="lazy" />
+    <figcaption><b>데스크톱</b> 같은 보드를 넓은 화면에서</figcaption></figure>
+
+  <h2 id="s2">2. 동네 안에서 시술끼리 비교</h2>
+  <p>동네와 분류를 고르면 근처 병원 수, 시술별 중간값, 병원별 비교가 이어집니다. 여러 시술을 함께 받은 글은 어느 시술의 금액인지 알 수 없어 빼고, 시술 하나만 적힌 후기로 계산합니다. 빠진 건수도 화면에 적습니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-viewty/c03.jpg" alt="강남 피부 시술 시술별 후기 금액: 병원 303곳, 포텐자 중간값 15만원" loading="lazy" /></div>
+      <figcaption><b>강남 피부 시술</b> 금액 후기 1,676건 중 시술 하나만 적힌 1,593건으로 계산</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s3">3. 내 견적 대조</h2>
+  <p>병원에서 받은 견적을 넣으면 후기 금액 중 어디쯤인지 보여 줍니다. 판정은 "비슷해요"처럼 위치만 말하고, 싸다·비싸다거나 좋은 병원이라고 단정하지 않습니다. 입력한 값은 어디에도 전송하지 않는다고 화면에 적었습니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-viewty/c04.jpg" alt="포텐자 20만원 입력: 가운데 절반 11만원에서 25만원 안에 있어요" loading="lazy" /></div>
+      <figcaption><b>내 견적 20만원</b> 가운데 절반(11~25만원) 안, "비슷해요"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s4">4. 병원 상세</h2>
+  <p>후기 수, 시술, 위치, 오늘 진료 여부를 첫 화면에 크게 놓고, 처음 오는 해외 이용자를 위해 역·출구·도보 시간을 노선도처럼 그립니다. 금액 후기가 없으면 "아직 모이지 않았습니다"라고 그대로 적습니다. 후기 원문은 가입한 이용자에게만 보입니다.</p>
+  <div class="row">
+    <figure>
+      <div class="phone"><img src="flow-viewty/c05.jpg" alt="병원 상세 첫 화면: 후기 5건, 시술 4개, 교대역 6번 출구, 오늘은 휴진" loading="lazy" /></div>
+      <figcaption><b>첫 화면</b> 자료가 없으면 없다고 표시</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-viewty/c06.jpg" alt="오시는 길: 교대역에서 6번 출구, 병원까지 노선도와 지도" loading="lazy" /></div>
+      <figcaption><b>오시는 길</b> 역 → 출구 → 병원</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-viewty/c07.jpg" alt="요일별 진료시간 표와 주간 막대" loading="lazy" /></div>
+      <figcaption><b>진료시간</b> 한국 시간 기준, 점심시간과 휴진일</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s5">5. 견적 확인 가이드</h2>
+  <p>예약금을 내기 전에 확인할 것을 글로 정리했습니다. 집도의가 전문의인지, 상담한 의사가 직접 수술하는지, 견적에 무엇이 들어 있는지, 외국인 환자 유치기관으로 등록됐는지를 묻게 합니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-viewty/c08.jpg" alt="외국인이 한국 병원 견적을 확인하는 법" loading="lazy" /></div>
+      <figcaption><b>견적 확인하는 법</b> 기준일을 적고 일반 정보임을 밝힘</figcaption>
+    </figure>
+  </div>
+
+  <div class="callout orange">
+    <div>🔒</div>
+    <div>후기 원문과 전후 사진은 다른 이용자의 기록이라 이 페이지에 싣지 않았습니다.</div>
+  </div>
+
+  <h2 id="how">어떻게 만들었나</h2>
+  <details open>
+    <summary>금액을 세는 규칙</summary>
+    <ul>
+      <li>시술명이 정확히 하나인 후기만 씁니다. 표본이 3건 미만이면 금액을 숨깁니다(<code>MIN_PRICE_SAMPLES</code>).</li>
+      <li>후기 금액은 1만~5,000만 원만 유효하게 보고, 중앙값·25%·75%를 계산합니다(<code>costRange</code>).</li>
+      <li>동네 페이지에서는 최고액이 최저액의 100배를 넘으면 이벤트가나 예약금이 섞인 것으로 보고 뺍니다(api PR #239).</li>
+    </ul>
+  </details>
+  <details open>
+    <summary>같은 병원인지 확인</summary>
+    <ul>
+      <li>전화번호가 하나로 맞으면 연결하고, 아니면 정규화한 이름과 주소로 좁힙니다. 후보가 둘 이상 남으면 <code>ambiguous</code>로 두고 붙이지 않습니다.</li>
+      <li>외부 지도 장소는 더 엄격해서 이름과 주소처럼 근거 두 가지가 맞아야 연결합니다. 이 규칙이 생긴 사고는 <a href="./backend-viewty.html#trouble">백엔드 문제 해결 사례</a>에 있습니다.</li>
+    </ul>
+  </details>
+  <details open>
+    <summary>후기와 사진 보호</summary>
+    <ul>
+      <li>전후 사진은 화면에서 가리는 것이 아니라, 비회원에게는 서버가 사진 주소 자체를 보내지 않습니다.</li>
+      <li>비교할 병원이 세 곳 미만인 지역 페이지는 빈 페이지를 보여 주지 않고 404로 처리합니다.</li>
+    </ul>
+  </details>
+
+  <div class="foot">화면을 누르면 크게 볼 수 있습니다. · vtrip.co.kr 실제 화면 캡처(2026-12-20) · 개인 프로젝트</div>
+</div>
+<div class="lb" id="lb"><img alt="" /></div>
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  document.querySelectorAll('.page img').forEach(img => {
+    img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+}
+</script>
+</body>
+</html>
