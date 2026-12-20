@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · 타쿠마 리얼 모드 · AI 연재 스토리챗 계약 결혼</title>
+<style>
+  /* VOICE: 이력서와 같은 노션 문서 톤, 차분하고 사실 위주
+     IDEA: 연재 스토리 한 편의 플레이 흐름을 실제 서비스 화면으로 따라가고, 뒤에 구현 근거를 붙인다
+     PICTURE: real.takuma.co.kr 실제 화면 캡처 (폰 프레임)
+     COLOUR and TYPE: 사주 플로우 페이지와 같은 변수, 커버만 푸른 계열
+     LAYOUT: 단계별 섹션, 각 단계는 설명 + 화면 */
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg-soft: #f7f8fa;
+    --blue: #2383e2; --blue-bg: #e7f3f8; --green: #448361; --green-bg: #edf3ec;
+    --orange: #d9730d; --orange-bg: #fbecdd; --red: #c4342b; --red-bg: #fbe9e7;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body {
+    margin: 0; color: var(--text); background: #fff; overflow-x: clip;
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.65; font-size: 15px;
+  }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .topnav div { max-width: 1040px; margin: 0 auto; padding: 0 24px; display: flex; gap: 4px; overflow-x: auto; }
+  .topnav a { flex: none; padding: 12px 14px; font-size: 14px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; }
+  .topnav a.on { color: var(--text); font-weight: 600; border-bottom-color: var(--text); }
+  .cover { height: 140px; background: #9db8ee; }
+  .page { max-width: 1040px; margin: 0 auto; padding: 0 40px 96px; }
+  .icon { font-size: 64px; margin-top: -40px; line-height: 1; }
+  h1 { font-size: 36px; margin: 12px 0 4px; font-weight: 700; letter-spacing: -0.5px; text-wrap: balance; }
+  h2 { font-size: 22px; margin: 56px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); font-weight: 650; }
+  h3 { font-size: 17px; margin: 24px 0 6px; font-weight: 650; }
+  p { margin: 6px 0; }
+  a { color: inherit; text-decoration-color: #c9c8c4; }
+  .subtitle { font-size: 17px; color: var(--muted); margin-bottom: 16px; }
+  .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); margin-right: 6px; }
+  .callout { display: flex; gap: 12px; background: var(--bg-soft); border-radius: 6px; padding: 14px 18px; margin: 14px 0; font-size: 14.5px; }
+  .callout.blue { background: var(--blue-bg); }
+  .callout.orange { background: var(--orange-bg); }
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 4px; padding: 0; list-style: none; }
+  .steps a { display: block; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13.5px; color: var(--text); text-decoration: none; }
+  .steps a:hover { background: var(--bg-soft); }
+  .rule { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 6px; }
+  .rule li { padding-left: 18px; position: relative; font-size: 14.5px; }
+  .rule li::before { content: ""; position: absolute; left: 4px; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: var(--bg-soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+  .row { display: grid; grid-template-columns: repeat(3, minmax(0, 250px)); gap: 24px; align-items: start; margin: 18px 0; }
+  .row.one { grid-template-columns: minmax(0, 250px); }
+  .row.two { grid-template-columns: repeat(2, minmax(0, 250px)); }
+  figure { margin: 0; }
+  figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+  figcaption b { color: var(--text); font-weight: 600; }
+  .phone { border-radius: 30px; padding: 8px; background: #1d1d1f; box-shadow: 0 10px 30px rgba(15,15,15,.12); }
+  .phone img { display: block; width: 100%; border-radius: 23px; }
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; margin-right: 6px; }
+  .tag.free { background: var(--green-bg); color: var(--green); }
+  .tag.paid { background: var(--orange-bg); color: var(--orange); }
+  .tag.guard { background: var(--red-bg); color: var(--red); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: var(--bg-soft); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .stat b { display: block; font-size: 22px; letter-spacing: -0.4px; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .card h4 { margin: 0 0 6px; font-size: 15px; }
+  .card ul { padding-left: 18px; margin: 4px 0; font-size: 14px; }
+  details { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0; padding: 4px 16px; }
+  summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details ul { padding-left: 20px; font-size: 14.5px; }
+  .foot { margin-top: 56px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  img { cursor: zoom-in; }
+  .lb { position: fixed; inset: 0; background: rgba(15,15,15,.82); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 50; cursor: zoom-out; }
+  .lb.on { display: flex; }
+  .lb img { max-width: 100%; max-height: 100%; border-radius: 8px; cursor: zoom-out; }
+  @media (max-width: 820px) {
+    .page { padding: 0 18px 64px; }
+    .row, .row.two, .row.one { grid-template-columns: minmax(0, 1fr); }
+    .row .phone { max-width: 300px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .grid2 { grid-template-columns: 1fr; }
+    h1 { font-size: 30px; }
+    table, th, td { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 64px; }
+  p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<nav class="topnav"><div><a href="./takuma.html">← 타쿠마 리얼 모드</a><a class="on" href="./takuma-story.html">연재 스토리챗 (계약 결혼)</a></div></nav>
+<div class="cover"></div>
+<div class="page">
+  <div class="icon">📖</div>
+  <h1>AI 연재 스토리챗 — 계약 결혼</h1>
+  <div class="subtitle"><span class="badge">개인 프로젝트 · 회사 업무 아님</span>운영자가 쓴 이야기를 챕터 단위로 플레이하고, 내 결말을 후보로 올려 투표로 다음 장을 정하는 AI 연재 스토리챗입니다. AI 팀원들과 함께 만든 서비스이고, 한 편의 플레이 흐름을 실제 화면으로 따라간 뒤 구현 근거를 적었습니다. <a href="./index.html#harness">일하는 방식 보기 →</a></div>
+
+  <ul class="steps">
+    <li><a href="#overview">개요</a></li>
+    <li><a href="#s1">1. 목록</a></li>
+    <li><a href="#s2">2. 상세·등장인물·챕터</a></li>
+    <li><a href="#s3">3. 플레이 시작</a></li>
+    <li><a href="#s4">4. 대사와 내레이션</a></li>
+    <li><a href="#s5">5. 선택과 서명 장면</a></li>
+    <li><a href="#s6">6. 컨트롤과 턴 표시</a></li>
+    <li><a href="#s7">7. 결말 후보와 투표</a></li>
+    <li><a href="#how">어떻게 만들었나</a></li>
+  </ul>
+
+  <h2 id="overview">개요</h2>
+  <p>운영자가 어드민에서 스토리와 챕터를 만들면, 이용자는 주인공이 되어 챕터를 플레이합니다. 엔딩에 닿은 플레이는 후보로 올릴 수 있고, 챕터가 마감되면 투표로 뽑힌 후보가 다음 장의 바탕이 됩니다. 한 번 읽고 끝나는 이야기가 아니라 이용자의 결말이 다음 장으로 이어지는 연재 형식입니다.</p>
+  <p>지금 운영 중인 스토리는 세 편입니다. 이 페이지는 그중 "계약 결혼"을 따라갑니다. 빚더미 백작가 영애가 북부의 냉혈 대공 카시안과 1년 계약 결혼을 하는 설정이고, 등장인물은 일곱 명입니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h4>운영 중인 스토리 3편</h4>
+      <ul>
+        <li>계약 결혼</li>
+        <li>심야 0시 편의점</li>
+        <li>잿빛 마탑의 낙제생</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>"계약 결혼" 설정</h4>
+      <ul>
+        <li>빚더미 백작가 영애가 북부 냉혈 대공 카시안과 1년 계약 결혼</li>
+        <li>등장인물 7명 (주요 인물 카시안·레온·엘런, 조연 베티·이사벨 등)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout blue">
+    <div>ℹ️</div>
+    <div>
+      아래 화면은 작성자 본인 계정의 실제 플레이 기록(32턴째)입니다. 서비스(<code>real.takuma.co.kr</code>)에서 찍은 캡처이고, AI가 그때그때 만든 답이라 같은 선택을 해도 다르게 나올 수 있습니다.
+    </div>
+  </div>
+
+  <h2 id="s1">1. 연재 스토리 목록</h2>
+  <p>AI 탭에 연재 스토리 목록이 나옵니다. 카드마다 상태(연재 중), 챕터 수, 마감까지 남은 날(D-6), 참여 인원, 주인공 성별이 보입니다. 이미 플레이 중이면 맨 위에 "이어서 하기"가 붙습니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s01.jpg" alt="AI 탭 연재 스토리 목록: 계약 결혼 카드 연재 중, 1장, D-6, 참여 4명, 여성 주인공, 위에 이어서 하기" loading="lazy" /></div>
+      <figcaption><b>목록 상단</b> "계약 결혼" 카드: 연재 중 · 1장 · D-6 · 참여 4명 · 여성 주인공</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/s02.jpg" alt="목록 아래쪽: 심야 0시 편의점, 잿빛 마탑의 낙제생 카드" loading="lazy" /></div>
+      <figcaption><b>목록 아래쪽</b> 다른 두 편, "심야 0시 편의점"과 "잿빛 마탑의 낙제생"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s2">2. 상세 — 소개, 등장인물, 챕터</h2>
+  <p>스토리 상세에는 소개와 등장인물이 나옵니다. 카시안·레온·엘런이 주요 인물, 베티·이사벨이 조연으로 묶여 있습니다. 챕터 흐름은 "플레이 → 내 결말이 후보로 → 투표로 다음 장"이라고 적혀 있고, "후보가 5개 미만이면 운영자가 골라요"라는 안내도 있습니다. 1장 "얼음 성의 계약서"는 진행 중(D-6)이며, 후보는 챕터 마감 뒤 7일 동안 좋아요를 받습니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s03.jpg" alt="스토리 상세: 소개, 등장인물 카시안 레온 엘런, 베티 이사벨, 챕터 안내, 1장 얼음 성의 계약서 진행 중 D-6, 1장 들어가기 버튼" loading="lazy" /></div>
+      <figcaption><b>스토리 상세</b> 등장인물, 챕터 안내, "1장 후보 1개 보기 – 좋아요는 챕터 마감 뒤 7일 동안", "1장 들어가기"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s3">3. 플레이 시작</h2>
+  <p>"1장 들어가기"를 누르면 플레이 화면입니다. 위쪽에 "1장 · 얼음 성의 계약서", "계약 결혼 · D-6"이 보이고, 첫머리에 장면 이미지(카시안 얼굴 컷)가 나옵니다. 이용자가 "내 방이 어디인지 직접 안내해."라고 말하면 그레이와 베티가 말풍선으로 답하고 내레이션이 이어집니다. 상단 하트 숫자는 호감도(19)이고 아래에는 진행 막대가 있습니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s04.jpg" alt="플레이 첫머리: 카시안 얼굴 장면 이미지, 유저 말, 그레이와 베티 말풍선, 내레이션, 상단 1장 얼음 성의 계약서, 하트 19" loading="lazy" /></div>
+      <figcaption><b>플레이 첫머리</b> 장면 이미지, 유저 말 "내 방이 어디인지 직접 안내해.", 그레이·베티 말풍선, 호감도 하트 19</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s4">4. 대사와 내레이션이 말풍선으로</h2>
+  <p>한 번의 응답에 내레이션과 여러 인물의 대사가 섞여 오고, 화면이 이를 말풍선으로 나눠 그립니다. "내 사생활에 간섭하지 마" 장면에서는 카시안과 베티가 번갈아 말하고, 같은 화자가 이어 말하면 한 말풍선으로 묶입니다. 내레이션은 말풍선 없이 회색 글로 나옵니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s05.jpg" alt="내 사생활에 간섭하지 마 장면: 카시안과 베티가 번갈아 말풍선, 같은 화자 연속 말풍선은 묶임, 내레이션은 회색 글" loading="lazy" /></div>
+      <figcaption><b>"내 사생활에 간섭하지 마"</b> 카시안·베티 번갈아 말풍선, 내레이션은 회색 글</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s5">5. 내 말이 장면을 바꾼다 — 선택과 서명</h2>
+  <p>이용자가 한 말에 따라 다음 장면이 이어집니다. "성 안을 내 마음대로 돌아다니게 해줘"와 "계약서에 당당히 서명한다"가 이 플레이에서 내가 한 말이고, 서명 장면은 내레이션 → 카시안 → 베티 순서로 이어집니다.</p>
+  <div class="row two">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s06.jpg" alt="성 안을 내 마음대로 돌아다니게 해줘 장면" loading="lazy" /></div>
+      <figcaption><b>"성 안을 내 마음대로 돌아다니게 해줘"</b> 이용자 말에 이어진 장면</figcaption>
+    </figure>
+    <figure>
+      <div class="phone"><img src="flow-takuma/s07.jpg" alt="계약서에 당당히 서명한다 장면: 내레이션, 카시안, 베티 순서" loading="lazy" /></div>
+      <figcaption><b>"계약서에 당당히 서명한다"</b> 내레이션 → 카시안 → 베티</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s6">6. 컨트롤과 턴 표시 <span class="tag paid">한 턴 ₩20</span></h2>
+  <p>맨 아래에는 카시안의 표정 이미지가 커진 말풍선, 다시 생성 아이콘, "이어서" 버튼, "처음부터 다시 (1회)", 추천 입력 칩 세 개, 입력창이 있습니다. 가장 아래 줄에 "BASIC · 한 턴 ₩20 · 32/60턴 · 결말까지 1턴"이 표시됩니다. 지금 몇 턴째인지, 결말이 얼마나 남았는지, 한 턴 요금이 얼마인지 플레이 중에 계속 보입니다.</p>
+  <div class="row one">
+    <figure>
+      <div class="phone"><img src="flow-takuma/s08.jpg" alt="플레이 맨 아래: 표정 이미지 말풍선, 다시 생성, 이어서, 처음부터 다시, 추천 입력 칩 3개, 입력창, BASIC 한 턴 20원 32/60턴 결말까지 1턴" loading="lazy" /></div>
+      <figcaption><b>컨트롤</b> 다시 생성 · 이어서 · 처음부터 다시(1회), 추천 입력 칩, 하단 "BASIC · 한 턴 ₩20 · 32/60턴 · 결말까지 1턴"</figcaption>
+    </figure>
+  </div>
+
+  <h2 id="s7">7. 결말을 후보로 올리고 투표로 다음 장을 정한다</h2>
+  <p>엔딩까지 간 플레이는 후보로 올릴 수 있습니다. 이용 허락과 이야기 공개 동의를 둘 다 받고, 제목(20자)과 한마디(100자)만 직접 씁니다. 챕터가 마감되면 7일 동안 다른 이용자의 후보에 좋아요를 누르고, 뽑힌 후보가 다음 장의 바탕이 됩니다. 후보가 5개 미만이면 운영자가 고릅니다.</p>
+  <div class="callout orange">
+    <div>🔒</div>
+    <div>투표 화면에는 다른 이용자의 닉네임과 글이 있어 이 페이지에는 싣지 않았습니다.</div>
+  </div>
+
+  <h2 id="how">어떻게 만들었나</h2>
+  <p>화면은 서버가 준 규칙과 데이터를 그리고, 판정은 서버가 합니다. 모든 항목은 코드와 스펙 문서에서 확인한 값입니다.</p>
+
+  <div class="stats">
+    <div class="stat"><b>35개</b><span>엔드포인트 (이용자 17 + 어드민 18)</span></div>
+    <div class="stat"><b>102 / 113</b><span>스펙 AC 완료 / 전체</span></div>
+    <div class="stat"><b>8개</b><span>스토리 엔티티</span></div>
+    <div class="stat"><b>약 25개</b><span>스토리 관련 마이그레이션</span></div>
+  </div>
+
+  <details open>
+    <summary>데이터 모델과 챕터 상태</summary>
+    <ul>
+      <li>엔티티 8개: <code>ai_story</code>, <code>ai_story_cast</code>, <code>ai_story_chapter</code>, <code>ai_story_run</code>, <code>ai_story_message</code>, <code>ai_story_entry</code>, <code>ai_story_entry_like</code>, <code>ai_story_entry_report</code>.</li>
+      <li>챕터는 고정 축, 열린 슬롯, 출연진, 마감일로 이뤄집니다. 상태는 예정 → 진행 → 마감 → 종료로만 넘어갑니다(AC-STORY-4).</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>응답 계약과 말풍선 변환</summary>
+    <ul>
+      <li>서버는 <code>STORY_REPLY_SCHEMA</code> JSON 스키마로 내레이션과 여러 인물의 대사(화자 라벨)를 한 번에 받습니다.</li>
+      <li>웹의 <code>messageBubbles()</code>가 NARRATION/CAST 구간을 말풍선으로 바꿉니다. 같은 화자가 이어 말하면 한 말풍선으로 묶고, 표정 이미지가 바뀌면 새 말풍선으로 나눕니다(AC-ART-6).</li>
+    </ul>
+  </details>
+
+  <details open>
+    <summary>턴 규칙 (<code>ai-story.rules.ts</code>)</summary>
+    <ul>
+      <li><code>STORY_TURN_CAP=60</code>, <code>STORY_MIN_ENDING_TURN=30</code>, <code>STORY_WRAP_UP_TURN=50</code>, <code>STORY_AFFINITY_STEP_MAX=10</code>.</li>
+      <li>고정 축을 다 채운 뒤의 결말 턴은 "그 턴 + 3"과 30 중 늦은 쪽입니다(AC-STORY-36·38).</li>
+      <li>30턴 전에는 결말을 막습니다. 이유는 스펙에 "유료 플레이가 몇 턴 만에 끝나지 않게"라고 적혀 있습니다.</li>
+      <li>화면 아래의 "32/60턴 · 결말까지 1턴"이 이 규칙을 보여 주는 표시입니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>프론트: 화면 상태와 호감도 표시</summary>
+    <ul>
+      <li><code>playState()</code>가 <code>NEED_NAME / PLAYING / ENDED / CLOSED / EMPTY_CLOSED</code> 다섯 상태로 입력창, 다시 생성, 이어서 버튼의 노출을 정합니다.</li>
+      <li><code>affinityChips</code>/<code>affinityPops</code>는 호감도를 0~100으로 묶고 한 턴 전후 변화를 보여 줍니다.</li>
+      <li>이 로직이 든 <code>ai-story-view.ts</code>는 순수 함수로 분리했고 테스트 55케이스가 있습니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>후보 올리기 (<code>AiStoryVoteService.submit()</code>)</summary>
+    <ul>
+      <li>엔딩 플레이만 올릴 수 있고, 이용 허락과 이야기 공개 동의가 둘 다 있어야 합니다.</li>
+      <li>제목 20자, 한마디 100자, 수위 검사를 통과해야 저장됩니다.</li>
+      <li>한 사람이 한 챕터에 후보 하나만 올립니다. 동시에 처음 제출이 겹치면 중복 키 예외로 한 번만 처리합니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>투표와 숨김 처리</summary>
+    <ul>
+      <li>챕터 마감 뒤 7일(<code>VOTE_DAYS=7</code>) 동안만 좋아요를 받고, 후보당 하나, 본인 후보에는 못 누릅니다.</li>
+      <li>서로 다른 신고 3건이면 자동 숨김(<code>AUTO_HIDE_REPORTS=3</code>)입니다. 댓글은 두지 않고 신고만 받습니다.</li>
+      <li>마감 전에는 그 챕터를 끝낸 사람만 다른 이야기를 읽을 수 있습니다(<code>entryLocked</code>).</li>
+      <li>후보가 5개 미만이면 자동 당선하지 않고 운영자가 고릅니다(<code>OPERATOR_PICK_MIN_ENTRIES=5</code>). 표본이 작은 투표의 신뢰 문제 때문이고 커밋 <code>f8dd7cb</code>에 반영했습니다.</li>
+      <li>당선 후보가 나중에 숨겨지면 <code>clearHiddenWinner</code>가 당선과 슬롯 값을 되돌립니다(AC-VOTE-34~38).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>스케줄러</summary>
+    <ul>
+      <li><code>AiStoryScheduler</code>가 10분마다(<code>TICK_MS</code>) <code>sweepChapters()</code>(마감일 지난 챕터 처리)와 <code>tallyVotes()</code>(투표 끝난 챕터 당선 확정)를 돕니다.</li>
+      <li>별도 큐 없이 프로세스 안 <code>setInterval</code>을 쓰고, 조건부 UPDATE로 여러 대에서 중복 실행되어도 한 번만 처리되게 했습니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>수위 처리</summary>
+    <ul>
+      <li>스토리 이름과 후보 글은 모든 분류에서 400으로 막습니다(AC-MOD-4).</li>
+      <li>이용자 말이 규칙에 걸리면 화면에 "수위 규칙에 걸려 전하지 않은 말 · 차감 없음"으로 가리고 요금을 차감하지 않습니다. 가려진 응답은 다시 생성할 수 없습니다(AC-STPOL-1·2·6).</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>설계 판단</summary>
+    <ul>
+      <li>후보에서 이용자가 쓰는 글은 제목과 한마디뿐이고, 슬롯 값과 요약은 모델의 엔딩 응답에서 나옵니다. 자유 글을 줄여 수위 검사 부담을 낮추려는 결정입니다.</li>
+      <li>댓글 없이 신고만 두었습니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>운영자 화면 (어드민)</summary>
+    <ul>
+      <li>슈퍼 어드민이 AI 스토리, 등장인물, 챕터를 만들고 챕터를 예정 → 진행 → 마감 → 종료로 넘깁니다.</li>
+      <li>마감된 챕터의 후보를 숨기거나 당선으로 지정합니다. 후보가 없거나 기준 미만이면 종료 전에 운영자가 슬롯 값을 직접 넣거나 후보를 고르게 막습니다.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>숫자 근거</summary>
+    <table>
+      <tr><th>구분</th><th>내용</th></tr>
+      <tr><td>엔드포인트</td><td>35개 (이용자 17 + 어드민 18)</td></tr>
+      <tr><td>스펙 AC</td><td>113개 중 102개 완료 (<code>AI_STORY_CHAPTER_SPEC</code> 41 · <code>AI_STORY_VOTE_SPEC</code> 38 · <code>AI_STORY_ART_SPEC</code> 28 · <code>AI_STORY_PLAY_POLISH_SPEC</code> 6)</td></tr>
+      <tr><td>테스트</td><td><code>ai-story.flow</code> 124 · <code>ai-story.rules</code> 41 · <code>ai-story-vote.rules</code> 12 · <code>ai-story-ac</code> 7</td></tr>
+      <tr><td>마이그레이션</td><td>스토리 관련 약 25개</td></tr>
+    </table>
+  </details>
+
+
+  <div class="foot">화면을 누르면 크게 볼 수 있습니다. · 실제 화면 캡처, 작성자 본인 계정의 플레이 기록 · 개인 프로젝트</div>
+</div>
+<div class="lb" id="lb"><img alt="" /></div>
+<script>
+{
+  const lb = document.getElementById('lb');
+  const big = lb.querySelector('img');
+  document.querySelectorAll('.page img').forEach(img => {
+    img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt; lb.classList.add('on'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); });
+}
+</script>
+</body>
+</html>
