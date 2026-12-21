@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>기형남 · AI 팀원과 일하는 방식</title>
+<style>
+  :root {
+    --text: #37352f; --muted: #5f5e5a; --line: #e9e9e7; --bg: #fcfcfb;
+    --blue: #2383e2; --purple: #7a4fd6; --green: #1f9e89;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--text); background: var(--bg);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 32px; letter-spacing: -0.4px; margin: 0 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 16px; }
+  .cards { display: grid; gap: 14px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit; background: #fff;
+    border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+    transition: border-color .15s, transform .15s;
+  }
+  a.card:hover { border-color: #cfcfcb; transform: translateY(-1px); }
+  .bar { height: 8px; }
+  .bar.backend { background: #5b9df5; } .bar.backend + .body { background: #e7f0fb; }
+  .bar.viewty { background: #a48bf2; } .bar.viewty + .body { background: #efe9fa; }
+  .bar.saju { background: #f08a7e; } .bar.saju + .body { background: #fcebe8; }
+  .body { padding: 18px 20px 20px; }
+  .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .title { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin: 0 0 6px; }
+  .desc { margin: 0; color: var(--muted); font-size: 14px; }
+  footer { margin-top: 36px; font-size: 12.5px; color: var(--muted); }
+
+  /* ── AI 워크플로우 섹션 ── */
+  .harness { margin-top: 24px; }
+  .back { font-size: 13px; color: var(--muted); text-decoration: none; }
+  .harness .eyebrow { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
+  .harness h2 { font-size: 24px; letter-spacing: -0.4px; margin: 0 0 8px; }
+  .harness .lead { margin: 0 0 24px; color: var(--muted); font-size: 15px; max-width: 640px; }
+  .harness h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 32px 0 12px; letter-spacing: .02em; }
+
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; counter-reset: step; }
+  .step { position: relative; padding: 14px 14px 16px 0; border-top: 2px solid var(--line); }
+  .step::before {
+    counter-increment: step; content: counter(step, decimal-leading-zero);
+    display: block; font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); margin-bottom: 6px;
+  }
+  .step.gate { border-top-color: var(--text); }
+  .step b { display: block; font-size: 15px; margin-bottom: 3px; }
+  .step span { display: block; font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .step .who { margin-top: 8px; font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); }
+  .gate-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
+  .gate-note i { display: inline-block; width: 18px; height: 2px; background: var(--text); vertical-align: middle; margin-right: 6px; }
+
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tier { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .tier b { display: block; font-size: 14px; margin-bottom: 4px; }
+  .tier span { font-size: 13px; color: var(--muted); }
+
+  .roster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .role { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 14px; }
+  .role.wide { grid-column: 1 / -1; }
+  .role .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .role h4 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
+  .role .model { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--bg); white-space: nowrap; }
+  .role .job { margin: 6px 0 12px; font-size: 13.5px; color: var(--muted); }
+  .role ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .role li { display: grid; grid-template-columns: 138px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.5; }
+  .role li:last-child { border-bottom: 0; }
+  .role code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f1f1ef; border-radius: 4px; padding: 1px 6px; color: #3d3b36; align-self: start; justify-self: start; }
+  .role li span { color: #55534e; }
+  .role li.m { grid-template-columns: 150px 1fr 116px; align-items: start; }
+  .role li.m .who { font-size: 12px; color: var(--muted); text-align: right; }
+  .role .rule { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .role .rule::before { content: "원칙  "; color: var(--text); font-weight: 600; }
+
+  .crew { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+  .crew .mate { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+  .crew .mate:nth-child(n+4) { grid-column: span 3; }
+  .mate .stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 16px 14px 0; background: var(--tone); border-bottom: 1px solid var(--line); }
+  .mate .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: rgba(55,53,47,.06); }
+  .mate .stage img { position: relative; z-index: 1; width: 128px; height: 128px; image-rendering: pixelated; margin-top: 12px; margin-bottom: 4px; }
+  .mate .bubble { position: relative; z-index: 2; margin: 0; max-width: 100%; text-align: center; word-break: keep-all; background: #fff; border: 1px solid #dcdad4; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; line-height: 1.45; color: #3d3b36; }
+  .mate .bubble::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; background: #fff; border-right: 1px solid #dcdad4; border-bottom: 1px solid #dcdad4; transform: translateX(-50%) rotate(45deg); }
+  .mate .body { padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .mate .name { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .mate .name b { font-size: 17px; letter-spacing: -0.2px; }
+  .mate .name span { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--bg); white-space: nowrap; }
+  .mate ul { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.5; color: #55534e; word-break: keep-all; }
+  .mate li { padding: 5px 0 5px 14px; position: relative; border-top: 1px solid var(--line); }
+  .mate li::before { content: ""; position: absolute; left: 0; top: 13px; width: 6px; height: 6px; background: var(--dot); }
+  .mate .pass { margin-top: auto; font-size: 12px; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .mate .pass em { font-style: normal; color: var(--text); font-weight: 600; }
+  .mate .pass i { font-style: normal; color: #b0ada5; }
+
+  .rules { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 28px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+  .rules li { padding: 8px 0; border-bottom: 1px solid var(--line); color: #55534e; }
+  .rules li b { color: var(--text); font-weight: 600; }
+
+
+  .dg { display: block; width: 100%; height: auto; font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Segoe UI", sans-serif; }
+  .dg-m { display: none; }
+  .dg .box { fill: #fff; stroke: #e0dfdb; stroke-width: 1.2; }
+  .dg .main { stroke: #37352f; stroke-width: 1.6; }
+  .dg .dark { fill: #37352f; }
+  .dg .chip { fill: #f1f1ef; }
+  .dg .lab { fill: #fcfcfb; }
+  .dg .ln { fill: none; stroke: #b9b6ae; stroke-width: 1.4; }
+  .dg .dash { stroke-dasharray: 4 4; }
+  .dg .t1 { font-size: 16px; font-weight: 650; fill: #37352f; }
+  .dg .t3 { font-size: 12.5px; fill: #5f5e5a; }
+  .dg .t4 { font-size: 12px; fill: #5f5e5a; }
+  .dg .inv { fill: #fff; }
+  .dg .t3.inv { fill: #d8d6d0; }
+  .dg .mono { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #3d3b36; }
+  .dg .mono.l { font-size: 12px; }
+  .fig { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px 12px; }
+  @media (max-width: 760px) { .dg-d { display: none; } .dg-m { display: block; } .fig { padding: 14px 10px 8px; } }
+
+  @media (max-width: 760px) {
+    .flow { grid-template-columns: 1fr; }
+    .step { border-top: 0; border-left: 2px solid var(--line); padding: 2px 0 18px 16px; }
+    .step.gate { border-left-color: var(--text); }
+    .tiers, .roster, .rules { grid-template-columns: 1fr; }
+    .crew { grid-template-columns: 1fr; }
+    .crew .mate, .crew .mate:nth-child(n+4) { grid-column: auto; }
+    .role li { grid-template-columns: 1fr; gap: 4px; }
+    .role li.m { grid-template-columns: 1fr; }
+    .role li.m .who { text-align: left; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="./index.html">← 포트폴리오</a>
+    <section class="harness" id="harness">
+      <p class="eyebrow">Working with AI</p>
+      <h2>AI 팀원 다섯과 이렇게 일합니다</h2>
+      <p class="lead">Claude Code에 기획자, 디자이너, 백엔드, 프론트엔드, 마케터 역할을 맡겼습니다. 누가 어떤 일을 하고 언제 멈춰서 물어볼지 미리 정해 두었고, 중요한 결정은 제가 합니다.</p>
+
+      <h3>구조 한눈에</h3>
+      <figure class="fig"><svg class="dg dg-d" viewBox="0 0 830 410" role="img" aria-labelledby="dgT dgD" xmlns="http://www.w3.org/2000/svg"><title id="dgT">AI 에이전트 하네스 구조도</title><desc id="dgD">사람이 방향을 승인하고 메인 모델이 다섯 역할 에이전트에 일을 나눠 주며, 각 에이전트는 담당 스킬을 쓰고 결과를 메인에 보고한다.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect class="dark" x="20" y="24" width="150" height="62" rx="10"/><text class="t1 inv" x="95" y="50" text-anchor="middle">사람</text><text class="t3 inv" x="95" y="70" text-anchor="middle">방향 결정 · 승인</text><rect class="box main" x="250" y="14" width="330" height="82" rx="12"/><text class="t1" x="415" y="44" text-anchor="middle">메인 세션</text><text class="t3" x="415" y="64" text-anchor="middle">상위 모델 · 설계 · 판단 · diff 검토</text><text class="t3" x="415" y="82" text-anchor="middle">일을 나눠 주고 결과를 확인</text><rect class="box" x="660" y="24" width="150" height="62" rx="10"/><text class="t1" x="735" y="50" text-anchor="middle">작은 모델</text><text class="t3" x="735" y="70" text-anchor="middle">검색 · 로그 · 상태 조회</text><path class="ln" d="M170 55H248" marker-end="url(#ah)"/><path class="ln" d="M248 70H172" marker-end="url(#ah)" style="display:none"/><text class="t4" x="209" y="46" text-anchor="middle">승인</text><path class="ln dash" d="M580 55H658" marker-end="url(#ah)"/><text class="t4" x="619" y="46" text-anchor="middle">조회</text><path class="ln" d="M415 96V138"/><path class="ln" d="M91 138H739"/><path class="ln" d="M91 138V170" marker-end="url(#ah)"/><rect class="box" x="20" y="172" width="142" height="58" rx="10"/><text class="t1" x="91" y="198" text-anchor="middle">기획자</text><text class="t3" x="91" y="217" text-anchor="middle">상위 모델</text><rect class="chip" x="20" y="246" width="142" height="28" rx="6"/><text class="mono" x="91" y="264" text-anchor="middle">deep-research</text><rect class="chip" x="20" y="280" width="142" height="28" rx="6"/><text class="mono" x="91" y="298" text-anchor="middle">competitive-brief</text><rect class="chip" x="20" y="314" width="142" height="28" rx="6"/><text class="mono" x="91" y="332" text-anchor="middle">keyword-research</text><path class="ln" d="M253 138V170" marker-end="url(#ah)"/><rect class="box" x="182" y="172" width="142" height="58" rx="10"/><text class="t1" x="253" y="198" text-anchor="middle">디자이너</text><text class="t3" x="253" y="217" text-anchor="middle">상위 모델</text><rect class="chip" x="182" y="246" width="142" height="28" rx="6"/><text class="mono" x="253" y="264" text-anchor="middle">design canvas</text><rect class="chip" x="182" y="280" width="142" height="28" rx="6"/><text class="mono" x="253" y="298" text-anchor="middle">figma-use</text><rect class="chip" x="182" y="314" width="142" height="28" rx="6"/><text class="mono" x="253" y="332" text-anchor="middle">critique</text><path class="ln" d="M415 138V170" marker-end="url(#ah)"/><rect class="box" x="344" y="172" width="142" height="58" rx="10"/><text class="t1" x="415" y="198" text-anchor="middle">백엔드</text><text class="t3" x="415" y="217" text-anchor="middle">중간 모델</text><rect class="chip" x="344" y="246" width="142" height="28" rx="6"/><text class="mono" x="415" y="264" text-anchor="middle">context7</text><rect class="chip" x="344" y="280" width="142" height="28" rx="6"/><text class="mono" x="415" y="298" text-anchor="middle">repo skills</text><rect class="chip" x="344" y="314" width="142" height="28" rx="6"/><text class="mono" x="415" y="332" text-anchor="middle">security-review</text><path class="ln" d="M577 138V170" marker-end="url(#ah)"/><rect class="box" x="506" y="172" width="142" height="58" rx="10"/><text class="t1" x="577" y="198" text-anchor="middle">프론트</text><text class="t3" x="577" y="217" text-anchor="middle">중간 모델</text><rect class="chip" x="506" y="246" width="142" height="28" rx="6"/><text class="mono" x="577" y="264" text-anchor="middle">design-to-code</text><rect class="chip" x="506" y="280" width="142" height="28" rx="6"/><text class="mono" x="577" y="298" text-anchor="middle">animate</text><rect class="chip" x="506" y="314" width="142" height="28" rx="6"/><text class="mono" x="577" y="332" text-anchor="middle">audit · polish</text><path class="ln" d="M739 138V170" marker-end="url(#ah)"/><rect class="box" x="668" y="172" width="142" height="58" rx="10"/><text class="t1" x="739" y="198" text-anchor="middle">마케터</text><text class="t3" x="739" y="217" text-anchor="middle">중간 모델</text><rect class="chip" x="668" y="246" width="142" height="28" rx="6"/><text class="mono" x="739" y="264" text-anchor="middle">seo-audit</text><rect class="chip" x="668" y="280" width="142" height="28" rx="6"/><text class="mono" x="739" y="298" text-anchor="middle">serp-analysis</text><rect class="chip" x="668" y="314" width="142" height="28" rx="6"/><text class="mono" x="739" y="332" text-anchor="middle">campaign-plan</text><text class="t4" x="425" y="124">일 배분</text><path class="ln dash" d="M91 358V378H739V358"/><rect class="lab" x="250" y="368" width="330" height="20" rx="4"/><text class="t4" x="415" y="382" text-anchor="middle">결과 보고 · 마지막 줄에 사용한 스킬 기록</text><text class="t4" x="415" y="404" text-anchor="middle">메인이 diff를 읽고 빌드 · 린트 · 테스트를 통과시킨 뒤 완료 처리</text></svg><svg class="dg dg-m" viewBox="0 0 360 640" role="img" aria-label="AI 에이전트 하네스 구조도: 사람, 메인 세션, 다섯 역할 에이전트와 담당 스킬" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8a877f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><rect class="dark" x="20" y="8" width="320" height="44" rx="10"/><text class="t1 inv" x="36" y="35">사람</text><text class="t3 inv" x="324" y="34" text-anchor="end">방향 결정 · 승인</text><path class="ln" d="M180 52V74" marker-end="url(#ah2)"/><rect class="box main" x="20" y="76" width="320" height="70" rx="12"/><text class="t1" x="36" y="102">메인 세션</text><text class="t3" x="36" y="122">상위 모델 · 설계 · 판단 · diff 검토</text><text class="t3" x="36" y="138">검색·로그·상태 조회는 작은 모델에 맡김</text><path class="ln" d="M32 146V562"/><path class="ln" d="M32 210H48" marker-end="url(#ah2)"/><rect class="box" x="50" y="176" width="290" height="76" rx="10"/><text class="t1" x="64" y="200">기획자</text><text class="t3" x="326" y="199" text-anchor="end">상위 모델</text><text class="mono l" x="64" y="223">deep-research · competitive-brief</text><text class="mono l" x="64" y="241">keyword-research</text><path class="ln" d="M32 298H48" marker-end="url(#ah2)"/><rect class="box" x="50" y="264" width="290" height="76" rx="10"/><text class="t1" x="64" y="288">디자이너</text><text class="t3" x="326" y="287" text-anchor="end">상위 모델</text><text class="mono l" x="64" y="311">design canvas · figma-use</text><text class="mono l" x="64" y="329">critique</text><path class="ln" d="M32 386H48" marker-end="url(#ah2)"/><rect class="box" x="50" y="352" width="290" height="76" rx="10"/><text class="t1" x="64" y="376">백엔드</text><text class="t3" x="326" y="375" text-anchor="end">중간 모델</text><text class="mono l" x="64" y="399">context7 · repo skills</text><text class="mono l" x="64" y="417">security-review</text><path class="ln" d="M32 474H48" marker-end="url(#ah2)"/><rect class="box" x="50" y="440" width="290" height="76" rx="10"/><text class="t1" x="64" y="464">프론트</text><text class="t3" x="326" y="463" text-anchor="end">중간 모델</text><text class="mono l" x="64" y="487">design-to-code · animate</text><text class="mono l" x="64" y="505">audit · polish</text><path class="ln" d="M32 562H48" marker-end="url(#ah2)"/><rect class="box" x="50" y="528" width="290" height="76" rx="10"/><text class="t1" x="64" y="552">마케터</text><text class="t3" x="326" y="551" text-anchor="end">중간 모델</text><text class="mono l" x="64" y="575">seo-audit · serp-analysis</text><text class="mono l" x="64" y="593">campaign-plan</text><text class="t4" x="20" y="624">보고 마지막 줄에 사용한 스킬을 남기고, 메인이 검토 후 완료 처리</text></svg></figure>
+
+      <h3>팀원과 맡은 일</h3>
+      <div class="crew">
+        <article class="mate" style="--tone:#e7f0fb;--dot:#2383e2">
+          <div class="stage"><img src="./assets/agents/planner.png" width="128" height="128" loading="lazy" alt="안경을 쓰고 클립보드를 든 기획자 픽셀 캐릭터"><p class="bubble">먼저 무엇을 숨길지부터 정합니다.</p></div>
+          <div class="body">
+            <div class="name"><b>기획자</b><span>상위 모델</span></div>
+            <ul><li>문제 정의와 경쟁 서비스 조사</li><li>보여줄 정보와 숨길 정보를 정하는 정책</li><li>디자이너 시안 리뷰, 최소 두 번 주고받기</li></ul>
+            <div class="pass"><em>요청</em><i>→</i><em>정책 · 기획서</em></div>
+          </div>
+        </article>
+        <article class="mate" style="--tone:#fdeee0;--dot:#e07a2f">
+          <div class="stage"><img src="./assets/agents/designer.png" width="128" height="128" loading="lazy" alt="베레모를 쓰고 팔레트를 든 디자이너 픽셀 캐릭터"><p class="bubble">시안은 나오는 대로 링크로 보냅니다.</p></div>
+          <div class="body">
+            <div class="name"><b>디자이너</b><span>상위 모델</span></div>
+            <ul><li>화면 흐름과 모바일·데스크톱 시안</li><li>확정한 시안을 Figma에 옮겨 두기</li><li>기획자 리뷰를 반영하거나 근거를 들어 반론</li></ul>
+            <div class="pass"><em>정책</em><i>→</i><em>시안</em></div>
+          </div>
+        </article>
+        <article class="mate" style="--tone:#e4f3ec;--dot:#1f9e89">
+          <div class="stage"><img src="./assets/agents/backend.png" width="128" height="128" loading="lazy" alt="헤드폰을 걸고 노트북을 든 백엔드 개발자 픽셀 캐릭터"><p class="bubble">못 본 건 못 봤다고 씁니다.</p></div>
+          <div class="body">
+            <div class="name"><b>백엔드</b><span>중간 모델</span></div>
+            <ul><li>데이터 출처 · API 계약 · 비용 리뷰</li><li>설계대로 API 구현과 테스트</li><li>결제·인증 연동 전에 공식 문서 확인</li></ul>
+            <div class="pass"><em>확정 시안 · 설계</em><i>→</i><em>API</em></div>
+          </div>
+        </article>
+        <article class="mate" style="--tone:#efe9fa;--dot:#7a4fd6">
+          <div class="stage"><img src="./assets/agents/frontend.png" width="128" height="128" loading="lazy" alt="야구 모자를 쓰고 태블릿을 든 프론트엔드 개발자 픽셀 캐릭터"><p class="bubble">만든 화면은 두 가지 폭으로 직접 열어 봅니다.</p></div>
+          <div class="body">
+            <div class="name"><b>프론트엔드</b><span>중간 모델</span></div>
+            <ul><li>컴포넌트 재사용 · SEO · 성능 리뷰</li><li>시안과 API 응답에 맞춰 화면 구현</li><li>375px · 1440px 폭에서 시안과 대조</li></ul>
+            <div class="pass"><em>시안 · API</em><i>→</i><em>화면</em></div>
+          </div>
+        </article>
+        <article class="mate" style="--tone:#fbf3d6;--dot:#c9a21c">
+          <div class="stage"><img src="./assets/agents/marketer.png" width="128" height="128" loading="lazy" alt="확성기를 든 마케터 픽셀 캐릭터"><p class="bubble">숫자는 조회까지만, 집행은 사람이 합니다.</p></div>
+          <div class="body">
+            <div class="name"><b>마케터</b><span>중간 모델</span></div>
+            <ul><li>검색 수요 · 경쟁 · AI 답변 노출 조사</li><li>개발자에게 넘길 SEO 수정 티켓 작성</li><li>성과 리포트. 광고 집행과 발송은 하지 않음</li></ul>
+            <div class="pass"><em>출시 계획</em><i>→</i><em>유입 전략 · 티켓</em></div>
+          </div>
+        </article>
+      </div>
+
+      <h3>새 기능이 흘러가는 순서</h3>
+      <div class="flow">
+        <div class="step"><b>기획</b><span>문제 정의, 경쟁 서비스 조사, 보여줄 정보와 숨길 정보 정책</span><div class="who">기획자</div></div>
+        <div class="step"><b>디자인</b><span>화면 흐름과 시안. 기획자와 최소 두 번 주고받으며 확정</span><div class="who">디자이너</div></div>
+        <div class="step"><b>개발 리뷰</b><span>데이터 출처·API·비용, 컴포넌트·SEO·성능을 각자 검토</span><div class="who">백엔드 · 프론트</div></div>
+        <div class="step gate"><b>승인</b><span>기획서와 시안을 보고 진행 여부 결정</span><div class="who">사람</div></div>
+        <div class="step"><b>구현</b><span>설계 확정 → 백엔드 → 프론트. 코드 검토와 빌드·테스트 통과 후 완료</span><div class="who">메인 + 개발자</div></div>
+      </div>
+      <p class="gate-note"><i></i>유입·출시가 걸린 기능은 마케터가 1단계에서 검색 수요를, 2단계에서 SEO 관점 리뷰를 더합니다.</p>
+
+      <h3>모델은 일의 난이도로 나눕니다</h3>
+      <div class="tiers">
+        <div class="tier"><b>상위 모델</b><span>원인 분석, 설계, 레포 간 순서 판단, 결과물 검토. 판단이 코드에 들어가는 부분은 직접 작성</span></div>
+        <div class="tier"><b>중간 모델</b><span>설계가 정해진 구현과 테스트, 여러 파일을 같은 패턴으로 고치는 일, 실패 로그 정리</span></div>
+        <div class="tier"><b>작은 모델</b><span>파일 검색, 긴 로그에서 필요한 줄 추리기, 상태 확인처럼 명령 몇 개로 끝나는 조회</span></div>
+      </div>
+
+      <h3>에이전트별 담당 스킬</h3>
+      <div class="roster">
+        <article class="role">
+          <div class="top"><h4>기획자</h4><span class="model">상위 모델</span></div>
+          <p class="job">문제 정의, 레퍼런스 조사, 정책 작성, 디자이너 시안 리뷰</p>
+          <ul>
+            <li><code>deep-research</code><span>경쟁 서비스를 3~6곳 비교할 때. URL과 확인일을 같이 남김</span></li>
+            <li><code>competitive-brief</code><span>포지셔닝·메시지 차이를 표로 볼 때</span></li>
+            <li><code>keyword-research</code><span>검색 수요가 정책에 영향을 줄 때만. 호출마다 한도를 쓰므로 최소로</span></li>
+          </ul>
+          <p class="rule">확인하지 못한 사실은 "확인 필요"로 표시하고 지어내지 않는다.</p>
+        </article>
+
+        <article class="role">
+          <div class="top"><h4>디자이너</h4><span class="model">상위 모델</span></div>
+          <p class="job">정보 구조, 사용자 흐름, 모바일·데스크톱 시안, Figma 이관</p>
+          <ul>
+            <li><code>design canvas</code><span>시안은 만드는 즉시 링크로 공유. 모바일·데스크톱 둘 다, 빈 값·긴 이름·다국어 줄바꿈 상태 포함</span></li>
+            <li><code>figma-use</code><span>확정 시안을 Figma 프레임으로 옮길 때 가장 먼저</span></li>
+            <li><code>impeccable critique</code><span>시안을 내놓기 전 스스로 비평</span></li>
+            <li><code>dataviz</code><span>차트·지표 카드가 들어가는 화면</span></li>
+          </ul>
+          <p class="rule">기존 제품의 디자인 언어를 코드에서 읽어 그대로 따른다. 새 스타일은 만들지 않는다.</p>
+        </article>
+
+        <article class="role">
+          <div class="top"><h4>백엔드 개발자</h4><span class="model">중간 모델</span></div>
+          <p class="job">시안 필드별 데이터 출처 매핑, API 계약, 구현과 테스트</p>
+          <ul>
+            <li><code>context7</code><span>프레임워크·라이브러리 API를 쓰기 전에 최신 문서 조회. 기억으로 쓰지 않음</span></li>
+            <li><code>repo skills</code><span>구현을 시작하기 전에 그 레포의 check·endpoint 규칙부터 읽음</span></li>
+            <li><code>payment docs</code><span>결제·본인인증 연동은 공식 문서 도구로 먼저 확인</span></li>
+            <li><code>security-review</code><span>인증·권한·입력 검증을 건드렸다면 완료 직전에 한 번 더 점검</span></li>
+          </ul>
+          <p class="rule">설계에 없는 판단이 필요하면 멈추고 보고한다. 커밋과 배포는 하지 않는다.</p>
+        </article>
+
+        <article class="role">
+          <div class="top"><h4>프론트엔드 개발자</h4><span class="model">중간 모델</span></div>
+          <p class="job">컴포넌트 재사용·라우팅·SEO·성능 리뷰, 시안 기반 화면 구현</p>
+          <ul>
+            <li><code>figma-design-to-code</code><span>Figma에서 디자인 컨텍스트를 읽기 전에 먼저 호출</span></li>
+            <li><code>technical-seo-code-audit</code><span>메타·canonical·렌더링 방식을 건드릴 때, 읽기 전용으로 점검</span></li>
+            <li><code>animate · choreograph</code><span>전환과 움직임을 만들 때. 끊김은 <code>interrupt-ui</code>, 흔들림은 <code>fix-layout-shift</code></span></li>
+            <li><code>impeccable audit · polish</code><span>완료 전 마무리 점검 뒤 375·1440 폭을 브라우저로 직접 확인</span></li>
+          </ul>
+          <p class="rule">API 응답 모양은 서버 DTO를 읽고 맞춘다. 짐작하지 않는다.</p>
+        </article>
+
+        <article class="role wide">
+          <div class="top"><h4>마케터</h4><span class="model">중간 모델</span></div>
+          <p class="job">SEO·AI 답변 노출 진단, 검색어·경쟁 조사, 캠페인 계획과 콘텐츠 초안, 성과 리포트. 개발자에게 넘길 수정 티켓 작성</p>
+          <ul>
+            <li><code>seo-audit</code><span>사이트·페이지 단위 진단. 결과는 <code>seo-fix-plan</code>으로 개발 티켓으로 변환</span></li>
+            <li><code>indexing-check · organic-traffic-drop</code><span>색인이 안 되거나 유입이 떨어졌을 때 검색 콘솔 데이터로 원인 추적</span></li>
+            <li><code>keyword-research · serp-analysis</code><span>검색량·난이도·검색 결과 구성과 의도 확인. 글 작성은 <code>content-brief</code>로 이어짐</span></li>
+            <li><code>ai-visibility-check</code><span>AI 답변과 AI 요약에 브랜드가 인용되는지 경쟁사와 비교</span></li>
+            <li><code>campaign-plan · content-creation</code><span>캠페인 브리프와 콘텐츠 캘린더, 채널별 초안. 초안은 <code>brand-review</code>로 톤 점검</span></li>
+          </ul>
+          <p class="rule">숫자마다 출처 도구를 붙이고, 도구로 못 본 것은 "확인 못 함"이라고 쓴다. 게시·발송·광고 집행은 하지 않는다.</p>
+        </article>
+      </div>
+
+      <h3>연결해 둔 도구 (MCP)</h3>
+      <article class="role wide">
+        <p class="job">에이전트가 기억에 의존하지 않고 실제 문서·데이터·화면을 직접 읽도록 외부 도구를 연결해 두었습니다.</p>
+        <ul>
+          <li class="m"><code>Context7</code><span>라이브러리·프레임워크의 최신 공식 문서와 예제 조회. 코드를 쓰기 전에 버전에 맞는 API부터 확인</span><span class="who">백엔드 · 프론트</span></li>
+          <li class="m"><code>Figma</code><span>시안을 프레임으로 옮기고, 반대로 확정된 프레임에서 디자인 컨텍스트와 토큰을 읽어 코드로 구현</span><span class="who">디자이너 · 프론트</span></li>
+          <li class="m"><code>디자인 캔버스</code><span>모바일·데스크톱 시안을 만드는 즉시 링크로 공유. 수정판이 나올 때마다 다시 게시</span><span class="who">디자이너</span></li>
+          <li class="m"><code>내장 브라우저</code><span>구현한 화면을 375·1440 폭으로 열어 직접 확인. 콘솔 오류와 네트워크 요청도 같이 봄</span><span class="who">프론트 · 디자이너</span></li>
+          <li class="m"><code>검색 데이터</code><span>Search Console, GA4, 키워드 검색량, 검색 결과 구성, 경쟁 사이트, AI 답변 노출 조회</span><span class="who">마케터</span></li>
+          <li class="m"><code>결제 연동 문서</code><span>결제·본인인증 연동 시 공식 문서와 API 스키마를 먼저 읽고 코드 작성</span><span class="who">백엔드</span></li>
+          <li class="m"><code>광고 관리 도구</code><span>캠페인·소재 성과를 조회해 개선안 작성. 생성·변경·예산은 사람이 확인한 뒤에만</span><span class="who">마케터</span></li>
+        </ul>
+        <p class="rule">쓰기 권한이 있는 도구도 에이전트에게는 조회까지만 맡기고, 인증이 필요한 연결은 사람이 직접 한다.</p>
+      </article>
+
+      <h3>모든 에이전트에 공통으로 걸어 둔 규칙</h3>
+      <ul class="rules">
+        <li><b>스킬은 먼저 호출한다.</b> 표에 있는 상황이면 기억으로 대신하지 않고 해당 스킬을 연 뒤에 작업합니다.</li>
+        <li><b>사용 내역을 남긴다.</b> 보고 마지막 줄에 사용한 스킬을 적어서, 어떤 근거로 한 일인지 나중에 따라갈 수 있습니다.</li>
+        <li><b>작은 일에는 쓰지 않는다.</b> 문구 한 줄 고치는 데 무거운 스킬을 여는 낭비를 막습니다.</li>
+        <li><b>스킬이 안 보이면 말한다.</b> 멈추지 않고 "직접 판단했다"고 보고에 적습니다.</li>
+        <li><b>검토는 메인이 한다.</b> 하위 에이전트가 만든 변경은 diff를 읽고 빌드·린트·테스트를 통과한 뒤에만 완료로 봅니다.</li>
+        <li><b>되돌리기 어려운 일은 먼저 묻는다.</b> 커밋과 배포는 사람이 허락한 뒤에만 하고, 발송과 광고 집행은 사람이 직접 합니다.</li>
+        <li><b>도구로 못 본 것은 못 봤다고 쓴다.</b> 숫자에는 출처 도구를 붙이고, 확인하지 못한 값은 가정이라고 표시합니다.</li>
+        <li><b>한도가 있는 도구는 필요한 만큼만.</b> 호출마다 사용량이 드는 조회는 먼저 범위를 좁히고, 많이 돌릴 일은 미리 묻습니다.</li>
+      </ul>
+    </section>
+
+    <footer>© gamars80 · gamars-portfolio</footer>
+  </div>
+</body>
+</html>
