@@ -141,7 +141,7 @@
       <path class="ln" d="M210 169 H230"/>
       <rect class="nd orange" x="30" y="214" width="370" height="64" rx="8"/>
       <text class="tt" x="215" y="236" text-anchor="middle">리얼 모드 사이트</text>
-      <text class="ss" x="215" y="254" text-anchor="middle">별도 S3 · CloudFront · ACM, Basic 인증(CloudFront Function + KVS)</text>
+      <text class="ss" x="215" y="254" text-anchor="middle">별도 S3 · CloudFront · ACM, 공개 서비스</text>
       <text class="ss" x="215" y="270" text-anchor="middle">API·DB는 운영 것을 그대로 사용</text>
 
       <rect x="440" y="110" width="496" height="330" rx="12" fill="#f7f8fa" stroke="#c8c6c0" stroke-width="1.5"/>
@@ -210,15 +210,15 @@
       <ul>
         <li>kuji <code>web-deploy.yml</code>이 올립니다.</li>
         <li>빌드 뒤 번들 검사 스크립트가 리얼 모드 전용 코드(캡슐·세트·보관함·AI)가 섞였는지 검사하고, 섞였으면 올리지 않습니다(AC-REAL-4).</li>
-        <li>PG 심사 동안 두 사이트를 섞지 않는다는 정책을 코드로 막는 장치입니다.</li>
+        <li>두 배포본의 기능 구성이 섞이지 않게 코드로 막는 장치입니다.</li>
       </ul>
     </div>
     <div class="card">
       <h4>리얼 모드 사이트 (<code>real.takuma.co.kr</code>)</h4>
       <ul>
         <li>별도 S3 버킷, CloudFront, 전용 ACM 인증서, 전용 배포 역할(자기 버킷·배포판만).</li>
-        <li>사이트 전체를 기본 인증(Basic)으로 잠급니다. CloudFront Function이 viewer-request에서 Authorization 헤더를 KVS 값과 비교하고, 틀리면 401을 돌려줍니다. 값이 비어 있으면 아무도 통과하지 못합니다.</li>
-        <li>인증 정보는 코드에 없고 사람이 CLI로 KVS에 넣습니다.</li>
+        <li>지금은 누구나 접속할 수 있는 공개 서비스입니다. 공개 전에는 CloudFront Function과 KVS로 기본 인증(Basic)을 걸어 두었고, Terraform 변수 하나로 다시 잠글 수 있습니다.</li>
+        <li>잠글 때 쓰는 인증 정보는 코드에 두지 않고 사람이 CLI로 KVS에 넣습니다.</li>
         <li>운영 API와 운영 DB를 그대로 씁니다. 여기서 한 로그인·주문·채팅은 운영에 남습니다.</li>
       </ul>
     </div>

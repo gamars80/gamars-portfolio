@@ -89,6 +89,20 @@
   p, li, .subtitle, .sub { word-break: keep-all; overflow-wrap: anywhere; }
   .badge { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: var(--orange-bg); color: var(--orange); margin-bottom: 10px; }
   code { background: #f1f1ef; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 18px 0 8px; }
+  .shots figure { margin: 0; }
+  .shots a { display: block; border-radius: 26px; padding: 7px; background: #1d1d1f; }
+  .shots img { display: block; width: 100%; aspect-ratio: 9 / 15; object-fit: cover; object-position: top; border-radius: 20px; }
+  .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; word-break: keep-all; }
+  .shots figcaption b { display: block; color: var(--text); }
+  .stack-t th { width: 120px; }
+  h2 { scroll-margin-top: 60px; }
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 6px; }
+    .shots figure { flex: 0 0 66%; scroll-snap-align: start; }
+    .stack-t th { width: 84px; }
+  }
 </style>
 </head>
 <body>
@@ -103,293 +117,109 @@
   <div class="callout blue">
     <div class="ci">💡</div>
     <div>
-      타쿠마 리얼 모드의 화면은 두 갈래입니다. <b>소비자 웹</b>(<code>gacha-kuji/web</code>, React 19 · Vite 8)은 폰 안에서 열리는 AI 캐릭터 대화 서비스이고, 데스크톱에서는 430px 폰 틀 안에 같은 화면을 띄웁니다. <b>어드민</b>(<code>gacha-admin</code>, React 19 · Vite 8 · Tailwind 4)은 슈퍼 어드민이 스토리·등장인물·챕터, 수위, 경제 일정을 관리하는 화면입니다.<br /><br />
-      두 웹 모두 응답 모양을 짐작해서 적지 않습니다. 백엔드가 <code>pnpm contract</code>로 만든 계약 파일을 두 웹에 복사하고, <code>tsc -b</code>가 어긋난 곳을 알려 줍니다. 상태 관리·데이터 패칭 라이브러리 없이 <code>useState</code> + <code>useEffect</code>로 API를 부르는 단순한 구조를 택했습니다.<br /><br />
-      이 서비스는 <b>AI 팀원들과 함께 만든 서비스</b>입니다. 커밋 기록에도 Claude와 Cursor 공동 작성이 남아 있습니다. 규칙·스킬·훅을 저장소에 두고 일하는 방식은 <a href="./index.html#harness">하네스 소개</a>에 정리했습니다. 이 페이지의 수치와 사례는 두 레포 <code>origin/main</code>의 코드와 커밋에서 읽은 것입니다(2026-12-19 기준).
+      AI 캐릭터와 대화하고 연재 스토리를 플레이하는 모바일 웹 서비스입니다. <b>소비자 웹</b>과 <b>운영 어드민</b> 두 개를 React 19 · TypeScript로 만들었습니다. 서버 타입에서 만든 API 계약, 인증 토큰 갱신, 결제 결과 처리처럼 <b>틀리면 바로 사용자 피해로 이어지는 부분</b>을 타입과 테스트로 지키는 데 힘을 쏟았습니다.<br /><br />
+      AI 팀원들과 함께 만든 서비스입니다. <a href="./index.html#harness">일하는 방식 보기</a>
     </div>
   </div>
+  <a class="flowlink" href="https://real.takuma.co.kr/" target="_blank" rel="noopener">실제 서비스 열기 ↗</a>
 
   <div class="stats">
-    <div class="stat"><b>약 19,600줄</b><span>소비자 웹 ts/tsx (계약 파일 제외, 19,636줄)</span></div>
-    <div class="stat"><b>184</b><span>소비자 웹 테스트 케이스 (20개 파일)</span></div>
-    <div class="stat"><b>47</b><span>어드민 라우트 (이 중 슈퍼 전용 33)</span></div>
-    <div class="stat"><b>약 87</b><span>AI 화면 컴포넌트 (정규식 근사, 아래 주석)</span></div>
-  </div>
-  <p class="muted">컴포넌트 수는 파일 안 <code>function 대문자시작</code> 선언을 정규식으로 센 값이라 화살표 함수·중첩 정의가 빠진 근사치입니다.</p>
-
-  <h2>목차</h2>
-  <div class="toc">
-    <a href="#stack">1. 기술 스택 · 구조 · 데이터 흐름</a><br />
-    <a href="#kuji">2. 소비자 웹 (리얼 모드)</a><br />
-    <a href="#admin">3. 어드민</a><br />
-    <a href="#contract">4. API 계약과 타입체크</a><br />
-    <a href="#test">5. 테스트 · 배포</a><br />
-    <a href="#trouble">6. 문제 해결 사례</a><br />
-    <a href="#principle">7. 일하는 방식</a>
+    <div class="stat"><b>2개</b><span>웹 앱 · 소비자 웹, 운영 어드민</span></div>
+    <div class="stat"><b>485개</b><span>소비자 웹 자동 테스트</span></div>
+    <div class="stat"><b>약 50개</b><span>어드민 화면 경로</span></div>
+    <div class="stat"><b>0곳</b><span>소비자 웹 소스의 any 타입</span></div>
   </div>
 
-  <!-- ============ STACK ============ -->
-  <h2 id="stack">1. 기술 스택 · 구조 · 데이터 흐름</h2>
-  <table>
-    <tr><th style="width:150px"></th><th>소비자 웹 <code>web/</code></th><th>어드민</th></tr>
-    <tr><th>프레임워크</th><td><span class="tag t-blue">React 19</span><span class="tag t-blue">TypeScript ~6.0</span><span class="tag t-purple">Vite 8</span></td><td><span class="tag t-blue">React 19</span><span class="tag t-blue">TypeScript ~6.0</span><span class="tag t-purple">Vite 8</span></td></tr>
-    <tr><th>라우팅</th><td>라우터 라이브러리 없음. 상태 기반 화면 전환</td><td><span class="tag t-gray">react-router 8</span> (<code>BrowserRouter</code>)</td></tr>
-    <tr><th>스타일</th><td>평문 CSS + <code>styles/tokens.css</code> 변수</td><td><span class="tag t-green">Tailwind CSS 4</span> 유틸리티 클래스</td></tr>
-    <tr><th>패키지 매니저</th><td>npm</td><td>pnpm 10</td></tr>
-    <tr><th>린트</th><td>oxlint</td><td>oxlint</td></tr>
-    <tr><th>런타임 의존성</th><td>PortOne 브라우저 SDK, lottie-web, socket.io-client</td><td>react, react-dom, react-router 3개뿐</td></tr>
-    <tr><th>테스트</th><td><code>node --test</code> · <code>*.test.mjs</code> 20파일</td><td>자동 테스트 없음</td></tr>
+  <h2 id="screens">대표 화면</h2>
+  <div class="shots">
+    <figure><a href="./flow-takuma/t16-chart-8.jpg"><img src="./flow-takuma/t16-chart-8.jpg" alt="사주 캐릭터 청아가 그려 준 8글자 원국 카드" loading="lazy" /></a><figcaption><b>사주 캐릭터 대화</b>대화 사이에 원국·오행·운세·궁합 카드를 그립니다</figcaption></figure>
+    <figure><a href="./flow-takuma/s05.jpg"><img src="./flow-takuma/s05.jpg" alt="연재 스토리 플레이 화면. 인물별 말풍선과 내레이션이 나뉘어 있다" loading="lazy" /></a><figcaption><b>연재 스토리</b>응답 하나를 인물 대사와 내레이션으로 나눠 보여 줍니다</figcaption></figure>
+    <figure><a href="./flow-takuma/c02.jpg"><img src="./flow-takuma/c02.jpg" alt="캔들 차트 읽는 법을 설명하는 카드" loading="lazy" /></a><figcaption><b>캐릭터 특기 카드</b>차트는 라이브러리 없이 SVG로 직접 그립니다</figcaption></figure>
+  </div>
+  <p>AI 답은 SSE 이벤트로 받고, 카드는 서버가 준 종류에 따라 맞는 컴포넌트로 그립니다. 웹이 모르는 새 카드가 와도 화면이 깨지지 않게 걸러 냅니다. 전체 흐름은 <a href="./takuma-saju.html">청아 플로우</a>, <a href="./takuma-story.html">스토리챗</a>, <a href="./takuma-characters.html">캐릭터 특기</a>에서 볼 수 있습니다.</p>
+
+  <h2 id="core">핵심 구현</h2>
+  <div class="domain" id="contract">
+    <h3>1. 서버 타입에서 만드는 API 계약</h3>
+    <div class="stack"><span class="tag t-blue">TypeScript</span><span class="tag t-blue">코드 생성</span><span class="tag t-blue">CI</span></div>
+    <p>웹에서 응답 모양을 손으로 적으면 서버가 바뀔 때 조용히 어긋납니다. 서버 컨트롤러의 반환 타입에서 계약 파일을 만들어 두 웹이 같이 쓰게 했습니다.</p>
+    <ul>
+      <li>TypeScript 컴파일러 API로 응답 타입을 끝까지 펼쳐, 다른 파일에 기대지 않는 타입 파일로 만듭니다.</li>
+      <li>필드가 바뀌면 그 필드를 쓰는 화면이 <b>컴파일 오류</b>로 드러나고, 고치기 전에는 배포 빌드가 실패합니다.</li>
+      <li>새 API가 계약에서 빠지거나 계약이 낡으면 서버 CI가 막습니다.</li>
+    </ul>
+  </div>
+  <div class="domain" id="auth">
+    <h3>2. 동시에 만료돼도 한 번만 갱신하는 로그인</h3>
+    <div class="stack"><span class="tag t-blue">인증</span><span class="tag t-blue">동시성</span><span class="tag t-blue">여러 탭</span></div>
+    <p>화면 하나가 API를 여러 개 부르면 토큰이 만료될 때 401도 한꺼번에 납니다. 갱신을 저마다 요청하면 서로의 토큰을 무효로 만들 수 있습니다.</p>
+    <ul>
+      <li>같은 탭에서는 진행 중인 갱신 Promise를 나눠 써 <b>요청이 한 번만</b> 가고, 끝나면 원래 요청을 새 토큰으로 다시 보냅니다.</li>
+      <li>다른 탭이 먼저 갱신했으면 그 탭이 저장한 새 토큰을 읽어 이어 갑니다.</li>
+      <li>서버 장애나 네트워크 끊김은 로그인 만료와 구분해, 잠깐의 장애로 <b>로그아웃되지 않습니다</b>.</li>
+    </ul>
+  </div>
+  <div class="domain" id="pay">
+    <h3>3. 결과를 모르면 단정하지 않는 결제</h3>
+    <div class="stack"><span class="tag t-blue">PortOne V2</span><span class="tag t-blue">카드</span><span class="tag t-blue">카카오페이</span><span class="tag t-blue">PAYCO</span><span class="tag t-blue">SSGPAY</span></div>
+    <p>결제 승인 응답이 끊기면 돈이 나갔는지 화면은 알 수 없습니다. 이때 "실패했어요"라고 하면 이용자가 두 번 결제합니다.</p>
+    <ul>
+      <li>결과를 성공·실패·<b>모름</b> 세 가지로 나눴습니다. 30초 안에 답이 없거나 모르는 오류면 "다시 결제하지 말고 먼저 확인해 주세요"라고 안내합니다.</li>
+      <li>다시 확인은 같은 결제 번호로 승인 확인만 다시 불러, 새 결제를 만들지 않습니다.</li>
+      <li>승인 요청에는 결제 번호만 보내고 금액은 서버가 검증합니다. 카드와 간편결제의 차이는 순수 함수 하나로 모아 테스트합니다.</li>
+    </ul>
+  </div>
+  <div class="domain" id="build">
+    <h3>4. 한 코드로 두 가지 배포본 만들기</h3>
+    <div class="stack"><span class="tag t-blue">Vite</span><span class="tag t-blue">코드 분할</span><span class="tag t-blue">번들 검사</span></div>
+    <p>같은 코드에서 기능 구성이 다른 두 배포본을 만듭니다. 화면에서 숨기는 데 그치지 않고, 쓰지 않는 기능은 번들에서 뺍니다.</p>
+    <ul>
+      <li>Vite 빌드 상수와 <code>lazy</code> import로 기능 묶음을 나누고, 꺼진 기능의 코드와 그림을 빌드에서 제거합니다.</li>
+      <li>빌드 결과에 빠져야 할 API 경로나 파일이 남아 있으면 <b>배포를 멈추는 검사</b>를 CI에 넣었습니다.</li>
+    </ul>
+  </div>
+
+  <h2 id="stack">기술 스택</h2>
+  <table class="stack-t">
+    <tr><th></th><th style="width:auto">소비자 웹</th><th style="width:auto">운영 어드민</th></tr>
+    <tr><th>기본</th><td>React 19 · TypeScript 6 · Vite 8</td><td>React 19 · TypeScript 6 · Vite 8</td></tr>
+    <tr><th>화면 이동</th><td>화면 스택 + 공유 주소</td><td>react-router 8</td></tr>
+    <tr><th>스타일</th><td>CSS 변수 기반 디자인 토큰</td><td>Tailwind CSS 4</td></tr>
+    <tr><th>연동</th><td>SSE · Socket.IO · PortOne V2 · Lottie</td><td>REST API</td></tr>
+    <tr><th>품질</th><td>node:test · oxlint · tsc</td><td>oxlint · tsc</td></tr>
+    <tr><th>배포</th><td colspan="2">GitHub Actions → S3 · CloudFront</td></tr>
   </table>
+  <p>어드민에서는 스토리·등장인물·챕터, 대화 수위, 결제와 환불을 관리합니다. 운영자와 점주의 메뉴와 접근 경로를 역할로 나눴습니다.</p>
 
-  <div class="grid2">
-    <div class="card">
-      <h4>소비자 웹 폴더 (<code>web/src</code>)</h4>
-      <ul>
-        <li><code>market</code> 55 · AI·덕후지도 화면, <code>routes.tsx</code></li>
-        <li><code>ui</code> 19 · 공용 크롬(<code>AppBar</code>, <code>BottomCta</code>, <code>Menu</code> 등)</li>
-        <li><code>contract</code> 16 · 백엔드가 만든 응답 타입(직접 안 고침)</li>
-        <li><code>kuji</code> · <code>gacha</code> · <code>retail</code> · <code>pay</code> · <code>auth</code> · <code>home</code> 등</li>
-        <li><code>real</code> 2 · 리얼 모드 호스트 <code>MarketHost.tsx</code></li>
-        <li>전체 tsx 62 · ts 58(계약 16 포함) · css 23개</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4>어드민 폴더 (<code>src</code>)</h4>
-      <ul>
-        <li>도메인별 <code>pages/</code> 폴더 16개, 한 화면 한 파일 규칙(<code>/&lt;domain&gt;</code>, <code>/new</code>, <code>/:id</code>)</li>
-        <li><code>ui/admin-ui.tsx</code> 공용 컴포넌트(<code>PageHeader</code>, <code>Card</code>, <code>Field</code>, <code>StatusBadge</code> 등)</li>
-        <li>상태 한글 라벨은 <code>ui/status-labels.ts</code>에 모음</li>
-        <li>tsx 47 · ts 24(계약 16 포함)</li>
-      </ul>
-    </div>
-  </div>
-
-  <h3>라우팅</h3>
+  <h2 id="cases">문제 해결</h2>
+  <h3>빌드에서 뺀 기능이 번들에 남아 있던 문제</h3>
   <ul>
-    <li><b>최상위</b>: <code>App.tsx</code>가 20개 화면 이름 유니온 타입과 <code>useState</code>로 화면을 바꾸고, 첫 화면은 <code>window.location.pathname</code>으로 정합니다.</li>
-    <li><b>리얼 모드 AI·채팅</b>: <code>MarketHost</code> → <code>market/routes.tsx</code>의 <code>useRouteStack</code>. 변형 24개짜리 <code>Route</code> 유니온과 스택 배열, <code>push/back/tab/authed</code>를 가진 <code>Nav</code> 객체를 화면에 내려 줍니다.</li>
-    <li><b>주소</b>: 공유할 화면(<code>/ai</code>, <code>/ai/characters/:id</code>, <code>/ai/stories/:id</code>, <code>/places…</code>)만 <code>history.replaceState</code>로 맞추고, 내 것만 보이는 대화방·플레이 화면은 주소가 없습니다.</li>
-    <li><b>로그인 게이트</b>: <code>AUTH_ROUTES</code> 집합에 든 화면은 <code>gate()</code>가 토큰과 <code>fetchMe</code>로 본인인증 필요 여부를 본 뒤 로그인 화면으로 보냅니다. 토큰은 <code>localStorage</code> 키 하나입니다.</li>
+    <li><b>원인</b> 버튼을 실행 시점 조건으로 숨겨서, 화면에는 안 보여도 문구와 API 경로가 번들에 들어 있었습니다.</li>
+    <li><b>해결</b> 버튼을 별도 파일로 떼어 빌드 시점 조건에서만 불러오게 바꿨습니다. 같은 누락은 번들 검사가 배포 전에 잡습니다.</li>
+  </ul>
+  <h3>PC에서 KB Pay의 카카오 로그인이 막히던 문제</h3>
+  <ul>
+    <li><b>시도</b> 결제창을 팝업으로 바꿔 봤지만 그대로였습니다.</li>
+    <li><b>원인</b> 결제사가 KB Pay 화면을 iframe 안에 띄우고, KB Pay는 iframe 안에서 카카오 로그인을 막고 있었습니다. 우리 쪽 창 방식과는 상관이 없었습니다.</li>
+    <li><b>판단</b> 효과 없이 팝업 차단 위험만 늘어, 변경을 되돌리고 이유를 커밋에 남겼습니다.</li>
+  </ul>
+  <h3>이어 할 스토리가 없는데 빈 카드가 뜨던 문제</h3>
+  <ul>
+    <li><b>원인</b> 서버의 <code>null</code>이 빈 본문으로 전달되면서 웹이 빈 객체로 읽었습니다. 타입 검사만으로는 드러나지 않는 차이였습니다.</li>
+    <li><b>해결</b> API를 읽는 자리에서 식별값이 없으면 <code>null</code>로 바꾸고 테스트를 더했습니다.</li>
   </ul>
 
-  <h3>상태와 데이터 패칭</h3>
-  <p>Redux · Zustand · React Query · SWR는 쓰지 않았습니다(<code>web/src</code> 전체에서 <code>git grep</code>으로 확인). 컴포넌트마다 <code>useState</code> + <code>useEffect</code>에서 <code>fetchXxx().then(set…)</code>로 부르고, 모든 요청은 <code>apiFetch</code>를 거쳐 네트워크 실패를 한국어 안내 문구로 바꿉니다. 어드민도 같은 패턴입니다. 응답 모양은 계약 파생 타입(<code>type AiMessage = AiChatApi['messages'][number]</code>)만 씁니다. 계약은 컴파일 시점만 보장하고, 런타임에는 <code>res.json()</code>을 <code>as T</code>로 읽으며 응답 검증 라이브러리는 없습니다.</p>
-
-  <!-- ============ KUJI ============ -->
-  <h2 id="kuji">2. 소비자 웹 (리얼 모드)</h2>
-
-  <div class="domain" id="k-build">
-    <h3>2-1. 리얼 모드 빌드 분리</h3>
-    <div class="stack"><span class="tag t-purple">Vite define</span><span class="tag t-gray">__REAL_MODE__</span><span class="tag t-gray">번들 검사 스크립트</span></div>
-    <p>같은 <code>main</code> 코드를 <code>VITE_REAL_MODE</code>로 두 번 빌드합니다. 일반 빌드에는 캡슐·세트·보관함·AI 코드가 들어가지 않고, 리얼 모드 빌드에만 켜집니다. PG 심사 동안 일반 번들에 이 코드가 있으면 안 된다는 스펙 조건(AC-REAL-4) 때문입니다.</p>
-    <ul>
-      <li><code>vite.config.ts</code>의 <code>define</code>이 <code>__REAL_MODE__</code>를 채우고, <code>App.tsx</code>가 <code>__REAL_MODE__ ? lazy(() => import(…)) : null</code> 식으로 그 자리에서 거릅니다. 다른 파일에서 가져온 상수로 감싸면 청크를 나누기 전에 접히지 않아 번들에 남기 때문에, 쓰는 자리에서 직접 쓰는 규칙입니다.</li>
-      <li><code>dropRealOnlyPublic</code> 플러그인이 운영 빌드면 캡슐 기계 이미지 3장과 <code>lottie/</code>를 지웁니다.</li>
-      <li>번들 검사 스크립트(<code>.mjs</code>)가 일반 빌드 <code>dist</code>의 <code>.js/.html</code>에 AI·캡슐 관련 API 경로와 탭 이름 같은 표지가 있으면 <code>exit(1)</code>로 배포를 막습니다. 일반 배포 워크플로가 빌드 직후 돌립니다.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-chat">
-    <h3>2-2. AI 1:1 채팅 화면</h3>
-    <div class="stack"><span class="tag t-green">SSE 스트리밍</span><span class="tag t-gray">ai-chat.tsx</span><span class="tag t-gray">ai-chat-view.ts</span></div>
-    <p>캐릭터 목록·상세·대화방·대화 화면입니다. 답은 SSE로 흘러오고, 캐릭터 응답에는 상품·후기·주식·덕질·사주 카드가 붙습니다. AI 관련 tsx 12파일 4,693줄, CSS 4파일 4,414줄입니다.</p>
-    <ul>
-      <li><b>스트리밍</b>: <code>streamAiEvents()</code>가 <code>fetch</code> + <code>res.body.getReader()</code> + <code>TextDecoder</code>로 SSE를 직접 읽고, <code>\n\n</code>로 끊어 <code>token</code>·<code>done</code>·<code>error</code> 이벤트를 처리합니다. 1:1 채팅과 스토리챗이 같이 씁니다.</li>
-      <li><b>낙관적 표시</b>: 사용자가 보낸 말을 <code>tmp-</code> id로 먼저 화면에 붙이고, 답이 끝나면 메시지를 다시 읽습니다.</li>
-      <li><b>입어보기 사진</b>: 서버가 비동기로 만들기 때문에 기다리는 요청이 있으면 3초 간격으로 상태를 보고(중첩 호출 방지 플래그, 언마운트 때 정리), 끝나면 메시지·잔액·옷장을 다시 읽습니다. 결제는 사진을 기다리지 않고 <code>requestId</code>로 이어 봅니다.</li>
-      <li><b>순수 로직 분리</b>: 화면에서 계산이 필요한 부분은 <code>*-view.ts</code>로 빼서 노드 테스트로 검증합니다(<code>ai-chat-view.ts</code> 263줄, 31케이스).</li>
-      <li><b>스킬 칩</b>: 첫 메시지 전에만 스킬마다 예시 칩 최대 4개를 보이고, 답하는 중에는 숨깁니다. 스킬이 전부 주제형이면 시트 제목이 "대화 주제", 아니면 "스킬"입니다.</li>
-      <li><b>공유 주소와 뒤로 가기</b>: 캐릭터 주소로 들어오면 목록을 아래에 깔아 뒤로 가기가 목록으로 가게 합니다.</li>
-      <li><b>접근성</b>: 스트리밍 <code>aria-live</code>, 시트 공통화(<code>AiSheet</code>: Esc 닫기·포커스 가두기·복귀·<code>aria-modal</code>), 작은 버튼 눌림 영역 44px.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-saju">
-    <h3>2-3. 사주 카드와 시트</h3>
-    <div class="stack"><span class="tag t-red">ai-saju-cards.tsx</span><span class="tag t-red">ai-saju-sheet.tsx</span><span class="tag t-gray">ai-saju-view.ts</span></div>
-    <p>사주 캐릭터 청아의 원국·오행·오늘·신년·궁합 카드를 그리고, 생일·상대 생일 입력 시트를 엽니다. 계산과 문구는 서버가 정하고 웹은 표시만 합니다. 웹이 하는 계산은 오행 코드를 <code>data-el</code>로, 개수를 막대 폭으로, 날짜를 요일로 바꾸는 정도입니다(AC-SAJU-41). 실제 화면 흐름은 <a href="./takuma-saju.html">청아 플로우</a>에서 볼 수 있습니다.</p>
-    <ul>
-      <li><b>카드</b>: <code>SajuCardRow</code>의 <code>switch (card.type)</code>이 원국·오행·압축 원국·오늘·신년·궁합·생일 입력·상대 입력 8종을 그립니다. 모르는 type은 <code>knownSajuCards()</code>로 걸러 그리지 않습니다.</li>
-      <li><b>생일 입력은 시트로만</b>: <code>BirthSheet</code>(내 생일), <code>PartnerSheet</code>(궁합 상대), <code>MyBirthSheet</code>(저장된 생일 보기·지우기). 칩 동작(<code>chipAction</code>)은 생일이 없고 생일이 필요한 스킬이면 생일 시트, 생일이 있고 상대가 필요한 스킬이면 상대 시트, 그 밖은 바로 보내기입니다(AC-SAJU-36).</li>
-      <li><b>날짜 검사</b>: 웹이 직접 보는 것은 양력 날짜 존재 여부(2/30)뿐이고, 음력·범위·나이는 서버가 판단합니다. 음력→양력 미리보기는 서버에 물어보고, 생일이 주소에 남지 않게 POST 본문으로 보냅니다. 22:30~00:59면 자시 안내를 보입니다.</li>
-      <li><b>궁합 상대 생일은 저장하지 않음</b>: 상대 생일은 저장소·주소에 남지 않는다는 점을 테스트 이름으로 고정했습니다(AC-SAJU-40).</li>
-      <li><b>색만으로 구분하지 않기</b>: 오행 색은 <code>tokens.css</code>의 <code>--ai-el-*</code> 토큰으로 쓰고 글자 라벨을 함께 붙입니다. 위기 안내는 어느 캐릭터든 중립 안내 상자와 44px <code>tel:</code> 링크로 그립니다(AC-SAJU-44).</li>
-      <li><b>반응형</b>: 같은 메시지에 원국+오행 두 장이면 768px 이상에서 2열, 좁은 카드는 <code>@container (max-width: 254px)</code>로 구분점·음양 표기를 숨깁니다.</li>
-      <li><b>테스트</b>: <code>ai-saju-view.test.mjs</code> 22케이스. 서버가 만든 응답을 고정한 샘플(<code>ai-saju-sample.json</code>, 시험용 값)을 SSR로 렌더해 HTML을 검사하고, 소스·CSS를 정규식으로 읽어 구조를 확인합니다.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-cards">
-    <h3>2-4. 스킬·주식·덕질·단골 수첩 카드</h3>
-    <p>캐릭터 관심사별로 카드 종류가 달라서, 서버가 준 JSON을 타입별 컴포넌트로 그립니다. 금액 표기와 차트 좌표 같은 계산은 순수 함수로 분리해 테스트합니다.</p>
-    <ul>
-      <li><b>주식 카드</b>(<code>ai-stock-cards.tsx</code>): 적금·용어(O/X 퀴즈)·차트·환율·캘린더·스토리 카드. 차트는 외부 라이브러리 없이 SVG 경로를 직접 만듭니다(<code>sparklinePath</code>, <code>candleLayout</code>). 카드 푸터에 "투자 권유가 아니에요 · 기사 시점 기준이에요" 면책을 고정으로 붙이고, 퀴즈 정답은 별도 응답으로만 받습니다.</li>
-      <li><b>덕질 카드</b>(<code>ai-otaku-cards.tsx</code>): 장소·코스·굿즈 카드. 몰 주소는 정해진 도메인으로 시작할 때만 링크로 그리고, 장소 상세의 "물어보기"는 입력 초안만 채우고 자동 전송하지 않습니다(AC-OTAKU-11).</li>
-      <li><b>단골 수첩</b>(<code>ai-regular.tsx</code>): 방에 들어올 때 머리 카드(쪽지·오늘의 한 마디·이어서 칩)를 그리고, 같은 날 재입장은 44px 한 줄로 접습니다. 등급은 색 대신 글자와 모양으로 구분합니다(AC-REG-27).</li>
-      <li><b>입어보기·옷장</b>: <code>ai-try-on.tsx</code>, <code>ai-wardrobe.tsx</code>.</li>
-      <li><b>외부 링크</b>: 판매처로 나가는 링크는 서버를 거쳐 클릭 기록을 남기게 하고 주소를 받아 엽니다(AC-SHOP-15, 34).</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-story">
-    <h3>2-5. 연재 스토리챗과 투표</h3>
-    <p><code>ai-story.tsx</code>(828줄)와 <code>ai-story-vote.tsx</code>(378줄)가 챕터 플레이와 후보 투표를 맡고, 판단 로직은 <code>ai-story-view.ts</code>(504줄, 55케이스, 가장 큰 테스트)에 모았습니다.</p>
-    <ul>
-      <li><b>말풍선 변환</b>(<code>messageBubbles</code>): 서버 메시지의 구간을 내레이션·장면·등장인물·단역·사용자·가림 말풍선으로 바꿉니다. 같은 화자가 이어 말하면 한 말풍선으로 묶고, 표정 이미지가 바뀌면 나눕니다.</li>
-      <li><b>플레이 상태</b>(<code>playState</code>): 이름 입력 필요·진행·종료·마감·빈 마감 5가지로 입력창과 이어서·다시 생성 노출을 정합니다.</li>
-      <li><b>호감도·턴</b>: 메인 상대역만, 0~100으로 묶어 한 턴 전후 변화를 <code>+N</code>으로 보입니다. 30턴 전에는 결말이 없고 30~54턴은 결말 구간, 55턴부터 남은 턴을 알립니다.</li>
-      <li><b>수위 규칙</b>: 규칙에 걸린 말은 "수위 규칙에 걸려 전하지 않은 말 · 차감 없음"으로 바꿔 보이고, 가려진 응답은 다시 생성할 수 없습니다(AC-STPOL-2, 6).</li>
-      <li><b>투표</b>: 문구는 서버가 준 결과 종류와 후보 수 비교로만 정합니다. 후보를 올리려면 이용 허락과 이야기 공개 동의 둘 다 받아야 버튼이 켜지고, 마감 전에는 챕터를 끝낸 사람만 남의 이야기를 읽습니다(AC-VOTE-21, 25~27).</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-pay">
-    <h3>2-6. 결제 화면</h3>
-    <div class="stack"><span class="tag t-orange">PortOne V2 브라우저 SDK</span><span class="tag t-gray">pay-request.ts</span></div>
-    <p>PortOne 결제창을 열고, 돌아온 주소(<code>/pay/success|fail</code>)에서 서버에 승인을 요청합니다. 승인 금액은 웹이 보내지 않고 <code>{ paymentId }</code>만 보냅니다. 금액 검증 같은 서버 쪽은 <a href="./backend-takuma.html">백엔드 페이지</a>를 참고해 주세요.</p>
-    <ul>
-      <li><b>결제수단 조립을 순수 함수로</b>: <code>buildRequestPaymentArgs</code>가 카드는 <code>CARD</code>, 간편결제(카카오페이·PAYCO·SSGPAY)는 <code>EASY_PAY</code> + <code>easyPayProvider</code>로 바꿉니다. 공급자가 없으면 에러를 내고, 간편결제는 사용 가능 수단 목록을 보내지 않습니다(보내면 SSGPAY 카드·머니 결제가 막힘). 테스트 3케이스(AC-LIVE-3).</li>
-      <li><b>결과 화면</b>: <code>PayResult</code>가 결제 번호 접두사로 주문 종류를 가르고, PortOne이 실패도 성공 주소로 보낼 수 있어 <code>code</code> 쿼리가 있으면 실패 화면으로 처리합니다.</li>
-      <li>구매자 이메일이 없으면 결제 전에 막고 다시 로그인을 안내하며, 주문명은 서버가 준 값을 웹에서 늘리지 않습니다.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="k-style">
-    <h3>2-7. 스타일 방식</h3>
-    <ul>
-      <li>CSS 모듈·CSS-in-JS·Tailwind 없이 평문 CSS를 씁니다. <code>styles/tokens.css</code>(71줄)의 변수를 쓰고 화면 CSS에 <code>#hex</code> 값을 직접 쓰지 않는 규칙이며, 사주 CSS는 테스트가 <code>#hex</code> 부재를 검사합니다(AC-SAJU-42).</li>
-      <li>기능별 CSS(<code>ai-chat.css</code> 1,977줄, <code>ai-story.css</code> 1,193줄, <code>ai-saju.css</code> 778줄, <code>ai-regular.css</code> 466줄)는 해당 컴포넌트에서 import합니다.</li>
-      <li>크롬은 <code>web/src/ui</code> 배럴(<code>AppBar</code>, <code>IconButton</code>, <code>UnderlineTabs</code>, <code>BottomCta</code> 등)만 씁니다.</li>
-      <li>AI 화면은 다크 팔레트입니다. 쉘에 <code>is-ai</code> 클래스를 붙여 켭니다(커밋 <code>634815c</code> "AI 화면 다크 개편").</li>
-      <li>브라우저 기본 <code>confirm</code> 대신 <code>askConfirm</code>(React에 기대지 않는 순수 상태 + 구독자 <code>Set</code>, <code>ConfirmHost</code>를 <code>main.tsx</code>에 한 번 붙임, 테스트 6케이스)을 씁니다.</li>
-    </ul>
-  </div>
-
-  <!-- ============ ADMIN ============ -->
-  <h2 id="admin">3. 어드민</h2>
-
-  <div class="domain" id="a-story">
-    <h3>3-1. 스토리·등장인물·챕터 관리</h3>
-    <p>슈퍼 어드민이 스토리·등장인물·챕터를 만들고, 챕터를 예정 → 진행 → 마감 → 종료로 넘기고, 마감된 챕터의 후보를 숨기거나 당선으로 지정합니다. 화면 파일 11개 1,407줄이고 AI 관련 라우트가 16개입니다.</p>
-    <ul>
-      <li><b>화면 규칙</b>(<code>ai-story-rules.ts</code>, 166줄): 서버 규칙을 화면에서 먼저 막기 위해 따라 한 순수 함수입니다. 마감 연장 1~30일 정수, 명장면 최대 3개와 키 패턴·중복 금지, 주인공(MAIN)은 시트·말투·기본 표정 필수, 참고 이미지 6장까지, 고정 축 1개 이상 같은 검사가 있습니다. 서버가 최종 판단하므로 화면을 통과해도 서버 오류 메시지는 그대로 보여 줍니다.</li>
-      <li><b>챕터 상세</b>: 다음 상태 버튼, 마감일 연장, 명장면 편집, 열린 슬롯 값 입력, 참여자·완주자·유저 턴 통계, 마감·종료 챕터의 투표 섹션.</li>
-      <li><b>투표 섹션</b>: 후보 표(순위·제목·닉네임·좋아요·신고·상태)에서 숨기기·당선 지정을 하고, 끝나면 목록과 챕터를 다시 읽습니다.</li>
-      <li><b>확인창 문구 분기</b>: 당선·운영자 픽 확인창은 1위가 아닌 후보, 직접 입력한 슬롯 값을 덮어쓰는 경우, 기준 미만 후보 3가지로 나뉩니다. 당선 후보를 숨길 때는 효과를 "당선 취소(슬롯·줄거리 비움)"와 "이야기 유지, 크레딧·칭호만 제거" 두 가지로 안내하고, 숨김 해제는 당선을 되돌리지 않는다고 명시합니다(AC-VOTE-38).</li>
-      <li><b>종료 전 막기</b>: 후보가 없거나 기준 미만이면 운영자가 슬롯 값을 직접 입력하거나 후보를 고르기 전에는 종료 버튼이 비활성입니다.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="a-mod">
-    <h3>3-2. 수위·금칙어, AI 경제 관리</h3>
-    <ul>
-      <li><b>수위</b>(<code>pages/ai-moderation</code>, 4파일 336줄): 금칙어 목록에서 켜기·끄기, 등록, 차단 기록(유저 번호 검색, 50건씩 "더 보기"). 켜면 서버에 바로 반영된다고 알립니다. 늦게 도착한 응답은 <code>alive</code> 플래그로 버립니다.</li>
-      <li><b>경제 일정</b>(<code>pages/ai-econ</code>, 2파일 229줄): 주식 카드용 경제 일정을 등록·수정합니다. 이름 1~100자, 출처 링크는 <code>https://</code>로 시작하고 500자 이하만 허용합니다.</li>
-    </ul>
-  </div>
-
-  <div class="domain" id="a-role">
-    <h3>3-3. 점주 / 슈퍼 구분</h3>
-    <ul>
-      <li><code>nav.ts</code> 메뉴 35개에 <code>superOnly</code>·<code>shopVisible</code> 플래그를 두고, 슈퍼는 전체, 점주는 <code>shopVisible</code>만 봅니다. 시작 화면은 슈퍼 <code>/dashboard</code>, 점주 <code>/products</code>입니다.</li>
-      <li>라우터는 세션이 없으면 <code>/</code>로, 점주가 허용 경로 밖으로 가면 홈으로 보냅니다. 슈퍼 전용 라우트 33개는 <code>SuperOnly</code>가 감싸고 AI 라우트 16개가 모두 여기에 듭니다. 라우트는 전체 47개입니다.</li>
-      <li>세션은 <code>localStorage</code>에 토큰과 관리자 요약을 저장하고, 401을 받으면 세션을 지웁니다.</li>
-      <li>이 가드는 화면의 접근 제어입니다. 같은 권한을 서버가 강제하는지는 <a href="./backend-takuma.html">백엔드 페이지</a>를 참고해 주세요.</li>
-    </ul>
-  </div>
-
-  <!-- ============ CONTRACT ============ -->
-  <h2 id="contract">4. API 계약과 타입체크</h2>
-  <p>백엔드가 <code>pnpm contract</code>를 돌리면 계약 파일이 두 웹에 복사되고, 두 웹의 <code>tsc -b</code>가 어긋난 곳을 알려 줍니다.</p>
-  <div class="flow">
-    <div class="step"><div class="n" style="background:#e7f3f8">1</div><div class="b"><b>컨트롤러 → 계약 타입</b>백엔드의 <code>*.contract.ts</code>가 <code>Api&lt;Controller&gt;</code>로 핸들러 이름 → 반환 타입을 매핑합니다.</div></div>
-    <div class="step"><div class="n" style="background:#fbecdd">2</div><div class="b"><b>생성·복사</b><code>pnpm contract</code>(<code>contract-gen.cjs</code>)가 TypeScript 컴파일러 API로 타입을 끝까지 펼쳐 다른 파일을 import하지 않는 파일로 쓰고, <code>gacha-kuji/web/src/contract/</code>와 <code>gacha-admin/src/contract/</code>에 복사합니다. "자동 생성 파일. 직접 고치지 않는다" 헤더가 붙습니다.</div></div>
-    <div class="step"><div class="n" style="background:#edf3ec">3</div><div class="b"><b>웹 타입체크</b>두 웹 모두 <code>tsc -b</code>가 PR 체크와 빌드(<code>tsc -b &amp;&amp; vite build</code>)에 들어 있어, 필드가 바뀌면 그 필드를 쓰는 곳이 컴파일 오류로 드러나고 배포 빌드도 실패합니다.</div></div>
-  </div>
+  <h2 id="quality">품질과 접근성</h2>
   <ul>
-    <li>세 레포의 계약 파일은 16개씩이고, <code>ai-chat.ts</code>·<code>ai-story.ts</code>·<code>admin.ts</code> 세 개를 <code>shasum</code>으로 대조하니 해시가 모두 같았습니다.</li>
-    <li>새 컨트롤러가 계약 밖으로 새지 않게 <code>uncoveredControllers()</code>가 계약에 없는 컨트롤러를 오류로 막고, <code>pnpm contract:check</code>가 백엔드 CI에 있습니다. 옆 레포 복사본의 일치는 CI가 아니라 로컬 훅이 봅니다.</li>
-    <li>어드민은 <code>AiStoryAdminApi['setStatus']</code>처럼 핸들러 이름으로 응답 타입을 파생하고, 요청 본문 타입도 응답 타입에서 <code>Pick</code>으로 뽑아 씁니다.</li>
+    <li><b>테스트</b> 화면에서 판단 로직을 순수 함수로 떼어 테스트합니다. 기능마다 완료 조건을 먼저 적고, 조건 번호를 테스트 이름에 달아 빠진 것을 자동으로 찾습니다.</li>
+    <li><b>PR 검사</b> 테스트, 타입 검사, 린트를 통과해야 머지합니다. 어드민은 배포 뒤 새 번들이 실제 주소에서 받아지는지까지 확인합니다.</li>
+    <li><b>키보드와 화면 낭독기</b> 아래에서 올라오는 창은 Esc로 닫히고, 초점을 안에 가뒀다가 닫으면 원래 자리로 돌려줍니다. AI 답은 <code>aria-live</code>로 알립니다.</li>
+    <li><b>색에만 기대지 않기</b> 오행과 등급은 색과 함께 글자나 모양으로도 구분합니다.</li>
   </ul>
+  <p>서버의 결제 검증과 권한 처리는 <a href="./backend-takuma.html">백엔드</a>, 배포 구성은 <a href="./infra-takuma.html">인프라</a>에 정리했습니다.</p>
 
-  <!-- ============ TEST / DEPLOY ============ -->
-  <h2 id="test">5. 테스트 · 배포</h2>
-  <h3>테스트</h3>
-  <table>
-    <tr><th>소비자 웹</th><td>Node 내장 <code>node --test</code>, <code>*.test.mjs</code> 20파일 184케이스. 순수 로직은 <code>*-view.ts</code>로 빼서 단위 테스트하고, 화면은 Vite <code>createServer</code>(SSR)로 로드해 <code>renderToStaticMarkup</code> HTML과 소스 정규식으로 검사합니다. 스펙 완료 조건마다 테스트 이름에 <code>[AC-…]</code>를 달고(약 153회, 정규식 근사값), 백엔드의 <code>pnpm spec:check</code>가 대조합니다. 케이스가 많은 파일은 ai-story-view 55, ai-chat-view 31, ai-saju-view 22입니다.</td></tr>
-  </table>
-  <h3>배포</h3>
-  <table>
-    <tr><th></th><th>소비자 웹(운영)</th><th>리얼 모드</th><th>어드민</th></tr>
-    <tr><th>워크플로</th><td><code>web-deploy.yml</code></td><td><code>web-real.yml</code></td><td><code>deploy.yml</code></td></tr>
-    <tr><th>빌드</th><td><code>npm ci</code> → <code>npm test</code> → <code>npm run build</code> → 번들 검사</td><td><code>npm ci</code> → <code>npm run build</code> (<code>VITE_REAL_MODE=true</code>)</td><td><code>pnpm install --frozen-lockfile</code> → <code>pnpm build</code></td></tr>
-    <tr><th>업로드</th><td>S3 sync + CloudFront 무효화, AWS OIDC 역할</td><td>S3 sync <code>--delete</code> + 무효화</td><td>운영 웹과 같은 캐시 정책</td></tr>
-    <tr><th>배포 후 smoke</th><td>있음(새 <code>index.html</code>의 JS 번들이 공개 주소에서 받아질 때까지 10초 × 18회 재시도)</td><td><b>없음</b></td><td>있음(같은 방식)</td></tr>
-  </table>
-  <p>리얼 모드 배포(<code>web-real.yml</code>)는 해시된 <code>assets/</code>를 <code>immutable</code> 캐시, <code>index.html</code>은 <code>no-cache</code>로 올립니다. PR 체크는 소비자 웹이 <code>npm test</code> → <code>npx tsc -b</code> → <code>npm run lint</code>, 어드민이 <code>pnpm exec tsc -b</code> → <code>pnpm lint</code>입니다. GitHub 무료 요금제라 main 보호 규칙을 걸 수 없어, <code>merge-gate</code> 훅이 check를 통과한 PR만 머지하게 막습니다.</p>
-
-  <!-- ============ TROUBLE ============ -->
-  <h2 id="trouble">6. 문제 해결 사례</h2>
-  <p class="muted">커밋 메시지에 원인과 해결이 적힌 것만 골랐습니다.</p>
-
-  <details open>
-    <summary>① 일반 번들에 리얼 모드 문구가 남아 있던 문제</summary>
-    <div>
-      <p><b>문제</b> 유나 장소 문의 버튼이 실행 시점 플래그 검사로 감춰져 있어, 일반 번들에 버튼 문구와 AI 캐릭터 호출 경로가 남아 있었습니다(<code>046a923</code>, 2026-12-18).</p>
-      <p><b>해결</b> 버튼을 <code>ai-place-ask.tsx</code>로 옮기고 빌드 시점 조건일 때만 불러오게 바꿨습니다. 번들 검사 스크립트가 같은 종류의 누락을 배포 전에 막습니다.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>② 데스크톱에서 용어 카드가 126px로 찌그러진 문제</summary>
-    <div>
-      <p><b>문제</b> 카드 3열 규칙(768px~)이 900px 이상 화면의 430px 폰 틀과 겹쳐 카드가 126px로 줄었습니다(<code>4a838d0</code>, #105).</p>
-      <p><b>해결</b> 폰 틀 조건에서는 3열 규칙을 빼도록 고쳤습니다. 같은 커밋에서 오늘의 한 마디 중복과 "오늘 처음" 문구도 정리했습니다.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>③ 1280px 이상에서 스토리 그림이 폰 틀 위에 겹친 문제</summary>
-    <div>
-      <p><b>문제</b> 화면 왼쪽에 <code>position: fixed</code>로 붙이는 규칙이 기존 앱의 680px 가운데 열을 전제로 한 것이라, 폰 틀 구조에서는 겹쳤습니다(<code>367b08f</code>).</p>
-      <p><b>해결</b> 전제가 사라진 규칙을 삭제했습니다(−16줄).</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>④ 이어서 하기에 빈 카드가 뜨던 문제</summary>
-    <div>
-      <p><b>문제</b> 백엔드가 <code>null</code>을 빈 본문으로 보내 웹이 빈 객체로 읽었고, 그래서 빈 카드가 떴습니다(<code>5ebbaff</code>).</p>
-      <p><b>해결</b> <code>continueOrNull</code>이 <code>runId</code>가 없으면 <code>null</code>로 처리하도록 하고 테스트를 더했습니다.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>⑤ 결제수단별 SDK 방식을 맞추며 겪은 시행착오와 정리</summary>
-    <div>
-      <p><b>문제</b> 이니시스 V2 필수값(구매자 이메일·전화) 누락으로 "참여하기가 멈춰 보이던" 문제(<code>25e6504</code>), 승인 거절·미결제인데도 캡슐 머신 UI가 남던 문제(<code>6425c6d</code>)를 고쳤고, 2026-11-23 하루에는 결제수단별 SDK 방식을 바꾸는 커밋이 연달아 있었습니다(카카오페이는 V2, 토스페이는 <code>checkoutPage</code> 방식, 간편결제가 채널 목록 없이 죽던 문제, PC 토스페이 취소 시 빈 화면 → 팝업 등).</p>
-      <p><b>해결</b> 2026-12-18 나이스 간편결제 도입(<code>cf49726</code>)에서 수동 DOM 조립과 수단별 분기를 순수 함수 <code>pay-request.ts</code>로 정리하고 테스트를 더했습니다(+259/−276줄, 11개 파일).</p>
-      <p><b>되돌림</b> 2026-12-19에 PC 카드 결제창을 팝업으로 바꿨다가(<code>375b258</code>) 되돌렸습니다(<code>81e46d2</code>). 커밋 본문에 따르면 KB Pay의 카카오 로그인 차단은 결제창 방식과 무관했고, 팝업은 효과 없이 차단 위험만 있어 PG 기본 방식으로 복귀했습니다.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>⑥ 브라우저 기본 confirm을 자체 확인창으로 교체</summary>
-    <div>
-      <p>기본 <code>confirm</code>을 <code>askConfirm</code>으로 바꿨습니다(<code>bb7f64b</code>, #70). 상태를 React에 기대지 않는 순수 저장소로 두어 테스트 6케이스로 검증합니다.</p>
-    </div>
-  </details>
-
-  <!-- ============ PRINCIPLE ============ -->
-  <h2 id="principle">7. 일하는 방식</h2>
-  <div class="quote">서버가 정한 것은 웹이 짐작하지 않고, 판단이 필요한 로직은 화면에서 빼서 테스트합니다.</div>
-  <ul>
-    <li><b>스펙과 완료 조건</b>: 새 기능은 스펙을 먼저 적고 완료 조건(AC)을 확인받은 뒤 구현합니다. AC마다 테스트 이름에 <code>[AC-…]</code>를 달아 <code>spec:check</code>가 대조합니다.</li>
-    <li><b>규칙을 저장소에 둠</b>: 레포마다 <code>.claude/rules</code>(웹 규칙, 어드민 화면 규칙), <code>check</code>·<code>screen</code> 같은 스킬, 위험 명령 차단·머지 게이트·종료 시 검증 훅을 둡니다. 커밋에는 Claude와 Cursor 공동 작성 기록이 남아 있으며, 소비자 웹 224개·어드민 64개 커밋 이력 안에서 AI 팀원들과 함께 만들었습니다. 자세한 방식은 <a href="./index.html#harness">하네스 소개</a>를 참고해 주세요.</li>
-  </ul>
-
-  <p class="muted" style="margin-top:40px">※ 수치는 gacha-kuji · gacha-admin <code>origin/main</code> 기준입니다(2026-12-19). 테스트·빌드는 실행하지 않고 코드와 커밋만 읽었습니다. 서버 쪽 사실(권한 강제, 결제 금액 검증)은 <a href="./backend-takuma.html">백엔드 페이지</a>를 참고해 주세요.</p>
-  <footer class="muted" style="margin-top:24px">© gamars80 · gamars-portfolio</footer>
+  <p class="muted" style="margin-top:40px">2026년 12월 23일 코드 기준</p>
+  <p class="muted">© gamars80 · gamars-portfolio</p>
 </div>
 </body>
 </html>
