@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기형남 · 타쿠마 리얼 모드 소개서</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="캡슐 상품과 세트 상품을 파는 온라인 가게 타쿠마를 실제 화면으로 소개합니다.">
+<style>
+:root{--ink:#14203d;--soft:#465069;--sky:#5bc8f5;--sky-pale:#e6f6ff;--blue:#0070ad;--red:#d4251e;--yellow:#ffd84a;--navy:#1d2540;--line:#dfe4ec;--wrap:1200px;--gut:max(20px,calc((100vw - var(--wrap))/2))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);background:#fff;font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:18px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+::selection{background:#ffd84a;color:#14203d}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #0070ad;outline-offset:3px}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+p{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.03em;line-height:1.22;font-weight:800}
+h1{font-size:clamp(38px,4.7vw,66px);line-height:1.16}
+h2{font-size:clamp(31px,3.7vw,50px)}
+h3{font-size:clamp(22px,2vw,28px)}
+h4,.lanes h3{font-size:20px;line-height:1.4;font-weight:750;letter-spacing:-.01em}
+.band{padding:120px var(--gut)}
+.text{max-width:33em}
+.text p+p{margin-top:12px}
+h2+.text,h2+p{margin-top:22px}
+.small{margin-top:20px;font-size:15px;line-height:1.65;color:var(--soft);max-width:40em}
+figcaption,.cap p{font-size:16px;line-height:1.6;color:var(--soft)}
+figcaption{margin-top:16px}
+/* 화면 한 장. --t 위에서 잘라 낸 높이, --h 보이는 높이(390 폭 기준) */
+.shot{--t:0;--h:844;display:block;position:relative;width:100%;padding:0;margin:0;border:5px solid #18213a;border-radius:clamp(20px,9.5%,34px);border-radius:30px;background:#fff;overflow:hidden;aspect-ratio:390/var(--h);box-sizing:content-box;width:calc(100% - 10px);cursor:zoom-in;font:inherit;box-shadow:0 18px 40px -12px rgb(20 32 61/.28)}
+.shot img{display:block;width:100%;height:auto;margin-top:calc(var(--t)/390*-100%)}
+.shot.clip{border:1px solid #cfd6e2;width:calc(100% - 2px);border-radius:18px;box-shadow:0 10px 28px -12px rgb(20 32 61/.22)}
+.shot.missing{background:#e3e6ec;cursor:default;border-color:#c3c9d4;box-shadow:none}
+.shot.missing img{display:none}
+.shot.missing::after{content:attr(data-cut) " 화면 자리";position:absolute;inset:0;display:grid;place-items:center;color:#4a5263;font-size:16px;font-weight:700}
+.no{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;vertical-align:1px}
+/* 표지 */
+.cover{background:var(--sky);padding:0 var(--gut);overflow:hidden;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.brand{min-height:44px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+.mark{width:36px;height:36px;display:block}
+.top nav{display:flex;gap:6px}
+.top nav a{padding:10px 14px;min-height:44px;font-size:16px;font-weight:650;text-decoration:none;border-radius:12px}
+.top nav a:hover{background:rgb(255 255 255/.45)}
+.cover-in{display:grid;grid-template-columns:minmax(0,1fr) 610px;gap:48px;height:596px}
+.cover-copy{padding-top:60px}
+.cover-copy p{margin-top:24px;font-size:20px;max-width:25em}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 24px;border-radius:14px;font-size:17px;font-weight:750;text-decoration:none;background:#fff;color:var(--ink)}
+.btn.main{background:var(--red);color:#fff}
+.btn:hover{text-decoration:underline}
+.trio{position:relative}
+.trio .shot{position:absolute}
+.trio .shot:nth-child(1){width:310px;left:150px;top:26px;z-index:2}
+.trio .shot:nth-child(2){width:244px;left:-14px;top:170px}
+.trio .shot:nth-child(3){width:244px;right:-14px;top:110px}
+/* 한눈에 */
+.look{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px}
+.look>header{grid-column:1/6}
+.flow{grid-column:7/13;align-self:end;display:flex;align-items:center;gap:14px;font-weight:750;font-size:19px;white-space:nowrap}
+.flow li{display:flex;align-items:center;gap:14px}
+.flow .arrow{color:#18a9ea;width:32px;flex:none}
+.flow .ends{display:grid;gap:4px;line-height:1.5}
+.look figure{margin-top:64px}
+.look figure:nth-of-type(1){grid-column:1/5}
+.look figure:nth-of-type(2){grid-column:5/9}
+.look figure:nth-of-type(3){grid-column:9/13}
+.arrow{width:40px;height:16px;display:block}
+/* 캡슐 */
+.capsule{background:linear-gradient(#e6f6ff,#fff 62%)}
+.cap-top{display:grid;grid-template-columns:minmax(0,1fr) 300px 300px;gap:40px;align-items:start}
+.cap-top>div{align-self:center}
+.cap-top figure:last-child{margin-top:96px}
+.proc-h{margin-top:112px}
+.steps{display:grid;gap:28px;margin-top:36px}
+.steps.four{grid-template-columns:repeat(4,1fr)}
+.steps .cap{margin-top:18px}
+.cap p{margin-top:4px}
+.capsule .no{background:linear-gradient(#18a9ea 50%,#fff 50%);background:#0070ad;color:#fff}
+/* 세트 */
+.set{background:var(--yellow);overflow:clip}
+.set .small,.set figcaption,.set .cap p{color:#4b4220}
+.set-top{display:grid;grid-template-columns:320px 320px minmax(0,1fr);gap:40px;align-items:center}
+.set-top>div{order:3}
+.set .no{background:var(--red);color:#fff;border-radius:7px;width:34px;-webkit-mask:radial-gradient(circle 4px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 4px at 0 50%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 4px at 100% 50%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+.ticket{position:relative;margin-top:64px;padding:56px 64px;background:#fff;border-radius:28px}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:var(--yellow)}
+.ticket::before{left:-22px}.ticket::after{right:-22px}
+.ticket .steps{margin-top:0;gap:36px}
+.set .ticket .cap p{color:var(--soft)}
+/* 보관함 */
+.box{display:grid;grid-template-columns:340px minmax(0,1fr);gap:112px;align-items:center}
+.can{margin-top:40px;border-collapse:collapse;width:100%;max-width:560px;font-size:17px}
+.can th,.can td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}
+.can thead th{font-size:15px;color:var(--soft);font-weight:600}
+.can th:first-child{padding-left:0}
+.yes{font-weight:750;color:var(--blue)}.nope{color:var(--soft)}
+/* 교환 */
+.swap{background:linear-gradient(115deg,#1d2540,#1b4766 72%,#17618b);color:#fff}
+.swap .text,.swap .small,.swap .cap p,.swap .done p{color:#d5e6f3}
+.swap :focus-visible{outline-color:#7fd8ff}
+.swap-h{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end}
+.swap-h .text{margin:0}
+.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:56px;margin-top:64px}
+.lanes li{position:relative}
+.lanes .me{margin-top:72px}
+.who{display:flex;align-items:center;width:max-content;min-height:34px;margin-bottom:14px;padding:0 14px;border-radius:17px;font-size:16px;font-weight:800;background:#fff;color:var(--navy)}
+.me .who{background:#7fd8ff}
+.lanes .arrow{position:absolute;left:-48px;top:300px;color:#7fd8ff}
+.swap .no{background:#7fd8ff;color:var(--navy)}
+.swap .shot{border-color:#0c1226}
+.lanes .cap{margin-top:18px}
+.done{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:80px;align-items:center;margin-top:88px}
+.done .small{margin-top:16px}
+.done .text{margin-top:12px}
+/* 포인트와 택배 */
+.point{display:grid;grid-template-columns:minmax(0,1fr) 280px 280px;gap:40px;align-items:center}
+.point figure:last-child{margin-top:72px}
+.ship{background:var(--sky-pale);display:grid;grid-template-columns:320px minmax(0,1fr);gap:112px;align-items:center}
+.fee{margin-top:36px;max-width:520px;border-top:2px solid var(--ink)}
+.fee div{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid #b9d9ea;font-size:18px}
+.fee dd{font-weight:800;font-size:22px;white-space:nowrap}
+/* 바로구매 */
+.retail{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:96px;align-items:center}
+.retail .wide{margin-top:44px;max-width:600px}
+/* 지도 */
+.map{background:#dcf2e3}
+.map-in{display:grid;grid-template-columns:400px minmax(0,1fr) 300px;gap:56px;align-items:end}
+.map-side{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.map .small,.map figcaption{color:#3b5547}
+/* 프로필 */
+.mine{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:112px;align-items:center}
+.alerts{margin-top:36px;max-width:520px}
+.alerts li{display:flex;gap:14px;align-items:center;padding:16px 0;border-top:1px solid var(--line);font-weight:700}
+.alerts svg{width:24px;height:24px;flex:none;color:var(--blue)}
+/* 비교표 */
+.compare{background:#f3f5f9}
+.cmp{width:100%;margin-top:44px;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.55}
+.cmp th,.cmp td{padding:18px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #d5dbe6}
+.cmp col:first-child{width:22%}
+.cmp thead th{font-size:22px;font-weight:800;border-bottom:2px solid var(--ink)}
+.cmp tbody th{font-weight:600;color:var(--soft);padding-left:0}
+.cmp thead th:first-child{padding-left:0;font-size:16px;font-weight:600;color:var(--soft);vertical-align:bottom}
+/* 끝 */
+.start{background:var(--red);color:#fff;padding-block:96px 48px}
+.start :focus-visible{outline-color:#fff}
+.start .links{margin-top:32px}
+.start footer{margin-top:88px;padding-top:24px;border-top:1px solid rgb(255 255 255/.4);font-size:15px;max-width:none}
+/* 크게 보기 */
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;overflow:visible}
+dialog::backdrop{background:rgb(12 18 38/.82)}
+dialog .shot.shot{cursor:default;width:min(calc(100vw - 48px),calc((100dvh - 110px)*390/var(--h)),460px);border-radius:30px}
+dialog .close{display:block;margin:14px auto 0;min-height:44px;padding:0 24px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.trio .shot{animation:rise .8s cubic-bezier(.16,1,.3,1) both}.trio .shot:nth-child(2){animation-delay:.08s}.trio .shot:nth-child(3){animation-delay:.14s}@keyframes rise{from{transform:translateY(56px)}}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:1240px){:root{--gut:32px}.cover-in{grid-template-columns:minmax(0,1fr) 480px}.trio .shot:nth-child(1){left:95px;width:280px}.trio .shot:nth-child(2),.trio .shot:nth-child(3){width:200px}.look>header,.flow{grid-column:1/-1}.flow{margin-top:36px}.set-top{grid-template-columns:1fr 1fr}.set-top>div{grid-column:1/-1;order:0}.cap-top{grid-template-columns:1fr 1fr}.cap-top>div{grid-column:1/-1;padding-top:0}.cap-top figure{max-width:340px}.box,.ship,.retail,.mine{gap:56px}.map-in{grid-template-columns:1fr 1fr}.map-in>figure:last-child{display:block}.lanes{gap:28px}.lanes .arrow{display:none}}
+@media (max-width:860px){
+:root{--gut:20px}
+body{font-size:17px}
+.band{padding-block:76px}
+.top{display:block;padding:8px 0 0}.top nav{flex-wrap:wrap;gap:0;margin:2px -7px 0}.top nav a{display:flex;align-items:center;min-width:44px;justify-content:center;padding:0 7px;font-size:15px}
+.cover-in{display:block;height:auto}
+.cover-copy{padding-top:14px}
+.cover-copy p{margin-top:16px;font-size:17px}
+.links{gap:8px;margin-top:22px}
+.cover .btn{min-height:48px;padding:0 15px;font-size:15.5px}
+.trio{height:430px;margin-top:32px}
+.trio .shot:nth-child(1){width:236px;left:50%;margin-left:-123px;top:0}
+.trio .shot:nth-child(2){width:176px;left:-62px;top:84px}
+.trio .shot:nth-child(3){width:176px;right:-62px;top:50px}
+.look{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.look figure{margin-top:36px}
+.look figure:nth-of-type(1){grid-column:1/-1}
+.look figure:nth-of-type(2){grid-column:1}.look figure:nth-of-type(3){grid-column:2}
+.flow{gap:8px;font-size:15.5px}.flow li{gap:8px}.flow .arrow{width:18px}
+figcaption,.cap p{font-size:15px}
+h4,.lanes h3{font-size:17px}
+.shot{border-width:4px;width:calc(100% - 8px);border-radius:24px}
+.cap-top{grid-template-columns:1fr 1fr;gap:14px;margin:0}
+.cap-top>div{margin-bottom:20px}
+.cap-top figure:last-child{margin-top:44px}
+.proc-h{margin-top:68px}
+.steps.four{grid-template-columns:1fr 1fr;gap:32px 14px;margin-top:26px}
+.steps .cap{margin-top:12px}
+.no{width:25px;height:25px;font-size:14px;margin-right:6px}.set .no{width:30px}
+.set-top{gap:14px;align-items:start}.set-top>div{margin-bottom:20px}
+.ticket{margin:44px -8px 0;padding:28px 16px;border-radius:22px}.ticket .steps{margin-top:0;gap:32px 14px}
+.ticket::before,.ticket::after{width:28px;height:28px;margin-top:-14px}.ticket::before{left:-16px}.ticket::after{right:-16px}
+.box,.ship,.retail,.mine,.done,.swap-h{grid-template-columns:minmax(0,1fr);gap:36px}
+.swap-h{gap:20px}
+.box>figure,.ship>figure,.retail>figure,.mine>figure{width:min(100%,290px);margin-inline:auto}
+.box>figure,.ship>figure{order:2}
+.can{margin-top:28px;font-size:16px}
+.lanes{grid-template-columns:1fr 1fr;gap:36px 14px;margin-top:40px}
+.lanes .me{margin-top:36px}
+.done{margin-top:56px}
+.point{grid-template-columns:1fr 1fr;gap:14px;align-items:start}.point>div{grid-column:1/-1;margin-bottom:20px}
+.point figure:last-child{margin-top:36px}
+.map-in{grid-template-columns:1fr 1fr;gap:36px 14px;align-items:start}
+.map-side{display:contents}.map-side>div{grid-column:1/-1;order:-2}.map-in>figure:first-child{order:-1;grid-column:1/-1;width:min(100%,290px);margin-inline:auto}
+.cmp{font-size:15px;margin-top:30px}.cmp th,.cmp td{padding:13px 8px}.cmp thead th{font-size:18px}.cmp thead th:first-child{font-size:14px}.cmp td:last-child,.cmp th:last-child{padding-right:0}
+.start{padding-block:72px 36px}.start footer{margin-top:56px}
+}
+.pf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;padding:0 var(--gut);background:var(--navy);color:#fff;font-size:15px}
+.pf a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.pf a:hover{text-decoration:underline}
+.pf :focus-visible{outline-color:#fff}
+</style>
+</head>
+<body>
+<div class="pf"><a href="./takuma.html">← 타쿠마 리얼 모드</a><span>개인 프로젝트 · 회사 업무 아님</span></div>
+<header class="cover">
+<div class="top"><a class="brand" href="https://real.takuma.co.kr"><svg class="mark" viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#E8382F"/><path fill="#fff" d="M15 17h42v11H43.5v37h-15V28H15V17z"/></svg>타쿠마</a>
+<nav aria-label="바로 가기"><a href="#capsule">캡슐</a><a href="#set">세트</a><a href="#box">보관함</a><a href="#swap">교환방</a><a href="#map">덕후지도</a><a href="#compare">비교표</a></nav></div>
+<div class="cover-in">
+<div class="cover-copy">
+<h1>캡슐과 세트, 온라인에서 참여하고 집에서 받아요</h1>
+<p>타쿠마는 캡슐 상품과 세트 상품을 파는 온라인 가게입니다. 웹과 앱에서 참여하고, 받은 상품은 보관함에 모았다가 택배로 받습니다.</p>
+<div class="links"><a class="btn main" href="https://real.takuma.co.kr">타쿠마 열기</a><a class="btn" href="https://apps.apple.com/kr/app/id6749282827">App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.gamars.gacha">Google Play</a></div>
+</div>
+<div class="trio"><button type="button" class="shot" data-cut="P01" style="--t:128;--h:716"><img src="./intro-takuma/P01.webp" width="390" height="844" alt="타쿠마 홈. 겨울 캡슐 모음전 배너와 캡슐, 세트, 보관함, 교환방 바로가기가 보인다" fetchpriority="high" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><button type="button" class="shot" data-cut="P04"><img src="./intro-takuma/P04.webp" width="390" height="844" alt="캡슐샵 목록. 캡슐마다 가격과 남은 개수가 보인다" fetchpriority="high" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><button type="button" class="shot" data-cut="P11"><img src="./intro-takuma/P11.webp" width="390" height="844" alt="세트 목록. 세트마다 1회 가격과 남은 상이 보인다" fetchpriority="high" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></div>
+</div>
+</header>
+<main>
+<section class="band look">
+<header><h2>한눈에 보기</h2><div class="text"><p>홈에서 캡슐, 세트, 바로 살 수 있는 상품을 함께 봅니다. 이름을 검색하면 세 가지를 한 번에 찾아 줍니다.</p><p class="small">이 소개서의 화면은 누르면 크게 볼 수 있습니다.</p></div></header>
+<ol class="flow" aria-label="이용 순서"><li>고르기</li><li><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>참여하기</li><li><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>보관함</li><li><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ends"><span>택배 받기</span><span>교환하기</span></span></li></ol>
+<figure><button type="button" class="shot clip" data-cut="P02a" style="--t:0;--h:452"><img src="./intro-takuma/P02a.webp" width="390" height="844" alt="홈의 캡슐과 세트 라인업. 바다우체국 편지 세트 1장 11,000원" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>지금 참여할 수 있는 캡슐과 세트</figcaption></figure>
+<figure><button type="button" class="shot clip" data-cut="P02b" style="--t:62;--h:452"><img src="./intro-takuma/P02b.webp" width="390" height="844" alt="홈 아래쪽. 별사탕 요정 피규어 캡슐이 33개 남았다고 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>가격과 남은 수량을 홈에서 바로 확인</figcaption></figure>
+<figure><button type="button" class="shot clip" data-cut="P03" style="--t:0;--h:452"><img src="./intro-takuma/P03.webp" width="390" height="844" alt="병아리로 검색한 결과. 캡슐 1개와 세트 2개가 나뉘어 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>&lsquo;병아리&rsquo;로 찾은 캡슐과 세트</figcaption></figure>
+</section>
+
+<section class="band capsule" id="capsule">
+<div class="cap-top">
+<div><h2>캡슐,<br>하나씩 여는 재미</h2><div class="text"><p>캡슐 하나를 결제하면 구성품 중 한 가지를 받습니다. 어떤 것을 받을지는 그때 남은 수량에 따라 정해집니다.</p><p>구성품마다 몇 개가 남았는지 결제 전에 볼 수 있습니다.</p></div><p class="small">결제하면 구성이 정해져 변심으로 취소할 수 없습니다.</p></div>
+<figure><button type="button" class="shot" data-cut="P05x"><img src="./intro-takuma/P05x.webp" width="390" height="844" alt="구름토끼 키링 캡슐 상세. 4,500원, 배송비와 보관 안내가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>구름토끼 키링, 한 개 4,500원</figcaption></figure>
+<figure><button type="button" class="shot" data-cut="P06"><img src="./intro-takuma/P06.webp" width="390" height="844" alt="구름토끼 키링의 상품 목록. 앉은 토끼, 누운 토끼, 시크릿 달토끼가 있고 88개 중 78개가 남았다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>들어 있는 구성과 남은 수량</figcaption></figure>
+</div>
+<h3 class="proc-h">결제하고 손잡이를 돌리면 열립니다</h3>
+<ol class="steps four">
+<li><button type="button" class="shot" data-cut="P07"><img src="./intro-takuma/P07.webp" width="390" height="844" alt="캡슐 결제 시트. 포인트를 쓰고 결제할 금액이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">1</span>결제하기</h4><p>포인트를 쓰거나 카드, 간편결제로 냅니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P08"><img src="./intro-takuma/P08.webp" width="390" height="844" alt="캡슐 기계 화면. 손잡이를 돌리면 열린다는 안내가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">2</span>손잡이 돌리기</h4><p>누르기 전까지 기계가 기다립니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P09"><img src="./intro-takuma/P09.webp" width="390" height="844" alt="기계 손잡이가 돌아가고 캡슐이 나오는 중" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">3</span>캡슐이 나오는 중</h4><p>기계가 돌아가며 캡슐이 나옵니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P10"><img src="./intro-takuma/P10.webp" width="390" height="844" alt="캡슐에서 나온 상품과 보관함에 담았다는 안내" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">4</span>보관함에 담기</h4><p>나온 상품은 바로 보관함에 담깁니다.</p></div></li>
+</ol>
+</section>
+
+<section class="band set" id="set">
+<div class="set-top">
+<div><h2>세트,<br>티켓을 직접 고르는 재미</h2><div class="text"><p>세트는 판 하나에 정해진 수의 티켓이 있고, 티켓마다 상품이 있습니다. 판에 남은 상품을 보고 들어갈 판을 고릅니다.</p><p>판의 마지막 티켓을 고른 사람은 라스트원상도 받습니다.</p></div><p class="small">한 번에 최대 10장까지 참여합니다. 티켓을 확정하기 전에는 전액 취소할 수 있고, 확정한 뒤에는 변심으로 취소할 수 없습니다.</p></div>
+<figure><button type="button" class="shot" data-cut="P12"><img src="./intro-takuma/P12.webp" width="390" height="844" alt="삐약 병아리 아크릴 세트 상세. 1회 8,000원, 판당 티켓 30장, 남은 티켓 139장" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>판당 티켓 수와 남은 티켓</figcaption></figure>
+<figure><button type="button" class="shot" data-cut="P12b"><img src="./intro-takuma/P12b.webp" width="390" height="844" alt="세트의 전체 판 현황. A부터 E까지 등급별 남은 수와 라스트원상이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>등급마다 남은 상품</figcaption></figure>
+</div>
+<h3 class="proc-h">한 판에는 한 번에 한 명만 들어갑니다</h3>
+<ol class="steps four">
+<li><button type="button" class="shot" data-cut="P13"><img src="./intro-takuma/P13.webp" width="390" height="844" alt="판 고르기 시트. SET 1부터 5까지 판마다 남은 상과 티켓 수가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">1</span>판 고르기</h4><p>판마다 남은 상과 티켓을 비교합니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P14"><img src="./intro-takuma/P14.webp" width="390" height="844" alt="세트 대기실. 내 앞에 1명이 있다고 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">2</span>줄 서기</h4><p>누가 있으면 차례를 기다립니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P15"><img src="./intro-takuma/P15.webp" width="390" height="844" alt="세트 대기실. 내 차례라는 안내와 남은 시간이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">3</span>내 차례</h4><p>4분 안에 결제합니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P16"><img src="./intro-takuma/P16.webp" width="390" height="844" alt="티켓 장수를 고르고 결제하는 화면" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">4</span>장수 정하고 결제</h4><p>참여할 장수를 정합니다.</p></div></li>
+</ol>
+<div class="ticket"><ol class="steps four" start="5">
+<li><button type="button" class="shot" data-cut="P17"><img src="./intro-takuma/P17.webp" width="390" height="844" alt="티켓 판에서 두 장을 고른 화면" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">5</span>티켓 고르기</h4><p>2분 안에 직접 고릅니다. 시간이 지나면 자동으로 골라집니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P18"><img src="./intro-takuma/P18.webp" width="390" height="844" alt="첫 티켓을 손으로 조금 밀어 연 화면" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">6</span>손으로 밀기</h4><p>티켓을 손으로 밀어서 엽니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P19"><img src="./intro-takuma/P19.webp" width="390" height="844" alt="끝까지 밀어 상품이 드러난 티켓" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">7</span>티켓 열림</h4><p>어떤 상품인지 바로 보입니다.</p></div></li>
+<li><button type="button" class="shot" data-cut="P20"><img src="./intro-takuma/P20.webp" width="390" height="844" alt="받은 세트 상품 결과 목록" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h4><span class="no">8</span>받은 상품 확인</h4><p>고른 티켓의 상품을 모아 봅니다.</p></div></li>
+</ol></div>
+</section>
+
+<section class="band box" id="box">
+<figure><button type="button" class="shot" data-cut="P21"><img src="./intro-takuma/P21.webp" width="390" height="844" alt="보관함. 받은 캡슐과 세트 상품이 남은 보관 기한과 함께 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure>
+<div><h2>보관함에 30일 동안 모아 두기</h2><div class="text"><p>받은 캡슐과 세트 상품은 30일 동안 보관합니다. 그 안에 택배로 받거나, 캡슐은 다른 사람과 교환할 수 있습니다.</p></div>
+<table class="can"><thead><tr><th scope="col">보관 중에 할 수 있는 것</th><th scope="col">캡슐</th><th scope="col">세트</th></tr></thead><tbody>
+<tr><th scope="row">택배로 받기</th><td class="yes">됨</td><td class="yes">됨</td></tr>
+<tr><th scope="row">교환방에서 교환</th><td class="yes">됨</td><td class="nope">안 됨</td></tr>
+<tr><th scope="row">포인트로 환급</th><td class="yes">됨</td><td class="nope">안 됨</td></tr></tbody></table>
+<p class="small">기한 안에 택배를 신청하지 않으면 보관이 끝납니다. 이때 캡슐은 포인트로 낸 금액을 뺀 결제 금액의 50%&#8288;가 포인트로 바뀌고, 세트 상품은 받을 수 없습니다.</p></div>
+</section>
+
+<section class="band swap" id="swap">
+<div class="swap-h"><h2>교환방에서 겹친 캡슐을 서로 바꾸기</h2><div class="text"><p>같은 캡슐 상품을 가진 사람끼리 구성품을 바꿀 수 있습니다. 두 사람이 번갈아 확인해야 교환이 끝납니다.</p></div></div>
+<ol class="lanes">
+<li><span class="who">상대</span><button type="button" class="shot" data-cut="P22"><img src="./intro-takuma/P22.webp" width="390" height="844" alt="상대의 화면. 바꾸고 싶은 캡슐 상품을 교환방 목록에 올리는 중" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h3><span class="no">1</span>내놓기</h3><p>바꾸고 싶은 것을 교환방에 올립니다.</p></div></li>
+<li class="me"><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="who">나</span><button type="button" class="shot" data-cut="P23"><img src="./intro-takuma/P23.webp" width="390" height="844" alt="내 화면. 상대의 상품과 바꿀 내 상품을 고르고 교환 신청을 누르기 직전" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h3><span class="no">2</span>교환 신청</h3><p>내 것 중 바꿀 상품을 골라 신청합니다.</p></div></li>
+<li><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="who">상대</span><button type="button" class="shot" data-cut="P24"><img src="./intro-takuma/P24.webp" width="390" height="844" alt="상대의 화면. 받은 신청에 수락과 거절 버튼이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h3><span class="no">3</span>수락</h3><p>받은 신청을 보고 수락하거나 거절합니다.</p></div></li>
+<li class="me"><svg class="arrow" viewBox="0 0 40 16" aria-hidden="true"><path d="M1 8h36M30 1.5 37 8l-7 6.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="who">나</span><button type="button" class="shot" data-cut="P25"><img src="./intro-takuma/P25.webp" width="390" height="844" alt="내 화면. 두 상품과 동의 문구를 보고 최종 확인하는 중" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><div class="cap"><h3><span class="no">4</span>최종 확인</h3><p>두 상품을 다시 보고 확인합니다.</p></div></li>
+</ol>
+<div class="done"><div><h3>교환이 끝나면 서로의 상품이 바뀝니다</h3><p class="small">신청은 48시간까지 유효하고, 두 상품의 보관 기한이 더 빨리 끝나면 그때 끝납니다. 교환한 상품은 포인트로 환급할 수 없습니다. 상대에게는 닉네임의 첫 글자만 보입니다.</p></div>
+<figure><button type="button" class="shot clip" data-cut="P26" style="--t:0;--h:440"><img src="./intro-takuma/P26.webp" width="390" height="844" alt="교환 완료로 표시된 제안 목록" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure></div>
+</section>
+
+<section class="band point">
+<div><h2>마음에 안 드는 캡슐은 포인트로</h2><div class="text"><p>보관 중인 캡슐을 포인트로 바꿀 수 있습니다. 지금 판매 중인 캡슐은 카드나 간편결제로 낸 금액의 50%&#8288;를 돌려줍니다.</p><p>포인트는 캡슐과 세트를 결제할 때 씁니다.</p></div><p class="small">포인트로 낸 금액은 환급되지 않습니다. 현금으로 바꿀 수 없고, 쌓인 날부터 5년 동안 쓸 수 있습니다.</p></div>
+<figure><button type="button" class="shot" data-cut="P28"><img src="./intro-takuma/P28.webp" width="390" height="844" alt="보관함의 환급 완료 목록" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>환급하거나 취소한 캡슐</figcaption></figure>
+<figure><button type="button" class="shot clip" data-cut="P29" style="--t:0;--h:455"><img src="./intro-takuma/P29.webp" width="390" height="844" alt="내 포인트 화면. 보유 포인트와 내역이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>보유 포인트와 내역</figcaption></figure>
+</section>
+
+<section class="band ship">
+<figure><button type="button" class="shot" data-cut="P27"><img src="./intro-takuma/P27.webp" width="390" height="844" alt="택배 신청 화면. 고른 캡슐의 합계와 배송비가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure>
+<div><h2>택배는 모아서 한 번에</h2><div class="text"><p>보관함에서 받을 상품을 골라 택배를 신청합니다. 배송비는 고른 상품의 참여 금액 합계로 정해집니다.</p></div>
+<dl class="fee"><div><dt>합계 15,000원까지</dt><dd>3,000원</dd></div><div><dt>합계 15,000원 초과</dt><dd>무료</dd></div></dl></div>
+</section>
+
+<section class="band retail">
+<div><h2>바로구매는 고른 그대로 받기</h2><div class="text"><p>문구와 소품은 보통 쇼핑몰처럼 골라서 삽니다. 적힌 가격에 택배비가 들어 있습니다.</p></div>
+<figure class="wide"><button type="button" class="shot clip" data-cut="P02a" style="--t:462;--h:322"><img src="./intro-takuma/P02a.webp" width="390" height="844" alt="홈의 바로 살 수 있는 상품 줄. 토끼 와펜 1,000원, 곰 떡메모지 6,000원" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>홈에서 바로 살 수 있는 상품</figcaption></figure></div>
+<figure><button type="button" class="shot" data-cut="P30"><img src="./intro-takuma/P30.webp" width="390" height="844" alt="고양이 아크릴 스탠드 상세. 28,000원, 적힌 가격에 택배비가 들어 있다고 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure>
+</section>
+
+<section class="band map" id="map"><div class="map-in">
+<figure><button type="button" class="shot" data-cut="P32"><img src="./intro-takuma/P32.webp" width="390" height="844" alt="덕후지도. 서울 지도 위에 굿즈와 피규어 가게 위치가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure>
+<div class="map-side"><div><h2>덕후지도로 직접 찾아가기</h2><div class="text"><p>굿즈와 피규어 가게 209곳을 지도에서 찾습니다. 영업시간과 위치를 보고, 가고 싶은 곳은 저장합니다. 여러 가게를 이어서 도는 추천 코스도 있습니다.</p></div><p class="small">지도에 있는 가게는 타쿠마 판매 매장이 아닙니다. 209곳은 2027년 1월 1일 기준입니다.</p></div>
+<figure><button type="button" class="shot clip" data-cut="P34" style="--t:0;--h:482"><img src="./intro-takuma/P34.webp" width="390" height="844" alt="추천 코스 홍대 피규어샵 반나절. 지도와 첫 번째 가게가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>홍대 피규어샵을 도는 추천 코스</figcaption></figure></div>
+<figure><button type="button" class="shot" data-cut="P33"><img src="./intro-takuma/P33.webp" width="390" height="844" alt="매장 상세. 주소, 전화, 요일별 영업시간이 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button><figcaption>주소와 요일별 영업시간</figcaption></figure>
+</div></section>
+
+<section class="band mine">
+<div><h2>내 프로필과 알림</h2><div class="text"><p>주문·배송, 보관함, 포인트, 배송지를 한곳에서 봅니다. 앱에서는 아래 세 가지를 휴대폰 알림으로 알려 줍니다.</p></div>
+<ul class="alerts"><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V8M14 6v2m0 3v2m0 3v2"/></svg>세트 차례가 왔을 때</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l3.5 2"/></svg>보관 기한이 다가올 때</li><li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8M8 12h5"/></svg>상품 질문에 답변이 달렸을 때</li></ul></div>
+<figure><button type="button" class="shot clip" data-cut="P35" style="--t:122;--h:486"><img src="./intro-takuma/P35.webp" width="390" height="844" alt="내 프로필. 보관함, 포인트, 쇼핑 메뉴가 보인다" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.disabled=true"></button></figure>
+</section>
+
+<section class="band compare" id="compare">
+<h2>결제 전에 알 수 있는 것</h2>
+<table class="cmp"><colgroup><col><col><col></colgroup><thead><tr><th scope="col">궁금한 것</th><th scope="col">캡슐</th><th scope="col">세트</th></tr></thead><tbody>
+<tr><th scope="row">남은 수량</th><td>구성품마다 보임</td><td>판과 등급마다 보임</td></tr>
+<tr><th scope="row">고르는 것</th><td>남은 수량에 따라 정해짐</td><td>티켓을 직접 고름</td></tr>
+<tr><th scope="row">취소</th><td>결제하면 변심 취소 안 됨</td><td>티켓 확정 전까지 전액 취소</td></tr>
+<tr><th scope="row">보관</th><td>30일</td><td>30일</td></tr>
+<tr><th scope="row">교환방</th><td>됨</td><td>안 됨</td></tr>
+<tr><th scope="row">포인트 환급</th><td>카드·간편결제로 낸 금액의 50%(지금 판매 중인 캡슐)</td><td>안 됨</td></tr>
+<tr><th scope="row">불량·파손</th><td>개봉 전에만 교환</td><td>개봉 전에만 교환</td></tr>
+</tbody></table>
+</section>
+</main>
+<section class="band start">
+<h2>웹과 앱에서 시작하기</h2>
+<div class="links"><a class="btn" href="https://real.takuma.co.kr">real.takuma.co.kr</a><a class="btn" href="https://apps.apple.com/kr/app/id6749282827">App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.gamars.gacha">Google Play</a></div>
+<footer>이 소개서는 타쿠마를 처음 보는 분을 위해 만들었습니다. 화면은 2027년 1월 실제 서비스에서 찍었고, 상품·수량·가격은 바뀔 수 있습니다.</footer>
+</section>
+<dialog aria-label="화면 크게 보기"><div></div><button type="button" class="close">닫기</button></dialog>
+<script>
+(function(){
+var d=document.querySelector('dialog'),box=d.firstElementChild;
+document.addEventListener('click',function(e){
+var b=e.target.closest('.shot');
+if(b&&!d.contains(b)){var c=document.createElement('div');c.className=b.className;c.style.cssText=b.style.cssText;var i=b.querySelector('img').cloneNode();i.removeAttribute('loading');c.appendChild(i);box.replaceChildren(c);d.showModal()}
+else if(e.target===d||e.target.closest('.close'))d.close();
+});
+})();
+</script>
+</body></html>
